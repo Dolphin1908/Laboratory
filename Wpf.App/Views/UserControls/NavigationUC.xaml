@@ -1,0 +1,129 @@
+﻿<UserControl x:Class="Wpf.App.Views.UserControls.NavigationUC"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:local="clr-namespace:Wpf.App.Views.UserControls"
+             xmlns:wpfui="http://schemas.lepo.co/wpfui/2022/xaml"
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+             Background="{DynamicResource BgSecondary}"
+             FontFamily="{DynamicResource MaterialDesignFont}"
+             TextElement.FontSize="13"
+             TextElement.FontWeight="Regular"
+             TextElement.Foreground="{DynamicResource TextPrimary}"
+             TextOptions.TextFormattingMode="Ideal"
+             TextOptions.TextRenderingMode="Auto"
+             mc:Ignorable="d">
+    <Border MaxWidth="160"
+            Margin="5,0,0,0"
+            BorderBrush="{DynamicResource BorderPrimary}"
+            BorderThickness="0,0,1,0">
+        <wpfui:NavigationView x:Name="RootNavigation"
+                              HorizontalAlignment="Center"
+                              IsBackButtonVisible="Collapsed"
+                              Loaded="RootNavigation_Loaded">
+
+            <wpfui:NavigationView.MenuItems>
+                <!--  Dashboard  -->
+                <wpfui:NavigationViewItem Command="{Binding NavigateToDashboardCommand}">
+                    <wpfui:NavigationViewItem.Content>
+                        <TextBlock FontSize="16"
+                                   FontWeight="DemiBold"
+                                   Text="Dashboard" />
+                    </wpfui:NavigationViewItem.Content>
+                    <wpfui:NavigationViewItem.Icon>
+                        <wpfui:SymbolIcon FontSize="24"
+                                          Symbol="Home12" />
+                    </wpfui:NavigationViewItem.Icon>
+                </wpfui:NavigationViewItem>
+
+                <!--  Periodic Table  -->
+                <wpfui:NavigationViewItem Command="{Binding NavigateToChemistryMainViewCommand}">
+                    <wpfui:NavigationViewItem.Content>
+                        <TextBlock FontSize="16"
+                                   FontWeight="DemiBold"
+                                   Text="Chemistry" />
+                    </wpfui:NavigationViewItem.Content>
+                    <wpfui:NavigationViewItem.Icon>
+                        <wpfui:SymbolIcon FontSize="24"
+                                          Symbol="Beaker16" />
+                    </wpfui:NavigationViewItem.Icon>
+                </wpfui:NavigationViewItem>
+
+                <!--  Toolkit  -->
+                <wpfui:NavigationViewItem Command="{Binding .}">
+                    <wpfui:NavigationViewItem.Content>
+                        <TextBlock FontSize="16"
+                                   FontWeight="DemiBold"
+                                   Text="Toolkits" />
+                    </wpfui:NavigationViewItem.Content>
+                    <wpfui:NavigationViewItem.Icon>
+                        <wpfui:SymbolIcon FontSize="24"
+                                          Symbol="Toolbox12" />
+                    </wpfui:NavigationViewItem.Icon>
+                </wpfui:NavigationViewItem>
+            </wpfui:NavigationView.MenuItems>
+
+            <wpfui:NavigationView.FooterMenuItems>
+                <wpfui:NavigationViewItem Command="{Binding .}">
+                    <wpfui:NavigationViewItem.Content>
+                        <TextBlock FontSize="16"
+                                   FontWeight="DemiBold"
+                                   Foreground="#F2CB5C"
+                                   Text="Teacher Panel" />
+                    </wpfui:NavigationViewItem.Content>
+                    <wpfui:NavigationViewItem.Icon>
+                        <wpfui:SymbolIcon Filled="True"
+                                          FontSize="24"
+                                          Foreground="#F2CB5C"
+                                          Symbol="Star24" />
+                    </wpfui:NavigationViewItem.Icon>
+                </wpfui:NavigationViewItem>
+
+                <wpfui:NavigationViewItem>
+                    <wpfui:NavigationViewItem.Content>
+                        <TextBlock FontSize="16"
+                                   FontWeight="DemiBold"
+                                   Text="Username" />
+                    </wpfui:NavigationViewItem.Content>
+                    <wpfui:NavigationViewItem.Icon>
+                        <wpfui:SymbolIcon Filled="True"
+                                          FontSize="24"
+                                          Symbol="PersonCircle24" />
+                    </wpfui:NavigationViewItem.Icon>
+                </wpfui:NavigationViewItem>
+
+                <wpfui:NavigationViewItem Command="{Binding .}">
+                    <wpfui:NavigationViewItem.Content>
+                        <TextBlock FontSize="16"
+                                   FontWeight="DemiBold"
+                                   Foreground="Red"
+                                   Text="Logout" />
+                    </wpfui:NavigationViewItem.Content>
+                    <wpfui:NavigationViewItem.Icon>
+                        <wpfui:SymbolIcon Filled="True"
+                                          FontSize="24"
+                                          Foreground="Red"
+                                          Symbol="SignOut20" />
+                    </wpfui:NavigationViewItem.Icon>
+                </wpfui:NavigationViewItem>
+
+                <wpfui:NavigationViewItem Command="{Binding .}"
+                                          Visibility="Collapsed">
+                    <wpfui:NavigationViewItem.Content>
+                        <TextBlock FontSize="16"
+                                   FontWeight="DemiBold"
+                                   Foreground="SpringGreen"
+                                   Text="Login" />
+                    </wpfui:NavigationViewItem.Content>
+                    <wpfui:NavigationViewItem.Icon>
+                        <wpfui:SymbolIcon Filled="True"
+                                          FontSize="24"
+                                          Foreground="SpringGreen"
+                                          Symbol="Key16" />
+                    </wpfui:NavigationViewItem.Icon>
+                </wpfui:NavigationViewItem>
+            </wpfui:NavigationView.FooterMenuItems>
+        </wpfui:NavigationView>
+    </Border>
+</UserControl>

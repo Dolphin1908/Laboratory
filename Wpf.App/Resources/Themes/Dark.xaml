@@ -1,0 +1,55 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <SolidColorBrush x:Key="BgPrimary"
+                     Color="#121212" />
+    <SolidColorBrush x:Key="BgSecondary"
+                     Color="#1E1E1E" />
+    <SolidColorBrush x:Key="BgTertiary"
+                     Color="#2D2D2D" />
+    <SolidColorBrush x:Key="BgHover"
+                     Color="#333333" />
+
+    <SolidColorBrush x:Key="TextPrimary"
+                     Color="#E5E7EB" />
+    <SolidColorBrush x:Key="TextSecondary"
+                     Color="#9CA3AF" />
+    <SolidColorBrush x:Key="TextDisabled"
+                     Color="#4B5563" />
+    <SolidColorBrush x:Key="TextOnBrand"
+                     Color="#FFFFFF" />
+
+    <SolidColorBrush x:Key="BorderPrimary"
+                     Color="#374151" />
+    <SolidColorBrush x:Key="BorderSecondary"
+                     Color="#4B5563" />
+    <SolidColorBrush x:Key="BorderFocused"
+                     Color="#60A5FA" />
+
+    <SolidColorBrush x:Key="BrandPrimary"
+                     Color="#60A5FA" />
+    <SolidColorBrush x:Key="StatusSuccess"
+                     Color="#34D399" />
+    <SolidColorBrush x:Key="StatusWarning"
+                     Color="#FBBF24" />
+    <SolidColorBrush x:Key="StatusError"
+                     Color="#F87171" />
+
+    <SolidColorBrush x:Key="ChemBrand"
+                     Color="#10B981" />
+    <SolidColorBrush x:Key="PhysicsBrand"
+                     Color="#A78BFA" />
+    <SolidColorBrush x:Key="MathBrand"
+                     Color="#3B82F6" />
+    <SolidColorBrush x:Key="EnglishBrand"
+                     Color="#F59E0B" />
+
+    <LinearGradientBrush x:Key="BrandPrimaryGradient"
+                         StartPoint="0,0"
+                         EndPoint="1,1">
+        <GradientStop Color="#4f46e5"
+                      Offset="0.0" />
+        <GradientStop Color="#9333ea"
+                      Offset="1.0" />
+    </LinearGradientBrush>
+</ResourceDictionary>
