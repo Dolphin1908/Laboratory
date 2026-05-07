@@ -15,7 +15,7 @@
              TextOptions.TextRenderingMode="Auto"
              mc:Ignorable="d">
     <Border MaxWidth="160"
-            Margin="5,0,0,0"
+            Margin="0,0,0,0"
             BorderBrush="{DynamicResource BorderPrimary}"
             BorderThickness="0,0,1,0">
         <wpfui:NavigationView x:Name="RootNavigation"
