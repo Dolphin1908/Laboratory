@@ -1,64 +1,177 @@
 ﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
+    <!-- ========================================== -->
+    <!-- 1. NỀN GIAO DIỆN CHUNG                     -->
+    <!-- ========================================== -->
     <SolidColorBrush x:Key="BgPrimary"
                      Color="#F3F4F6" />
+    <!-- Nền Desktop/Window -->
     <SolidColorBrush x:Key="BgSecondary"
                      Color="#FFFFFF" />
+    <!-- Nền Card, Panel, Dialog -->
     <SolidColorBrush x:Key="BgTertiary"
                      Color="#E5E7EB" />
+    <!-- Nền phân cách, dải xám -->
+
+    <!-- Trạng thái tương tác cho nền -->
     <SolidColorBrush x:Key="BgHover"
                      Color="#F9FAFB" />
+    <!-- Nền lúc di chuột -->
+    <SolidColorBrush x:Key="BgPressed"
+                     Color="#D1D5DB" />
+    <!-- Nền lúc click chuột -->
+    <SolidColorBrush x:Key="BgOverlay"
+                     Color="#66000000" />
+    <!-- Nền tối mờ 40% đè lên app khi mở Popup/Dialog -->
+    <SolidColorBrush x:Key="Transparent"
+                     Color="Transparent" />
+    <!-- Dùng cho nút bấm không nền -->
 
+    <!-- ========================================== -->
+    <!-- 2. TYPOGRAPHY (CHỮ & TEXT)                 -->
+    <!-- ========================================== -->
     <SolidColorBrush x:Key="TextPrimary"
                      Color="#111827" />
+    <!-- Chữ tiêu đề, text chính -->
     <SolidColorBrush x:Key="TextSecondary"
                      Color="#6B7280" />
+    <!-- Chữ phụ, ghi chú -->
     <SolidColorBrush x:Key="TextDisabled"
                      Color="#9CA3AF" />
+    <!-- Chữ bị khóa -->
     <SolidColorBrush x:Key="TextOnBrand"
                      Color="#FFFFFF" />
+    <!-- Chữ trắng trên nền đậm -->
 
+    <!-- ========================================== -->
+    <!-- 3. BORDERS & DIVIDERS                      -->
+    <!-- ========================================== -->
     <SolidColorBrush x:Key="BorderPrimary"
                      Color="#D1D5DB" />
+    <!-- Viền Card, viền TextBox -->
     <SolidColorBrush x:Key="BorderSecondary"
                      Color="#E5E7EB" />
+    <!-- Viền mờ phân cách ListView -->
     <SolidColorBrush x:Key="BorderFocused"
                      Color="#3B82F6" />
+    <!-- Viền khi đang gõ chữ -->
 
+    <!-- ========================================== -->
+    <!-- 4. TRẠNG THÁI (STATUS & ALERTS)            -->
+    <!-- ========================================== -->
+    <!-- Brand Chính của phần mềm -->
     <SolidColorBrush x:Key="BrandPrimary"
                      Color="#3B82F6" />
+    <SolidColorBrush x:Key="BrandHover"
+                     Color="#2563EB" />
+    <!-- Đậm hơn lúc di chuột -->
+    <SolidColorBrush x:Key="BrandPressed"
+                     Color="#1D4ED8" />
+    <!-- Đậm nhất lúc bấm -->
+
+    <!-- Success (Xanh lá) -->
     <SolidColorBrush x:Key="StatusSuccess"
                      Color="#10B981" />
+    <SolidColorBrush x:Key="StatusSuccessBg"
+                     Color="#D1FAE5" />
+    <!-- Nền nhạt cho thông báo thành công -->
+
+    <!-- Warning (Vàng cam) -->
     <SolidColorBrush x:Key="StatusWarning"
                      Color="#F59E0B" />
+    <SolidColorBrush x:Key="StatusWarningBg"
+                     Color="#FEF3C7" />
+    <!-- Nền nhạt cảnh báo -->
+
+    <!-- Error (Đỏ) -->
     <SolidColorBrush x:Key="StatusError"
                      Color="#EF4444" />
+    <SolidColorBrush x:Key="StatusErrorBg"
+                     Color="#FEE2E2" />
+    <!-- Nền nhạt báo lỗi -->
 
+    <!-- ========================================== -->
+    <!-- 5. HỆ SINH THÁI MÔN HỌC (SUBJECT MODULES)  -->
+    <!-- ========================================== -->
+    <!-- HÓA HỌC (Chemistry) -->
     <SolidColorBrush x:Key="ChemBrand"
                      Color="#059669" />
+    <SolidColorBrush x:Key="ChemHover"
+                     Color="#047857" />
+    <SolidColorBrush x:Key="ChemBrandBackground"
+                     Color="#D1FAE5" />
+
+    <!-- VẬT LÝ (Physics) -->
     <SolidColorBrush x:Key="PhysicsBrand"
                      Color="#7C3AED" />
+    <SolidColorBrush x:Key="PhysicsHover"
+                     Color="#6D28D9" />
+    <SolidColorBrush x:Key="PhysicsBrandBackground"
+                     Color="#EDE9FE" />
+
+    <!-- TOÁN HỌC (Math) -->
     <SolidColorBrush x:Key="MathBrand"
                      Color="#2563EB" />
+    <SolidColorBrush x:Key="MathHover"
+                     Color="#1D4ED8" />
+    <SolidColorBrush x:Key="MathBrandBackground"
+                     Color="#DBEAFE" />
+
+    <!-- TIẾNG ANH (English) -->
     <SolidColorBrush x:Key="EnglishBrand"
                      Color="#D97706" />
+    <SolidColorBrush x:Key="EnglishHover"
+                     Color="#B45309" />
+    <SolidColorBrush x:Key="EnglishBrandBackground"
+                     Color="#FEF3C7" />
 
+    <!-- ========================================== -->
+    <!-- 6. GRADIENTS CAO CẤP                       -->
+    <!-- ========================================== -->
     <LinearGradientBrush x:Key="BrandPrimaryGradient"
                          StartPoint="0,0"
                          EndPoint="1,1">
-        <GradientStop Color="#4f46e5"
+        <GradientStop Color="#4F46E5"
                       Offset="0.0" />
-        <GradientStop Color="#993deb"
+        <GradientStop Color="#9333EA"
                       Offset="1.0" />
     </LinearGradientBrush>
-    <LinearGradientBrush x:Key="ChemBrandGradient"
+
+    <LinearGradientBrush x:Key="ChemGradient"
                          StartPoint="0,0"
                          EndPoint="1,1">
-        <GradientStop Color="#0891b2"
+        <GradientStop Color="#0891B2"
                       Offset="0.0" />
-        <GradientStop Color="#0f766e"
+        <GradientStop Color="#059669"
                       Offset="1.0" />
     </LinearGradientBrush>
-    
+
+    <LinearGradientBrush x:Key="PhysicsGradient"
+                         StartPoint="0,0"
+                         EndPoint="1,1">
+        <GradientStop Color="#8B5CF6"
+                      Offset="0.0" />
+        <GradientStop Color="#D946EF"
+                      Offset="1.0" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="MathGradient"
+                         StartPoint="0,0"
+                         EndPoint="1,1">
+        <GradientStop Color="#3B82F6"
+                      Offset="0.0" />
+        <GradientStop Color="#06B6D4"
+                      Offset="1.0" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="EnglishGradient"
+                         StartPoint="0,0"
+                         EndPoint="1,1">
+        <GradientStop Color="#F59E0B"
+                      Offset="0.0" />
+        <GradientStop Color="#EA580C"
+                      Offset="1.0" />
+    </LinearGradientBrush>
+
 </ResourceDictionary>
