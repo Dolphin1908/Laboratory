@@ -15,6 +15,7 @@
   <ItemGroup>
     <Folder Include="Infrastructure\" />
     <Folder Include="Domain\" />
+    <Folder Include="Resources\Images\Icons\" />
   </ItemGroup>
 
   <ItemGroup>
@@ -22,12 +23,6 @@
     <PackageReference Include="MaterialDesignThemes" Version="5.3.2" />
     <PackageReference Include="SharpVectors.Wpf" Version="1.8.5" />
     <PackageReference Include="WPF-UI" Version="4.3.0" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <Resource Include="Resources\Images\Icons\electron_framework_icon_137669.svg">
-      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
-    </Resource>
   </ItemGroup>
 
 </Project>

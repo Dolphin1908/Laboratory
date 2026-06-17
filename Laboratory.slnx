@@ -1,4 +1,7 @@
 <Solution>
+  <Project Path="Application/Application.vdproj" Type="Installer">
+    <Build />
+  </Project>
   <Project Path="Chemistry/Chemistry.csproj" Id="dcc02c89-6688-48fb-b1d9-e47021ae4ca2" />
   <Project Path="Core/Core.csproj" Id="2e95f5ee-4424-4be3-82ea-a145442f2ca1" />
   <Project Path="Shared/Shared.csproj" Id="4a876196-a97d-4536-91e6-4d48ae831b5c" />
