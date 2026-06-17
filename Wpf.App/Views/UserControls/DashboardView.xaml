@@ -7,6 +7,7 @@
              xmlns:conv="clr-namespace:Wpf.App.Converters"
              xmlns:wpfui="http://schemas.lepo.co/wpfui/2022/xaml"
              xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+             xmlns:svgc="http://sharpvectors.codeplex.com/svgc/"
              Background="{DynamicResource BgPrimary}"
              FontFamily="{DynamicResource MaterialDesignFont}"
              TextElement.FontSize="13"
@@ -209,9 +210,9 @@
                                 <Trigger Property="IsMouseOver"
                                          Value="True">
                                     <Setter Property="Background"
-                                            Value="{DynamicResource BgHover}" />
+                                            Value="{DynamicResource MathBrandBackgroundHover}" />
                                     <Setter Property="BorderBrush"
-                                            Value="{DynamicResource BorderFocused}" />
+                                            Value="{DynamicResource MathBrandBorderHover}" />
                                 </Trigger>
                             </Style.Triggers>
                         </Style>
@@ -268,13 +269,30 @@
                                            Foreground="{DynamicResource MathBrand}" />
                             </Grid>
 
-                            <Border Grid.Row="1"
-                                    CornerRadius="2">
-                                <ProgressBar Value="80"
-                                             Foreground="{DynamicResource MathBrand}"
-                                             Background="{DynamicResource BgTertiary}"
-                                             BorderThickness="0" />
-                            </Border>
+                            <ProgressBar Grid.Row="1"
+                                         Value="80"
+                                         Minimum="0"
+                                         Maximum="100"
+                                         Height="4"
+                                         Foreground="{DynamicResource MathBrand}"
+                                         Background="{DynamicResource BgTertiary}"
+                                         BorderThickness="0">
+
+                                <ProgressBar.Template>
+                                    <ControlTemplate TargetType="ProgressBar">
+                                        <Grid>
+                                            <Border x:Name="PART_Track"
+                                                    Background="{TemplateBinding Background}"
+                                                    CornerRadius="2" />
+
+                                            <Border x:Name="PART_Indicator"
+                                                    Background="{TemplateBinding Foreground}"
+                                                    CornerRadius="2"
+                                                    HorizontalAlignment="Left" />
+                                        </Grid>
+                                    </ControlTemplate>
+                                </ProgressBar.Template>
+                            </ProgressBar>
                         </Grid>
 
                     </Grid>
@@ -315,9 +333,9 @@
                                 <Trigger Property="IsMouseOver"
                                          Value="True">
                                     <Setter Property="Background"
-                                            Value="{DynamicResource BgHover}" />
+                                            Value="{DynamicResource PhysicsBrandBackgroundHover}" />
                                     <Setter Property="BorderBrush"
-                                            Value="{DynamicResource BorderFocused}" />
+                                            Value="{DynamicResource PhysicsHover}" />
                                 </Trigger>
                             </Style.Triggers>
                         </Style>
@@ -373,13 +391,29 @@
                                            Foreground="{DynamicResource PhysicsBrand}" />
                             </Grid>
 
-                            <Border Grid.Row="1"
-                                    CornerRadius="2">
-                                <ProgressBar Value="70"
-                                             Foreground="{DynamicResource PhysicsBrand}"
-                                             Background="{DynamicResource BgTertiary}"
-                                             BorderThickness="0" />
-                            </Border>
+                            <ProgressBar Grid.Row="1"
+                                         Value="70"
+                                         Minimum="0"
+                                         Maximum="100"
+                                         Height="4"
+                                         Foreground="{DynamicResource PhysicsBrand}"
+                                         Background="{DynamicResource BgTertiary}"
+                                         BorderThickness="0">
+                                <ProgressBar.Template>
+                                    <ControlTemplate TargetType="ProgressBar">
+                                        <Grid>
+                                            <Border x:Name="PART_Track"
+                                                    Background="{TemplateBinding Background}"
+                                                    CornerRadius="2" />
+
+                                            <Border x:Name="PART_Indicator"
+                                                    Background="{TemplateBinding Foreground}"
+                                                    CornerRadius="2"
+                                                    HorizontalAlignment="Left" />
+                                        </Grid>
+                                    </ControlTemplate>
+                                </ProgressBar.Template>
+                            </ProgressBar>
                         </Grid>
 
                     </Grid>
@@ -420,9 +454,9 @@
                                 <Trigger Property="IsMouseOver"
                                          Value="True">
                                     <Setter Property="Background"
-                                            Value="{DynamicResource BgHover}" />
+                                            Value="{DynamicResource ChemBrandBackgroundHover}" />
                                     <Setter Property="BorderBrush"
-                                            Value="{DynamicResource BorderFocused}" />
+                                            Value="{DynamicResource ChemBrandBorderHover}" />
                                 </Trigger>
                             </Style.Triggers>
                         </Style>
@@ -478,13 +512,29 @@
                                            Foreground="{DynamicResource ChemBrand}" />
                             </Grid>
 
-                            <Border Grid.Row="1"
-                                    CornerRadius="2">
-                                <ProgressBar Value="50"
-                                             Foreground="{DynamicResource ChemBrand}"
-                                             Background="{DynamicResource BgTertiary}"
-                                             BorderThickness="0" />
-                            </Border>
+                            <ProgressBar Grid.Row="1"
+                                         Value="50"
+                                         Minimum="0"
+                                         Maximum="100"
+                                         Height="4"
+                                         Foreground="{DynamicResource ChemBrand}"
+                                         Background="{DynamicResource BgTertiary}"
+                                         BorderThickness="0">
+                                <ProgressBar.Template>
+                                    <ControlTemplate TargetType="ProgressBar">
+                                        <Grid>
+                                            <Border x:Name="PART_Track"
+                                                    Background="{TemplateBinding Background}"
+                                                    CornerRadius="2" />
+
+                                            <Border x:Name="PART_Indicator"
+                                                    Background="{TemplateBinding Foreground}"
+                                                    CornerRadius="2"
+                                                    HorizontalAlignment="Left" />
+                                        </Grid>
+                                    </ControlTemplate>
+                                </ProgressBar.Template>
+                            </ProgressBar>
                         </Grid>
 
                     </Grid>

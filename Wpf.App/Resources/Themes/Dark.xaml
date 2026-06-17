@@ -76,6 +76,10 @@
                      Color="#34D399" />
     <SolidColorBrush x:Key="ChemBrandBackground"
                      Color="#022C22" />
+    <SolidColorBrush x:Key="ChemBrandBackgroundHover"
+                     Color="#064E3B" />
+    <SolidColorBrush x:Key="ChemBrandBorderHover"
+                     Color="#059669" />
     <!-- Xanh thẫm hòa vào nền tối -->
 
     <SolidColorBrush x:Key="PhysicsBrand"
@@ -84,6 +88,10 @@
                      Color="#C4B5FD" />
     <SolidColorBrush x:Key="PhysicsBrandBackground"
                      Color="#2E1065" />
+    <SolidColorBrush x:Key="PhysicsBrandBackgroundHover"
+                     Color="#4C1D95" />
+    <SolidColorBrush x:Key="PhysicsBrandBorderHover"
+                     Color="#7C3AED" />
 
     <SolidColorBrush x:Key="MathBrand"
                      Color="#60A5FA" />
@@ -91,6 +99,10 @@
                      Color="#93C5FD" />
     <SolidColorBrush x:Key="MathBrandBackground"
                      Color="#1E3A8A" />
+    <SolidColorBrush x:Key="MathBrandBackgroundHover"
+                     Color="#1E40AF" />
+    <SolidColorBrush x:Key="MathBrandBorderHover"
+                     Color="#2563EB" />
 
     <SolidColorBrush x:Key="EnglishBrand"
                      Color="#FBBF24" />
@@ -98,6 +110,10 @@
                      Color="#FDE047" />
     <SolidColorBrush x:Key="EnglishBrandBackground"
                      Color="#451A03" />
+    <SolidColorBrush x:Key="EnglishBrandBackgroundHover"
+                     Color="#78350F" />
+    <SolidColorBrush x:Key="EnglishBrandBorderHover"
+                     Color="#D97706" />
 
     <!-- 6. GRADIENTS (Dùng chung sắc độ tươi) -->
     <LinearGradientBrush x:Key="BrandPrimaryGradient"

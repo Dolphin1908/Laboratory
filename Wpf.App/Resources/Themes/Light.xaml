@@ -101,6 +101,10 @@
                      Color="#047857" />
     <SolidColorBrush x:Key="ChemBrandBackground"
                      Color="#D1FAE5" />
+    <SolidColorBrush x:Key="ChemBrandBackgroundHover"
+                     Color="#ECFDF5" />
+    <SolidColorBrush x:Key="ChemBrandBorderHover"
+                     Color="#10B981" />
 
     <!-- VẬT LÝ (Physics) -->
     <SolidColorBrush x:Key="PhysicsBrand"
@@ -109,6 +113,10 @@
                      Color="#6D28D9" />
     <SolidColorBrush x:Key="PhysicsBrandBackground"
                      Color="#EDE9FE" />
+    <SolidColorBrush x:Key="PhysicsBrandBackgroundHover"
+                     Color="#F5F3FF" />
+    <SolidColorBrush x:Key="PhysicsBrandBorderHover"
+                     Color="#8B5CF6" />
 
     <!-- TOÁN HỌC (Math) -->
     <SolidColorBrush x:Key="MathBrand"
@@ -117,6 +125,10 @@
                      Color="#1D4ED8" />
     <SolidColorBrush x:Key="MathBrandBackground"
                      Color="#DBEAFE" />
+    <SolidColorBrush x:Key="MathBrandBackgroundHover"
+                     Color="#EFF6FF" />
+    <SolidColorBrush x:Key="MathBrandBorderHover"
+                     Color="#3B82F6" />
 
     <!-- TIẾNG ANH (English) -->
     <SolidColorBrush x:Key="EnglishBrand"
@@ -125,6 +137,10 @@
                      Color="#B45309" />
     <SolidColorBrush x:Key="EnglishBrandBackground"
                      Color="#FEF3C7" />
+    <SolidColorBrush x:Key="EnglishBrandBackgroundHover"
+                     Color="#FFFBEB" />
+    <SolidColorBrush x:Key="EnglishBrandBorderHover"
+                     Color="#F59E0B" />
 
     <!-- ========================================== -->
     <!-- 6. GRADIENTS CAO CẤP                       -->
