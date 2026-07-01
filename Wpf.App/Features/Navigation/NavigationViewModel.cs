@@ -5,7 +5,7 @@ using System.Collections.Generic;
 using System.Text;
 using Wpf.App.Messages;
 
-namespace Wpf.App.ViewModels
+namespace Wpf.App.Features.Navigation
 {
     public partial class NavigationViewModel
     {
@@ -26,6 +26,12 @@ namespace Wpf.App.ViewModels
         public void NavigateToChemistryMainView()
         {
             _messenger.Send(new NavigationMessage("Chemistry"));
+        }
+
+        [RelayCommand]
+        public void NavigateToPhysicsMainView()
+        {
+            _messenger.Send(new NavigationMessage("Physics"));
         }
     }
 }

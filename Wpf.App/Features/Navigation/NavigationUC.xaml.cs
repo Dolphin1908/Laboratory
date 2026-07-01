@@ -11,7 +11,7 @@ using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
 
-namespace Wpf.App.Views.UserControls
+namespace Wpf.App.Features.Navigation
 {
     /// <summary>
     /// Interaction logic for NavigationUC.xaml

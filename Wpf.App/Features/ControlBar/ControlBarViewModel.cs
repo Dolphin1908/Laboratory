@@ -1,12 +1,14 @@
-﻿using CommunityToolkit.Mvvm.Input;
-using CommunityToolkit.Mvvm.Messaging;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Text;
 using System.Windows;
+
+using CommunityToolkit.Mvvm.Input;
+using CommunityToolkit.Mvvm.Messaging;
+
 using Wpf.App.Messages;
 
-namespace Wpf.App.ViewModels
+namespace Wpf.App.Features.ControlBar
 {
     public partial class ControlBarViewModel
     {

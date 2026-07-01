@@ -1,11 +1,13 @@
-﻿<Window x:Class="Wpf.App.Views.MainWindow"
+﻿<Window x:Class="Wpf.App.Features.Shell.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:wpfui="http://schemas.lepo.co/wpfui/2022/xaml"
-        xmlns:uc="clr-namespace:Wpf.App.Views.UserControls"
-        xmlns:local="clr-namespace:Wpf.App.Views"
+        xmlns:cb="clr-namespace:Wpf.App.Features.ControlBar"
+        xmlns:nb="clr-namespace:Wpf.App.Features.Navigation"
+        xmlns:db="clr-namespace:Wpf.App.Features.Dashboard"
+        xmlns:local="clr-namespace:Wpf.App.Features.Shell"
         xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
         Background="Transparent"
         FontFamily="{DynamicResource MaterialDesignFont}"
@@ -35,7 +37,7 @@
                 <RowDefinition Height="*" />
             </Grid.RowDefinitions>
 
-            <uc:ControlBarUC Grid.Row="0"
+            <cb:ControlBarUC Grid.Row="0"
                              DataContext="{Binding ControlBarVM}" />
 
             <Grid Grid.Row="1">
@@ -44,7 +46,7 @@
                     <ColumnDefinition></ColumnDefinition>
                 </Grid.ColumnDefinitions>
 
-                <uc:NavigationUC Grid.Column="0"
+                <nb:NavigationUC Grid.Column="0"
                                  DataContext="{Binding NavigationVM}" />
 
                 <ContentControl Content="{Binding CurrentVM}"

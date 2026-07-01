@@ -11,14 +11,14 @@ using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
 
-namespace Wpf.App.Views.UserControls
+namespace Wpf.App.Features.Dashboard
 {
     /// <summary>
-    /// Interaction logic for ControlBarUC.xaml
+    /// Interaction logic for DashboardView.xaml
     /// </summary>
-    public partial class ControlBarUC : UserControl
+    public partial class DashboardView : UserControl
     {
-        public ControlBarUC()
+        public DashboardView()
         {
             InitializeComponent();
         }

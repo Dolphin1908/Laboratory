@@ -1,11 +1,17 @@
-﻿using Chemistry.Features.Main;
-using CommunityToolkit.Mvvm.Messaging;
-using Microsoft.Extensions.DependencyInjection;
-using System.Configuration;
+﻿using System.Configuration;
 using System.Data;
 using System.Windows;
-using Wpf.App.ViewModels;
-using Wpf.App.Views;
+
+using CommunityToolkit.Mvvm.Messaging;
+using Microsoft.Extensions.DependencyInjection;
+
+using Wpf.App.Features.Shell;
+using Wpf.App.Features.ControlBar;
+using Wpf.App.Features.Navigation;
+using Wpf.App.Features.Dashboard;
+
+using Chemistry.Features.Main;
+using Physics.Features.Main;
 
 namespace Wpf.App
 {
@@ -33,6 +39,7 @@ namespace Wpf.App
 
             services.AddTransient<DashboardViewModel>();
             services.AddTransient<ChemMainViewModel>();
+            services.AddTransient<PhysicsMainViewModel>();
 
             services.AddTransient<MainWindow>();
 

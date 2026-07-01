@@ -1,13 +1,21 @@
-﻿using Chemistry.Features.Main;
+﻿using System;
+using System.CodeDom.Compiler;
+using System.Collections.Generic;
+using System.Text;
+
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Messaging;
 using Microsoft.Extensions.DependencyInjection;
-using System;
-using System.Collections.Generic;
-using System.Text;
-using Wpf.App.Messages;
 
-namespace Wpf.App.ViewModels
+using Wpf.App.Messages;
+using Wpf.App.Features.ControlBar;
+using Wpf.App.Features.Navigation;
+using Wpf.App.Features.Dashboard;
+
+using Chemistry.Features.Main;
+using Physics.Features.Main;
+
+namespace Wpf.App.Features.Shell
 {
     public partial class MainViewModel : ObservableObject
     {
@@ -60,6 +68,9 @@ namespace Wpf.App.ViewModels
                     break;
                 case "Chemistry":
                     nextVM = _serviceProvider.GetRequiredService<ChemMainViewModel>();
+                    break;
+                case "Physics":
+                    nextVM = _serviceProvider.GetRequiredService<PhysicsMainViewModel>();
                     break;
             }
 

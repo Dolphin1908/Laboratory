@@ -7,7 +7,7 @@ using System.Text;
 using System.Windows;
 using Wpf.App.Messages;
 
-namespace Wpf.App.ViewModels
+namespace Wpf.App.Features.Dashboard
 {
     public partial class DashboardViewModel : ObservableObject
     {
@@ -22,6 +22,12 @@ namespace Wpf.App.ViewModels
         public void NavigateToChemistryMainView()
         {
             _messenger.Send(new NavigationMessage("Chemistry"));
+        }
+
+        [RelayCommand]
+        public void NavigateToPhysicsMainView()
+        {
+            _messenger.Send(new NavigationMessage("Physics"));
         }
     }
 }

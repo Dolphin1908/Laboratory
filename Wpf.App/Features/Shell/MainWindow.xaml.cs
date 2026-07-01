@@ -8,17 +8,16 @@ using System.Windows.Documents;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
 using System.Windows.Shapes;
 
-namespace Wpf.App.Views.UserControls
-{
+namespace Wpf.App.Features.Shell
+{ 
     /// <summary>
-    /// Interaction logic for DashboardView.xaml
+    /// Interaction logic for MainWindow.xaml
     /// </summary>
-    public partial class DashboardView : UserControl
+    public partial class MainWindow : Window
     {
-        public DashboardView()
+        public MainWindow()
         {
             InitializeComponent();
         }
