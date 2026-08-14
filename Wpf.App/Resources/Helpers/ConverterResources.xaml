@@ -3,5 +3,6 @@
                     xmlns:cv="clr-namespace:Wpf.App.Converters">
 
     <cv:IsLessThanConverter x:Key="IsLessThanConverter" />
+    <cv:NullToVisibilityConverter x:Key="NullToVisibilityConverter" />
 
 </ResourceDictionary>

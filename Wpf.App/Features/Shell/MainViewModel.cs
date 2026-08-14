@@ -5,14 +5,17 @@ using System.Text;
 
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Messaging;
+
 using Microsoft.Extensions.DependencyInjection;
 
-using Wpf.App.Messages;
+using Core.Messages;
+using Core.Interfaces;
+
 using Wpf.App.Features.ControlBar;
 using Wpf.App.Features.Navigation;
 using Wpf.App.Features.Dashboard;
 
-using Chemistry.Features.Main;
+using Chemistry.Features.Shell;
 using Physics.Features.Main;
 
 namespace Wpf.App.Features.Shell
@@ -52,6 +55,12 @@ namespace Wpf.App.Features.Shell
         {
             if (targetView == "GoBack")
             {
+                if (CurrentVM is INestedNavigation nestedNavigation && nestedNavigation.CanGoBack())
+                {
+                    nestedNavigation.GoBack();
+                    return;
+                }
+
                 if (_navigationHistory.Count > 0)
                 {
                     CurrentVM = _navigationHistory.Pop();
@@ -74,14 +83,27 @@ namespace Wpf.App.Features.Shell
                     break;
             }
 
-            if (nextVM != null && (CurrentVM == null || CurrentVM.GetType() != nextVM.GetType()))
+            if (nextVM != null)
             {
-                if (CurrentVM != null)
+                // LUỒNG 1: Chuyển sang module mới (Ví dụ từ Lý sang Hóa)
+                if (CurrentVM == null || CurrentVM.GetType() != nextVM.GetType())
                 {
-                    _navigationHistory.Push(CurrentVM);
+                    if (CurrentVM != null)
+                    {
+                        _navigationHistory.Push(CurrentVM);
+                    }
+
+                    CurrentVM = nextVM;
                 }
 
-                CurrentVM = nextVM;
+                // LUỒNG 2: Bấm lại vào module đang mở (Ví dụ: Đang ở Hóa, bấm Hóa)
+                else
+                {
+                    if (CurrentVM is INestedNavigation nestedNav)
+                    {
+                        nestedNav.Reset(); // Ép lớp con tự reset về trang chủ của nó
+                    }
+                }
             }
         }
     }

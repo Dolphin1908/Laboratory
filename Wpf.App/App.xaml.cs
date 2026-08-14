@@ -1,17 +1,26 @@
-﻿using System.Configuration;
-using System.Data;
+﻿using System.IO;
 using System.Windows;
-
-using CommunityToolkit.Mvvm.Messaging;
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Data.Sqlite;
+using CommunityToolkit.Mvvm.Messaging;
 
-using Wpf.App.Features.Shell;
+using Core.Interfaces;
+
 using Wpf.App.Features.ControlBar;
-using Wpf.App.Features.Navigation;
 using Wpf.App.Features.Dashboard;
+using Wpf.App.Features.Navigation;
+using Wpf.App.Features.Shell;
+using Wpf.App.Infrastructure.Data;
 
-using Chemistry.Features.Main;
+using Chemistry.Features.Dashboard;
+using Chemistry.Features.PeriodicTable.Interfaces;
+using Chemistry.Features.PeriodicTable.Main;
+using Chemistry.Features.PeriodicTable.Models;
+using Chemistry.Providers.PeriodicTable;
+
 using Physics.Features.Main;
+using Chemistry.Features.Shell;
 
 namespace Wpf.App
 {
@@ -26,10 +35,25 @@ namespace Wpf.App
         {
             ServiceProvider = ConfigureServices();
         }
-
+         
         private static IServiceProvider ConfigureServices()
         {
+            IConfiguration config = new ConfigurationBuilder()
+                .SetBasePath(AppContext.BaseDirectory)
+                .AddJsonFile("appsettings.json", optional: true, reloadOnChange: true)
+                .Build();
+
+            var rawConnectionString = config.GetConnectionString("ChemSqlite")
+                ?? "Data Source=Resources/Databases/chem.db;Cache=Shared;";
+
+            var connectionStringBuilder = new SqliteConnectionStringBuilder(rawConnectionString);
+            if (!string.IsNullOrWhiteSpace(connectionStringBuilder.DataSource) && !Path.IsPathRooted(connectionStringBuilder.DataSource))
+            {
+                connectionStringBuilder.DataSource = Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, connectionStringBuilder.DataSource));
+            }
+
             var services = new ServiceCollection();
+            services.AddSingleton(config);
 
             services.AddSingleton<IMessenger>(WeakReferenceMessenger.Default);
 
@@ -39,7 +63,14 @@ namespace Wpf.App
 
             services.AddTransient<DashboardViewModel>();
             services.AddTransient<ChemMainViewModel>();
+            services.AddTransient<ChemDashboardViewModel>();
             services.AddTransient<PhysicsMainViewModel>();
+
+            services.AddTransient<PeriodicTableViewModel>();
+            services.AddKeyedScoped<IDataRepository<ElementModel>>(
+                    "ChemDb",
+                    (serviceProvider, key) => new SqliteRepository<ElementModel>(connectionStringBuilder.ToString()));
+            services.AddScoped<IPeriodicTableProvider, PeriodicTableProvider>();
 
             services.AddTransient<MainWindow>();
 

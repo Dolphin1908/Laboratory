@@ -1,0 +1,26 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <SolidColorBrush x:Key="Color_KimLoaiKiem"
+                     Color="#FFB74D" />
+    <SolidColorBrush x:Key="Color_KimLoaiKiemTho"
+                     Color="#FFF176" />
+    <SolidColorBrush x:Key="Color_KimLoaiChuyenTiep"
+                     Color="#F08080" />
+    <SolidColorBrush x:Key="Color_KimLoaiSauChuyenTiep"
+                     Color="#AED6F1" />
+    <SolidColorBrush x:Key="Color_PhiKim"
+                     Color="#81C784" />
+    <SolidColorBrush x:Key="Color_AKim"
+                     Color="#4DB6AC" />
+    <SolidColorBrush x:Key="Color_Halogen"
+                     Color="#E1BEE7" />
+    <SolidColorBrush x:Key="Color_KhiHiem"
+                     Color="#85C1E9" />
+    <SolidColorBrush x:Key="Color_HoLanthan"
+                     Color="#F48FB1" />
+    <SolidColorBrush x:Key="Color_HoActini"
+                     Color="#CE93D8" />
+    <SolidColorBrush x:Key="Color_Unknown"
+                     Color="#E5E7E9" />
+</ResourceDictionary>

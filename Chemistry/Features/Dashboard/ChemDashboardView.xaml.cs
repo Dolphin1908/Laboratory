@@ -11,14 +11,14 @@ using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
 
-namespace Chemistry.Features.Main
+namespace Chemistry.Features.Dashboard
 {
     /// <summary>
-    /// Interaction logic for ChemMainView.xaml
+    /// Interaction logic for ChemDashboardView.xaml
     /// </summary>
-    public partial class ChemMainView : UserControl
+    public partial class ChemDashboardView : UserControl
     {
-        public ChemMainView()
+        public ChemDashboardView()
         {
             InitializeComponent();
         }

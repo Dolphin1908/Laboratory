@@ -19,7 +19,10 @@
                 <ResourceDictionary Source="./Resources/Themes/Light.xaml" />
 
                 <ResourceDictionary Source="./Resources/DataTemplates/MainTemplate.xaml" />
+                
                 <ResourceDictionary Source="./Resources/DataTemplates/ChemistryTemplate.xaml" />
+                <ResourceDictionary Source="/Chemistry;component/Resources/DataTemplates/PeriodicTableTemplate.xaml" />
+                
                 <ResourceDictionary Source="/Resources/DataTemplates/PhysicsTemplate.xaml" />
             </ResourceDictionary.MergedDictionaries>
         </ResourceDictionary>

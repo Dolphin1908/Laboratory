@@ -5,7 +5,7 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 using System.Windows;
-using Wpf.App.Messages;
+using Core.Messages;
 
 namespace Wpf.App.Features.Dashboard
 {

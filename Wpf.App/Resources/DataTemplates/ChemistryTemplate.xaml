@@ -1,7 +1,15 @@
 ﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-                    xmlns:main="clr-namespace:Chemistry.Features.Main;assembly=Chemistry">
+                    xmlns:main="clr-namespace:Chemistry.Features.Shell;assembly=Chemistry"
+                    xmlns:dashboard="clr-namespace:Chemistry.Features.Dashboard;assembly=Chemistry"
+                    xmlns:periodic="clr-namespace:Chemistry.Features.PeriodicTable.Main;assembly=Chemistry">
     <DataTemplate DataType="{x:Type main:ChemMainViewModel}">
-        <main:ChemMainView/>
+        <main:ChemMainView />
+    </DataTemplate>
+    <DataTemplate DataType="{x:Type dashboard:ChemDashboardViewModel}">
+        <dashboard:ChemDashboardView/>
+    </DataTemplate>
+    <DataTemplate DataType="{x:Type periodic:PeriodicTableViewModel}">
+        <periodic:PeriodicTableView/>
     </DataTemplate>
 </ResourceDictionary>

@@ -3,7 +3,7 @@ using CommunityToolkit.Mvvm.Messaging;
 using System;
 using System.Collections.Generic;
 using System.Text;
-using Wpf.App.Messages;
+using Core.Messages;
 
 namespace Wpf.App.Features.Navigation
 {

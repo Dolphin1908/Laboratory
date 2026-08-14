@@ -6,7 +6,7 @@ using System.Windows;
 using CommunityToolkit.Mvvm.Input;
 using CommunityToolkit.Mvvm.Messaging;
 
-using Wpf.App.Messages;
+using Core.Messages;
 
 namespace Wpf.App.Features.ControlBar
 {
