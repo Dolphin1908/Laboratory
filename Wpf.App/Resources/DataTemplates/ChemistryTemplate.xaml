@@ -2,7 +2,8 @@
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:main="clr-namespace:Chemistry.Features.Shell;assembly=Chemistry"
                     xmlns:dashboard="clr-namespace:Chemistry.Features.Dashboard;assembly=Chemistry"
-                    xmlns:periodic="clr-namespace:Chemistry.Features.PeriodicTable.Main;assembly=Chemistry">
+                    xmlns:periodic="clr-namespace:Chemistry.Features.PeriodicTable.Main;assembly=Chemistry"
+                    xmlns:compounds="clr-namespace:Chemistry.Features.Compounds.Main;assembly=Chemistry">
     <DataTemplate DataType="{x:Type main:ChemMainViewModel}">
         <main:ChemMainView />
     </DataTemplate>
@@ -11,5 +12,8 @@
     </DataTemplate>
     <DataTemplate DataType="{x:Type periodic:PeriodicTableViewModel}">
         <periodic:PeriodicTableView/>
+    </DataTemplate>
+    <DataTemplate DataType="{x:Type compounds:CompoundViewModel}">
+        <compounds:CompoundView/>
     </DataTemplate>
 </ResourceDictionary>

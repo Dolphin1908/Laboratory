@@ -1,4 +1,5 @@
-﻿using Chemistry.Features.Dashboard;
+﻿using Chemistry.Features.Compounds.Main;
+using Chemistry.Features.Dashboard;
 using Chemistry.Features.PeriodicTable.Main;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Messaging;
@@ -71,6 +72,9 @@ namespace Chemistry.Features.Shell
                     break;
                 case "PeriodicTable":
                     nextVM = _serviceProvider.GetRequiredService<PeriodicTableViewModel>();
+                    break;
+                case "Compound":
+                    nextVM = _serviceProvider.GetRequiredService<CompoundViewModel>();
                     break;
             }
 

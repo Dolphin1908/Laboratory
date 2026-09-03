@@ -19,6 +19,8 @@ using Chemistry.Features.PeriodicTable.Main;
 using Chemistry.Features.PeriodicTable.Models;
 using Chemistry.Providers.PeriodicTable;
 
+using Chemistry.Features.Compounds.Main;
+
 using Physics.Features.Main;
 using Chemistry.Features.Shell;
 
@@ -71,6 +73,8 @@ namespace Wpf.App
                     "ChemDb",
                     (serviceProvider, key) => new SqliteRepository<ElementModel>(connectionStringBuilder.ToString()));
             services.AddScoped<IPeriodicTableProvider, PeriodicTableProvider>();
+
+            services.AddTransient<CompoundViewModel>();
 
             services.AddTransient<MainWindow>();
 

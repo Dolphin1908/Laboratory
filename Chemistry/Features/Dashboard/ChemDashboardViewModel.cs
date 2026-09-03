@@ -26,6 +26,12 @@ namespace Chemistry.Features.Dashboard
         }
 
         [RelayCommand]
+        private void NavigateToCompound()
+        {
+            _messenger.Send(new ChemNavigationMessage("Compound"));
+        }
+
+        [RelayCommand]
         private void GoBack()
         {
             _messenger.Send(new ChemNavigationMessage("GoBack"));

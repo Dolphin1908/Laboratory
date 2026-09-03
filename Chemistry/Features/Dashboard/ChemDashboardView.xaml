@@ -629,6 +629,76 @@
                             </StackPanel>
                         </Button>
 
+                        <Button Command="{Binding NavigateToCompoundCommand}"
+                                Margin="0,5,0,5"
+                                Padding="0"
+                                HorizontalAlignment="Stretch"
+                                VerticalAlignment="Stretch"
+                                HorizontalContentAlignment="Stretch"
+                                VerticalContentAlignment="Stretch"
+                                Cursor="Hand">
+                            <Button.Style>
+                                <Style TargetType="Button">
+                                    <Setter Property="BorderBrush"
+                                            Value="{DynamicResource BorderPrimary}" />
+                                    <Setter Property="Background"
+                                            Value="{DynamicResource BgSecondary}" />
+                                    <Setter Property="BorderThickness"
+                                            Value="1" />
+
+                                    <Setter Property="Template">
+                                        <Setter.Value>
+                                            <ControlTemplate TargetType="Button">
+                                                <Border Background="{TemplateBinding Background}"
+                                                        BorderBrush="{TemplateBinding BorderBrush}"
+                                                        BorderThickness="1"
+                                                        CornerRadius="15">
+                                                    <ContentPresenter Margin="10"
+                                                                      HorizontalAlignment="Stretch"
+                                                                      VerticalAlignment="Stretch" />
+                                                </Border>
+                                            </ControlTemplate>
+                                        </Setter.Value>
+                                    </Setter>
+                                    <Style.Triggers>
+                                        <Trigger Property="IsMouseOver"
+                                                 Value="True">
+                                            <Setter Property="Background"
+                                                    Value="{DynamicResource ChemBrandBackgroundHover}" />
+                                            <Setter Property="BorderBrush"
+                                                    Value="{DynamicResource ChemBrandBorderHover}" />
+                                        </Trigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Button.Style>
+
+                            <StackPanel Orientation="Horizontal"
+                                        HorizontalAlignment="Left">
+                                <Border CornerRadius="25"
+                                        Margin="0,0,10,0"
+                                        Width="50"
+                                        Height="50"
+                                        Background="{DynamicResource ChemBrandBackground}">
+                                    <materialDesign:PackIcon Kind="Atom"
+                                                             Width="36"
+                                                             Height="36"
+                                                             Margin="5,0"
+                                                             Foreground="{DynamicResource ChemBrand}"
+                                                             HorizontalAlignment="Center"
+                                                             VerticalAlignment="Center" />
+                                </Border>
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock Text="Hợp chất"
+                                               FontSize="16"
+                                               Margin="0,0,5,5"
+                                               FontWeight="Bold" />
+                                    <TextBlock Text="Tra cứu các hợp chất"
+                                               FontSize="12"
+                                               Margin="0,0,5,0" />
+                                </StackPanel>
+                            </StackPanel>
+                        </Button>
+
                         <Button Command="{Binding }"
                                 Margin="0,5,0,5"
                                 Padding="0"
