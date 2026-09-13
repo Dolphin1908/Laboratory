@@ -23,6 +23,8 @@ using Chemistry.Features.Compounds.Main;
 
 using Physics.Features.Main;
 using Chemistry.Features.Shell;
+using Shared.Services.Auth;
+using Wpf.App.Features.Auth;
 
 namespace Wpf.App
 {
@@ -58,16 +60,19 @@ namespace Wpf.App
             services.AddSingleton(config);
 
             services.AddSingleton<IMessenger>(WeakReferenceMessenger.Default);
+            services.AddSingleton<IAuthService, AuthService>();
 
+            // Shell View Models
             services.AddSingleton<MainViewModel>();
             services.AddSingleton<NavigationViewModel>();
             services.AddSingleton<ControlBarViewModel>();
-
             services.AddTransient<DashboardViewModel>();
+            services.AddTransient<AuthViewModel>();
+
+
+            // Chemistry View Models
             services.AddTransient<ChemMainViewModel>();
             services.AddTransient<ChemDashboardViewModel>();
-            services.AddTransient<PhysicsMainViewModel>();
-
             services.AddTransient<PeriodicTableViewModel>();
             services.AddKeyedScoped<IDataRepository<ElementModel>>(
                     "ChemDb",
@@ -75,6 +80,9 @@ namespace Wpf.App
             services.AddScoped<IPeriodicTableProvider, PeriodicTableProvider>();
 
             services.AddTransient<CompoundViewModel>();
+
+            // Physics View Models
+            services.AddTransient<PhysicsMainViewModel>();
 
             services.AddTransient<MainWindow>();
 

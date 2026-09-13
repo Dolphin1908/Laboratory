@@ -14,115 +14,111 @@
              TextOptions.TextFormattingMode="Ideal"
              TextOptions.TextRenderingMode="Auto"
              mc:Ignorable="d">
-    <Border MaxWidth="160"
-            Margin="0,0,0,0"
-            BorderBrush="{DynamicResource BorderPrimary}"
+
+    <UserControl.Resources>
+        <!-- Gom Style chung để không phải lặp lại TextBlock ở từng Item -->
+        <Style TargetType="wpfui:NavigationViewItem"
+               BasedOn="{StaticResource {x:Type wpfui:NavigationViewItem}}">
+            <Setter Property="FontSize"
+                    Value="15" />
+            <Setter Property="FontWeight"
+                    Value="SemiBold" />
+            <Setter Property="Margin"
+                    Value="0,2" />
+        </Style>
+    </UserControl.Resources>
+
+    <Border BorderBrush="{DynamicResource BorderPrimary}"
             BorderThickness="0,0,1,0">
+
+        <!-- Dùng OpenPaneLength thay cho MaxWidth, chỉnh PaneDisplayMode="Left" chuẩn Sidebar -->
         <wpfui:NavigationView x:Name="RootNavigation"
-                              HorizontalAlignment="Center"
+                              PaneDisplayMode="Left"
+                              OpenPaneLength="200"
                               IsBackButtonVisible="Collapsed"
                               Loaded="RootNavigation_Loaded">
 
+            <!-- ========================================== -->
+            <!-- MENU CHÍNH (MAIN FEATURES)                 -->
+            <!-- ========================================== -->
             <wpfui:NavigationView.MenuItems>
-                <!--  Dashboard  -->
-                <wpfui:NavigationViewItem Command="{Binding NavigateToDashboardCommand}">
-                    <wpfui:NavigationViewItem.Content>
-                        <TextBlock FontSize="16"
-                                   FontWeight="DemiBold"
-                                   Text="Dashboard" />
-                    </wpfui:NavigationViewItem.Content>
+                <wpfui:NavigationViewItem Content="Dashboard"
+                                          Command="{Binding NavigateToDashboardCommand}">
                     <wpfui:NavigationViewItem.Icon>
-                        <wpfui:SymbolIcon FontSize="24"
-                                          Symbol="Home12" />
+                        <wpfui:SymbolIcon Symbol="Home24"
+                                          FontSize="22" />
                     </wpfui:NavigationViewItem.Icon>
                 </wpfui:NavigationViewItem>
 
-                <!--  Periodic Table  -->
-                <wpfui:NavigationViewItem Command="{Binding NavigateToChemistryMainViewCommand}">
-                    <wpfui:NavigationViewItem.Content>
-                        <TextBlock FontSize="16"
-                                   FontWeight="DemiBold"
-                                   Text="Chemistry" />
-                    </wpfui:NavigationViewItem.Content>
+                <wpfui:NavigationViewItem Content="Chemistry"
+                                          Command="{Binding NavigateToChemistryMainViewCommand}">
                     <wpfui:NavigationViewItem.Icon>
-                        <wpfui:SymbolIcon FontSize="24"
-                                          Symbol="Beaker16" />
+                        <wpfui:SymbolIcon Symbol="Beaker24"
+                                          FontSize="22" />
                     </wpfui:NavigationViewItem.Icon>
                 </wpfui:NavigationViewItem>
 
-                <!--  Toolkit  -->
-                <wpfui:NavigationViewItem Command="{Binding .}">
-                    <wpfui:NavigationViewItem.Content>
-                        <TextBlock FontSize="16"
-                                   FontWeight="DemiBold"
-                                   Text="Toolkits" />
-                    </wpfui:NavigationViewItem.Content>
+                <wpfui:NavigationViewItem Content="Toolkits"
+                                          Command="{Binding .}">
                     <wpfui:NavigationViewItem.Icon>
-                        <wpfui:SymbolIcon FontSize="24"
-                                          Symbol="Toolbox12" />
+                        <wpfui:SymbolIcon Symbol="Toolbox24"
+                                          FontSize="22" />
                     </wpfui:NavigationViewItem.Icon>
                 </wpfui:NavigationViewItem>
             </wpfui:NavigationView.MenuItems>
 
+            <!-- ========================================== -->
+            <!-- MENU DƯỚI (FOOTER & AUTHENTICATION)        -->
+            <!-- ========================================== -->
             <wpfui:NavigationView.FooterMenuItems>
-                <wpfui:NavigationViewItem Command="{Binding .}">
-                    <wpfui:NavigationViewItem.Content>
-                        <TextBlock FontSize="16"
-                                   FontWeight="DemiBold"
-                                   Foreground="#F2CB5C"
-                                   Text="Teacher Panel" />
-                    </wpfui:NavigationViewItem.Content>
+
+                <!-- Khu vực dành riêng cho Giáo viên / Admin -->
+                <wpfui:NavigationViewItem Content="Teacher Panel"
+                                          Command="{Binding .}"
+                                          Foreground="{DynamicResource StatusWarning}">
                     <wpfui:NavigationViewItem.Icon>
-                        <wpfui:SymbolIcon Filled="True"
-                                          FontSize="24"
-                                          Foreground="#F2CB5C"
-                                          Symbol="Star24" />
+                        <wpfui:SymbolIcon Symbol="Star24"
+                                          Filled="True"
+                                          FontSize="22"
+                                          Foreground="{DynamicResource StatusWarning}" />
                     </wpfui:NavigationViewItem.Icon>
                 </wpfui:NavigationViewItem>
 
-                <wpfui:NavigationViewItem>
-                    <wpfui:NavigationViewItem.Content>
-                        <TextBlock FontSize="16"
-                                   FontWeight="DemiBold"
-                                   Text="Username" />
-                    </wpfui:NavigationViewItem.Content>
+                <wpfui:NavigationViewItem Content="Username"
+                                          Foreground="{DynamicResource BrandPrimary}">
                     <wpfui:NavigationViewItem.Icon>
-                        <wpfui:SymbolIcon Filled="True"
-                                          FontSize="24"
-                                          Symbol="PersonCircle24" />
+                        <wpfui:SymbolIcon Symbol="PersonCircle24"
+                                          Filled="True"
+                                          FontSize="22"
+                                          Foreground="{DynamicResource BrandPrimary}" />
                     </wpfui:NavigationViewItem.Icon>
                 </wpfui:NavigationViewItem>
 
-                <wpfui:NavigationViewItem Command="{Binding .}">
-                    <wpfui:NavigationViewItem.Content>
-                        <TextBlock FontSize="16"
-                                   FontWeight="DemiBold"
-                                   Foreground="Red"
-                                   Text="Logout" />
-                    </wpfui:NavigationViewItem.Content>
-                    <wpfui:NavigationViewItem.Icon>
-                        <wpfui:SymbolIcon Filled="True"
-                                          FontSize="24"
-                                          Foreground="Red"
-                                          Symbol="SignOut20" />
-                    </wpfui:NavigationViewItem.Icon>
-                </wpfui:NavigationViewItem>
-
-                <wpfui:NavigationViewItem Command="{Binding .}"
+                <!-- Đăng xuất -->
+                <wpfui:NavigationViewItem Content="Logout"
+                                          Command="{Binding .}"
+                                          Foreground="{DynamicResource StatusError}"
                                           Visibility="Collapsed">
-                    <wpfui:NavigationViewItem.Content>
-                        <TextBlock FontSize="16"
-                                   FontWeight="DemiBold"
-                                   Foreground="SpringGreen"
-                                   Text="Login" />
-                    </wpfui:NavigationViewItem.Content>
                     <wpfui:NavigationViewItem.Icon>
-                        <wpfui:SymbolIcon Filled="True"
-                                          FontSize="24"
-                                          Foreground="SpringGreen"
-                                          Symbol="Key16" />
+                        <wpfui:SymbolIcon Symbol="SignOut24"
+                                          Filled="True"
+                                          FontSize="22"
+                                          Foreground="{DynamicResource StatusError}" />
                     </wpfui:NavigationViewItem.Icon>
                 </wpfui:NavigationViewItem>
+
+                <!-- Đăng nhập -->
+                <wpfui:NavigationViewItem Content="Login"
+                                          Command="{Binding NavigateToAuthViewCommand}"
+                                          Foreground="{DynamicResource StatusSuccess}">
+                    <wpfui:NavigationViewItem.Icon>
+                        <wpfui:SymbolIcon Symbol="Key24"
+                                          Filled="True"
+                                          FontSize="22"
+                                          Foreground="{DynamicResource StatusSuccess}" />
+                    </wpfui:NavigationViewItem.Icon>
+                </wpfui:NavigationViewItem>
+
             </wpfui:NavigationView.FooterMenuItems>
         </wpfui:NavigationView>
     </Border>

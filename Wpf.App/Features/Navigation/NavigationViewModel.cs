@@ -23,6 +23,12 @@ namespace Wpf.App.Features.Navigation
         }
 
         [RelayCommand]
+        public void NavigateToAuthView()
+        {
+            _messenger.Send(new NavigationMessage("Authentication"));
+        }
+
+        [RelayCommand]
         public void NavigateToChemistryMainView()
         {
             _messenger.Send(new NavigationMessage("Chemistry"));
