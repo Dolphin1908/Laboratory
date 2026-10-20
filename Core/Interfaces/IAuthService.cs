@@ -12,6 +12,7 @@ namespace Core.Interfaces
         bool IsAuthenticated { get; }
 
         Task<bool> LoginAsync(string username, string password);
+        Task<(bool IsSuccess, string ErrorMessage)> RegisterAsync(User newUser, string rawPassword);
         void Logout();
 
         bool HasRole(UserRole requiredRole);

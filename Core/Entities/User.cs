@@ -1,10 +1,12 @@
-﻿using Core.Enums;
+﻿using Core.Attributes;
+using Core.Enums;
 using System;
 using System.Collections.Generic;
 using System.Text;
 
 namespace Core.Entities
 {
+    [MongoStorage("Authentication", "Users")]
     public class User : BaseEntity
     {
         public string Username { get; set; } = string.Empty;
