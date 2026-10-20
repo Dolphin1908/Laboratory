@@ -19,12 +19,12 @@ namespace Chemistry.Providers.PeriodicTable
 
         public async Task<IEnumerable<ElementModel>> GetAllElementsAsync()
         {
-            return await _repo.GetAllAsync("elements");
+            return await _repo.GetAllAsync();
         }
 
         public async Task<ElementModel?> GetElementByAtomicNumberAsync(int atomicNumber)
         {
-            throw new NotImplementedException();
+            return await _repo.FindOneAsync(e => e.AtomicNumber == atomicNumber);
         }
     }
 }

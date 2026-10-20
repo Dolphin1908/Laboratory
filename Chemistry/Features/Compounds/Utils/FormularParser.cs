@@ -4,6 +4,7 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 using System.Text.RegularExpressions;
+using System.Linq; // Bắt buộc phải có để dùng FirstOrDefault
 
 namespace Chemistry.Features.Compounds.Utils
 {
