@@ -42,7 +42,7 @@
             <!-- MENU CHÍNH (MAIN FEATURES)                 -->
             <!-- ========================================== -->
             <wpfui:NavigationView.MenuItems>
-                <wpfui:NavigationViewItem Content="Dashboard"
+                <wpfui:NavigationViewItem Content="Trang chủ"
                                           Command="{Binding NavigateToDashboardCommand}">
                     <wpfui:NavigationViewItem.Icon>
                         <wpfui:SymbolIcon Symbol="Home24"
@@ -50,7 +50,7 @@
                     </wpfui:NavigationViewItem.Icon>
                 </wpfui:NavigationViewItem>
 
-                <wpfui:NavigationViewItem Content="Chemistry"
+                <wpfui:NavigationViewItem Content="Hóa học"
                                           Command="{Binding NavigateToChemistryMainViewCommand}">
                     <wpfui:NavigationViewItem.Icon>
                         <wpfui:SymbolIcon Symbol="Beaker24"
@@ -58,7 +58,7 @@
                     </wpfui:NavigationViewItem.Icon>
                 </wpfui:NavigationViewItem>
 
-                <wpfui:NavigationViewItem Content="Toolkits"
+                <wpfui:NavigationViewItem Content="Bộ công cụ"
                                           Command="{Binding .}">
                     <wpfui:NavigationViewItem.Icon>
                         <wpfui:SymbolIcon Symbol="Toolbox24"
@@ -73,18 +73,43 @@
             <wpfui:NavigationView.FooterMenuItems>
 
                 <!-- Khu vực dành riêng cho Giáo viên / Admin -->
-                <wpfui:NavigationViewItem Content="Teacher Panel"
-                                          Command="{Binding .}"
-                                          Foreground="{DynamicResource StatusWarning}">
+                <wpfui:NavigationViewItem Content="Quản trị viên"
+                          Command="{Binding .}"
+                          Foreground="{DynamicResource RoleAdmin}"
+                          Visibility="{Binding IsTeacher, Converter={StaticResource TrueFalseToVisibilityConverter}}">
                     <wpfui:NavigationViewItem.Icon>
-                        <wpfui:SymbolIcon Symbol="Star24"
-                                          Filled="True"
-                                          FontSize="22"
-                                          Foreground="{DynamicResource StatusWarning}" />
+                        <wpfui:SymbolIcon Symbol="ShieldKeyhole24"
+                          Filled="True"
+                          FontSize="22"
+                          Foreground="{DynamicResource RoleAdmin}" />
                     </wpfui:NavigationViewItem.Icon>
                 </wpfui:NavigationViewItem>
 
-                <wpfui:NavigationViewItem Content="Username"
+                <wpfui:NavigationViewItem Content="Quản lý"
+                                          Command="{Binding .}"
+                                          Foreground="{DynamicResource RoleManager}"
+                                          Visibility="{Binding IsTeacher, Converter={StaticResource TrueFalseToVisibilityConverter}}">
+                    <wpfui:NavigationViewItem.Icon>
+                        <wpfui:SymbolIcon Symbol="PersonStar24"
+                                          Filled="True"
+                                          FontSize="22"
+                                          Foreground="{DynamicResource RoleManager}" />
+                    </wpfui:NavigationViewItem.Icon>
+                </wpfui:NavigationViewItem>
+                
+                <wpfui:NavigationViewItem Content="Giáo viên"
+                                          Command="{Binding .}"
+                                          Foreground="{DynamicResource RoleTeacher}"
+                                          Visibility="{Binding IsTeacher, Converter={StaticResource TrueFalseToVisibilityConverter}}">
+                    <wpfui:NavigationViewItem.Icon>
+                        <wpfui:SymbolIcon Symbol="HatGraduation24"
+                                          Filled="True"
+                                          FontSize="22"
+                                          Foreground="{DynamicResource RoleTeacher}" />
+                    </wpfui:NavigationViewItem.Icon>
+                </wpfui:NavigationViewItem>
+
+                <wpfui:NavigationViewItem Content="{Binding CurrentUserName}"
                                           Foreground="{DynamicResource BrandPrimary}">
                     <wpfui:NavigationViewItem.Icon>
                         <wpfui:SymbolIcon Symbol="PersonCircle24"
@@ -95,10 +120,10 @@
                 </wpfui:NavigationViewItem>
 
                 <!-- Đăng xuất -->
-                <wpfui:NavigationViewItem Content="Logout"
-                                          Command="{Binding .}"
+                <wpfui:NavigationViewItem Content="Đăng xuất"
+                                          Command="{Binding LogoutCommand}"
                                           Foreground="{DynamicResource StatusError}"
-                                          Visibility="Collapsed">
+                                          Visibility="{Binding IsAuthenticated, Converter={StaticResource TrueFalseToVisibilityConverter}}">
                     <wpfui:NavigationViewItem.Icon>
                         <wpfui:SymbolIcon Symbol="SignOut24"
                                           Filled="True"
@@ -108,9 +133,10 @@
                 </wpfui:NavigationViewItem>
 
                 <!-- Đăng nhập -->
-                <wpfui:NavigationViewItem Content="Login"
+                <wpfui:NavigationViewItem Content="Đăng nhập"
                                           Command="{Binding NavigateToAuthViewCommand}"
-                                          Foreground="{DynamicResource StatusSuccess}">
+                                          Foreground="{DynamicResource StatusSuccess}"
+                                          Visibility="{Binding IsUnauthenticated, Converter={StaticResource TrueFalseToVisibilityConverter}}">
                     <wpfui:NavigationViewItem.Icon>
                         <wpfui:SymbolIcon Symbol="Key24"
                                           Filled="True"

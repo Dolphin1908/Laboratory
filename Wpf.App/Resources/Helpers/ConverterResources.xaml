@@ -4,5 +4,6 @@
 
     <cv:IsLessThanConverter x:Key="IsLessThanConverter" />
     <cv:NullToVisibilityConverter x:Key="NullToVisibilityConverter" />
+    <cv:TrueFalseToVisibilityConverter x:Key="TrueFalseToVisibilityConverter" />
 
 </ResourceDictionary>

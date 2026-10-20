@@ -18,49 +18,56 @@
              mc:Ignorable="d">
 
     <UserControl.Resources>
-        <Storyboard x:Key="FloatAnimation1"
-                    RepeatBehavior="Forever"
-                    AutoReverse="True">
-            <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)"
-                             From="0"
-                             To="-12"
-                             Duration="0:0:3">
+        <!-- 1. Style tự động đổi màu Placeholder cho TextBox -->
+        <Style TargetType="wpfui:TextBox" BasedOn="{StaticResource {x:Type wpfui:TextBox}}">
+            <!-- Màu của chữ gõ vào (Đậm, rõ nét) -->
+            <Setter Property="Foreground" Value="{DynamicResource TextPrimary}"/>
+            <Style.Resources>
+                <!-- Trick: Xâm nhập vào TextBlock cấu tạo nên Placeholder -->
+                <Style TargetType="TextBlock">
+                    <!-- Màu của chữ Placeholder (Nhạt, mờ) -->
+                    <Setter Property="Foreground" Value="{DynamicResource TextDisabled}"/>
+                </Style>
+            </Style.Resources>
+        </Style>
+
+        <!-- 2. Style tự động đổi màu Placeholder cho PasswordBox -->
+        <Style TargetType="wpfui:PasswordBox" BasedOn="{StaticResource {x:Type wpfui:PasswordBox}}">
+            <!-- Màu của dấu chấm mật khẩu -->
+            <Setter Property="Foreground" Value="{DynamicResource TextPrimary}"/>
+            <Style.Resources>
+                <!-- Trick: Xâm nhập vào TextBlock của Placeholder -->
+                <Style TargetType="TextBlock">
+                    <Setter Property="Foreground" Value="{DynamicResource TextDisabled}"/>
+                </Style>
+            </Style.Resources>
+        </Style>
+
+        <Storyboard x:Key="FloatAnimation1" RepeatBehavior="Forever" AutoReverse="True">
+            <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)" From="0" To="-12" Duration="0:0:3">
                 <DoubleAnimation.EasingFunction>
-                    <SineEase EasingMode="EaseInOut" />
+                    <SineEase EasingMode="EaseInOut"/>
                 </DoubleAnimation.EasingFunction>
             </DoubleAnimation>
         </Storyboard>
 
-        <Storyboard x:Key="FloatAnimation2"
-                    RepeatBehavior="Forever"
-                    AutoReverse="True">
-            <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)"
-                             From="0"
-                             To="15"
-                             Duration="0:0:4">
+        <Storyboard x:Key="FloatAnimation2" RepeatBehavior="Forever" AutoReverse="True">
+            <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)" From="0" To="15" Duration="0:0:4">
                 <DoubleAnimation.EasingFunction>
-                    <SineEase EasingMode="EaseInOut" />
+                    <SineEase EasingMode="EaseInOut"/>
                 </DoubleAnimation.EasingFunction>
             </DoubleAnimation>
         </Storyboard>
 
         <Storyboard x:Key="CardEntranceAnimation">
-            <DoubleAnimation Storyboard.TargetName="MainCard"
-                             Storyboard.TargetProperty="Opacity"
-                             From="0"
-                             To="1"
-                             Duration="0:0:0.8">
+            <DoubleAnimation Storyboard.TargetName="MainCard" Storyboard.TargetProperty="Opacity" From="0" To="1" Duration="0:0:0.8">
                 <DoubleAnimation.EasingFunction>
-                    <CubicEase EasingMode="EaseOut" />
+                    <CubicEase EasingMode="EaseOut"/>
                 </DoubleAnimation.EasingFunction>
             </DoubleAnimation>
-            <DoubleAnimation Storyboard.TargetName="MainCardTransform"
-                             Storyboard.TargetProperty="Y"
-                             From="40"
-                             To="0"
-                             Duration="0:0:0.8">
+            <DoubleAnimation Storyboard.TargetName="MainCardTransform" Storyboard.TargetProperty="Y" From="40" To="0" Duration="0:0:0.8">
                 <DoubleAnimation.EasingFunction>
-                    <CubicEase EasingMode="EaseOut" />
+                    <CubicEase EasingMode="EaseOut"/>
                 </DoubleAnimation.EasingFunction>
             </DoubleAnimation>
         </Storyboard>
@@ -68,11 +75,9 @@
 
     <UserControl.Triggers>
         <EventTrigger RoutedEvent="FrameworkElement.Loaded">
-            <BeginStoryboard Storyboard="{StaticResource CardEntranceAnimation}" />
-            <BeginStoryboard Storyboard="{StaticResource FloatAnimation1}"
-                             x:Name="Float1" />
-            <BeginStoryboard Storyboard="{StaticResource FloatAnimation2}"
-                             x:Name="Float2" />
+            <BeginStoryboard Storyboard="{StaticResource CardEntranceAnimation}"/>
+            <BeginStoryboard Storyboard="{StaticResource FloatAnimation1}" x:Name="Float1"/>
+            <BeginStoryboard Storyboard="{StaticResource FloatAnimation2}" x:Name="Float2"/>
         </EventTrigger>
     </UserControl.Triggers>
 
@@ -80,68 +85,44 @@
         <!-- NỀN TRÀN VIỀN -->
         <Border IsHitTestVisible="False">
             <Border.Background>
-                <LinearGradientBrush StartPoint="0,0"
-                                     EndPoint="1,1">
-                    <GradientStop Color="#E0E7FF"
-                                  Offset="0.0" />
-                    <GradientStop Color="#BAE6FD"
-                                  Offset="1.0" />
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                    <GradientStop Color="#E0E7FF" Offset="0.0"/>
+                    <GradientStop Color="#BAE6FD" Offset="1.0"/>
                 </LinearGradientBrush>
             </Border.Background>
         </Border>
 
         <!-- BLOBS MỜ ẢO -->
-        <Canvas Opacity="0.8"
-                IsHitTestVisible="False">
-            <Ellipse Width="600"
-                     Height="600"
-                     Fill="#6693C5FD"
-                     Canvas.Top="-150"
-                     Canvas.Left="-100">
+        <Canvas Opacity="0.8" IsHitTestVisible="False">
+            <Ellipse Width="600" Height="600" Fill="#6693C5FD" Canvas.Top="-150" Canvas.Left="-100">
                 <Ellipse.Effect>
-                    <BlurEffect Radius="120" />
+                    <BlurEffect Radius="120"/>
                 </Ellipse.Effect>
             </Ellipse>
-            <Ellipse Width="550"
-                     Height="550"
-                     Fill="#66C4B5FD"
-                     Canvas.Bottom="-100"
-                     Canvas.Right="-100">
+            <Ellipse Width="550" Height="550" Fill="#66C4B5FD" Canvas.Bottom="-100" Canvas.Right="-100">
                 <Ellipse.Effect>
-                    <BlurEffect Radius="120" />
+                    <BlurEffect Radius="120"/>
                 </Ellipse.Effect>
             </Ellipse>
         </Canvas>
 
-        <ScrollViewer VerticalScrollBarVisibility="Auto"
-                      HorizontalScrollBarVisibility="Disabled">
+        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
 
-            <Border x:Name="MainCard"
-                    MaxWidth="1000"
-                    VerticalAlignment="Center"
-                    Margin="24"
-                    HorizontalAlignment="Center"
-                    Background="#80FFFFFF"
-                    BorderBrush="#99FFFFFF"
-                    BorderThickness="1"
-                    CornerRadius="32"
-                    ClipToBounds="True"
-                    Opacity="0">
+            <Border x:Name="MainCard" MaxWidth="1000" VerticalAlignment="Center" Margin="24,40" HorizontalAlignment="Center"
+                    Background="#80FFFFFF" BorderBrush="#99FFFFFF" BorderThickness="1" 
+                    CornerRadius="32" ClipToBounds="True" Opacity="0">
 
                 <Border.RenderTransform>
-                    <TranslateTransform x:Name="MainCardTransform"
-                                        Y="40" />
+                    <TranslateTransform x:Name="MainCardTransform" Y="40"/>
                 </Border.RenderTransform>
                 <Border.Effect>
-                    <DropShadowEffect BlurRadius="40"
-                                      ShadowDepth="10"
-                                      Opacity="0.08" />
+                    <DropShadowEffect BlurRadius="40" ShadowDepth="10" Opacity="0.08"/>
                 </Border.Effect>
 
                 <Grid>
                     <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="*" />
-                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="11*" />
+                        <ColumnDefinition Width="9*" />
                     </Grid.ColumnDefinitions>
 
                     <!-- ========================================== -->
@@ -150,143 +131,79 @@
                     <Grid>
                         <Grid.Style>
                             <Style TargetType="Grid">
-                                <Setter Property="Grid.Column"
-                                        Value="0" />
-                                <Setter Property="Margin"
-                                        Value="48,48,24,48" />
-                                <Setter Property="Visibility"
-                                        Value="Visible" />
+                                <Setter Property="Grid.Column" Value="0"/>
+                                <Setter Property="Margin" Value="48,48,24,48"/>
+                                <Setter Property="Visibility" Value="Visible"/>
                                 <Style.Triggers>
-                                    <DataTrigger Binding="{Binding ElementName=RootContainer, Path=ActualWidth, Converter={StaticResource IsLessThanConverter}, ConverterParameter=850}"
-                                                 Value="True">
-                                        <!-- Ẩn cột trái khi màn hình < 850 -->
-                                        <Setter Property="Visibility"
-                                                Value="Collapsed" />
+                                    <DataTrigger Binding="{Binding ElementName=RootContainer, Path=ActualWidth, Converter={StaticResource IsLessThanConverter}, ConverterParameter=850}" Value="True">
+                                        <Setter Property="Visibility" Value="Collapsed"/>
                                     </DataTrigger>
                                 </Style.Triggers>
                             </Style>
                         </Grid.Style>
 
-                        <StackPanel VerticalAlignment="Center"
-                                    HorizontalAlignment="Center">
-                            <TextBlock Text="Khám phá giới hạn"
-                                       FontSize="42"
-                                       FontWeight="Black"
-                                       Margin="0,0,0,-4" />
-                            <TextBlock Text="của tri thức."
-                                       FontSize="42"
-                                       FontWeight="Black"
-                                       Foreground="{DynamicResource BrandPrimary}" />
+                        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                            <TextBlock Text="Khám phá giới hạn" FontSize="42" FontWeight="Black" Margin="0,0,0,-4"/>
+                            <TextBlock Text="của tri thức." FontSize="42" FontWeight="Black" Foreground="{DynamicResource BrandPrimary}"/>
                             <TextBlock Text="Đây là phòng thí nghiệm kỹ thuật số của bạn, nơi mọi lý thuyết đều được chứng minh bằng thực hành."
-                                       TextWrapping="Wrap"
-                                       FontSize="15"
-                                       Foreground="{DynamicResource TextSecondary}"
-                                       Margin="0,16,0,40"
-                                       MaxWidth="380"
-                                       HorizontalAlignment="Left"
-                                       LineHeight="22" />
+                                       TextWrapping="Wrap" FontSize="15" Foreground="{DynamicResource TextSecondary}" Margin="0,16,0,40" MaxWidth="380" HorizontalAlignment="Left" LineHeight="22"/>
 
-                            <Grid Height="160"
-                                  HorizontalAlignment="Left"
-                                  Width="400">
+                            <Grid Height="160" HorizontalAlignment="Left" Width="400">
                                 <!-- Widget 1 -->
-                                <Border Background="{DynamicResource BgSecondary}"
-                                        CornerRadius="16"
-                                        Padding="20"
-                                        Width="260"
-                                        Height="110"
-                                        HorizontalAlignment="Left"
-                                        VerticalAlignment="Top"
-                                        BorderThickness="1"
-                                        BorderBrush="{DynamicResource BorderPrimary}">
+                                <Border Background="{DynamicResource BgSecondary}" CornerRadius="16" Padding="20" Width="260" Height="110"
+                                        HorizontalAlignment="Left" VerticalAlignment="Top" BorderThickness="1" BorderBrush="{DynamicResource BorderPrimary}">
                                     <Border.RenderTransform>
-                                        <TranslateTransform Y="0" />
+                                        <TranslateTransform Y="0"/>
                                     </Border.RenderTransform>
+                                    <Border.Triggers>
+                                        <EventTrigger RoutedEvent="Loaded">
+                                            <BeginStoryboard Storyboard="{StaticResource FloatAnimation1}"/>
+                                        </EventTrigger>
+                                    </Border.Triggers>
                                     <Border.Effect>
-                                        <DropShadowEffect BlurRadius="25"
-                                                          ShadowDepth="8"
-                                                          Opacity="0.06" />
+                                        <DropShadowEffect BlurRadius="25" ShadowDepth="8" Opacity="0.06"/>
                                     </Border.Effect>
                                     <StackPanel>
                                         <Grid Margin="0,0,0,16">
-                                            <TextBlock Text="MỤC TIÊU HÔM NAY"
-                                                       FontSize="11"
-                                                       FontWeight="Bold"
-                                                       Foreground="{DynamicResource TextDisabled}" />
-                                            <materialDesign:PackIcon Kind="Target"
-                                                                     HorizontalAlignment="Right"
-                                                                     Foreground="{DynamicResource BrandPrimary}" />
+                                            <TextBlock Text="MỤC TIÊU HÔM NAY" FontSize="11" FontWeight="Bold" Foreground="{DynamicResource TextDisabled}"/>
+                                            <materialDesign:PackIcon Kind="Target" HorizontalAlignment="Right" Foreground="{DynamicResource BrandPrimary}"/>
                                         </Grid>
-                                        <StackPanel Orientation="Horizontal"
-                                                    Margin="0,0,0,4">
-                                            <materialDesign:PackIcon Kind="CheckCircle"
-                                                                     Foreground="{DynamicResource StatusSuccess}"
-                                                                     Width="18"
-                                                                     Height="18"
-                                                                     Margin="0,0,8,0" />
-                                            <TextBlock Text="Hoàn thành bài tập Hóa học"
-                                                       FontWeight="SemiBold"
-                                                       FontSize="13" />
+                                        <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
+                                            <materialDesign:PackIcon Kind="CheckCircle" Foreground="{DynamicResource StatusSuccess}" Width="18" Height="18" Margin="0,0,8,0"/>
+                                            <TextBlock Text="Hoàn thành bài tập Hóa học" FontWeight="SemiBold" FontSize="13"/>
                                         </StackPanel>
                                         <StackPanel Orientation="Horizontal">
-                                            <materialDesign:PackIcon Kind="CircleOutline"
-                                                                     Foreground="{DynamicResource TextDisabled}"
-                                                                     Width="18"
-                                                                     Height="18"
-                                                                     Margin="0,0,8,0" />
-                                            <TextBlock Text="Cân bằng 15 phương trình"
-                                                       FontWeight="Medium"
-                                                       FontSize="13"
-                                                       Foreground="{DynamicResource TextSecondary}" />
+                                            <materialDesign:PackIcon Kind="CircleOutline" Foreground="{DynamicResource TextDisabled}" Width="18" Height="18" Margin="0,0,8,0"/>
+                                            <TextBlock Text="Cân bằng 15 phương trình" FontWeight="Medium" FontSize="13" Foreground="{DynamicResource TextSecondary}"/>
                                         </StackPanel>
                                     </StackPanel>
                                 </Border>
 
                                 <!-- Widget 2 -->
-                                <Border Background="{DynamicResource BgSecondary}"
-                                        CornerRadius="16"
-                                        Padding="16"
-                                        Width="200"
-                                        Height="80"
-                                        HorizontalAlignment="Right"
-                                        VerticalAlignment="Bottom"
-                                        BorderThickness="1"
-                                        BorderBrush="{DynamicResource BorderPrimary}">
+                                <Border Background="{DynamicResource BgSecondary}" CornerRadius="16" Padding="16" Width="200" Height="80"
+                                        HorizontalAlignment="Right" VerticalAlignment="Bottom" BorderThickness="1" BorderBrush="{DynamicResource BorderPrimary}">
                                     <Border.RenderTransform>
-                                        <TranslateTransform Y="0" />
+                                        <TranslateTransform Y="0"/>
                                     </Border.RenderTransform>
+                                    <Border.Triggers>
+                                        <EventTrigger RoutedEvent="Loaded">
+                                            <BeginStoryboard Storyboard="{StaticResource FloatAnimation2}"/>
+                                        </EventTrigger>
+                                    </Border.Triggers>
                                     <Border.Effect>
-                                        <DropShadowEffect BlurRadius="25"
-                                                          ShadowDepth="8"
-                                                          Opacity="0.06" />
+                                        <DropShadowEffect BlurRadius="25" ShadowDepth="8" Opacity="0.06"/>
                                     </Border.Effect>
                                     <Grid>
                                         <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="Auto" />
-                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="*"/>
                                         </Grid.ColumnDefinitions>
-                                        <Border Grid.Column="0"
-                                                Width="44"
-                                                Height="44"
-                                                CornerRadius="12"
-                                                Margin="0,0,12,0"
-                                                Background="#FFF1F2">
-                                            <materialDesign:PackIcon Kind="Fire"
-                                                                     Width="24"
-                                                                     Height="24"
-                                                                     Foreground="#E11D48"
-                                                                     HorizontalAlignment="Center"
-                                                                     VerticalAlignment="Center" />
+                                        <Border Grid.Column="0" Width="44" Height="44" CornerRadius="12" Margin="0,0,12,0" Background="#FFF1F2">
+                                            <materialDesign:PackIcon Kind="Fire" Width="24" Height="24" Foreground="#E11D48" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                         </Border>
-                                        <StackPanel Grid.Column="1"
-                                                    VerticalAlignment="Center">
-                                            <TextBlock Text="CHUỖI NGÀY"
-                                                       FontSize="10"
-                                                       FontWeight="Bold"
-                                                       Foreground="{DynamicResource TextDisabled}" />
-                                            <TextBlock Text="15 Ngày"
-                                                       FontSize="20"
-                                                       FontWeight="Black" />
+                                        <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                            <TextBlock Text="CHUỖI NGÀY" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource TextDisabled}"/>
+                                            <TextBlock Text="15 Ngày" FontSize="20" FontWeight="Black"/>
                                         </StackPanel>
                                     </Grid>
                                 </Border>
@@ -297,177 +214,207 @@
                     <!-- ========================================== -->
                     <!-- CỘT PHẢI: FORM CHÍNH THỨC                  -->
                     <!-- ========================================== -->
-                    <Grid MinWidth="350">
+                    <Grid>
                         <Grid.Style>
                             <Style TargetType="Grid">
-                                <Setter Property="Grid.Column"
-                                        Value="1" />
-                                <Setter Property="Margin"
-                                        Value="16,32,32,32" />
-                                <Setter Property="HorizontalAlignment"
-                                        Value="Stretch" />
+                                <Setter Property="Grid.Column" Value="1"/>
+                                <Setter Property="Margin" Value="16,32,32,32"/>
+                                <Setter Property="HorizontalAlignment" Value="Stretch"/>
                                 <Style.Triggers>
-                                    <DataTrigger Binding="{Binding ElementName=RootContainer, Path=ActualWidth, Converter={StaticResource IsLessThanConverter}, ConverterParameter=850}"
-                                                 Value="True">
-                                        <!-- Khi màn hình < 850: Nhảy vào giữa, chiếm trọn 2 cột -->
-                                        <Setter Property="Grid.Column"
-                                                Value="0" />
-                                        <Setter Property="Grid.ColumnSpan"
-                                                Value="2" />
-                                        <Setter Property="Margin"
-                                                Value="24,32,24,32" />
-                                        <Setter Property="HorizontalAlignment"
-                                                Value="Center" />
-                                        <Setter Property="MaxWidth"
-                                                Value="450" />
+                                    <!-- LOGIC RESPONSIVE RỚT DÒNG -->
+                                    <DataTrigger Binding="{Binding ElementName=RootContainer, Path=ActualWidth, Converter={StaticResource IsLessThanConverter}, ConverterParameter=850}" Value="True">
+                                        <Setter Property="Grid.Column" Value="0"/>
+                                        <Setter Property="Grid.ColumnSpan" Value="2"/>
+                                        <Setter Property="Margin" Value="24,32,24,32"/>
+                                        <Setter Property="HorizontalAlignment" Value="Center"/>
+                                        <Setter Property="MaxWidth" Value="450"/>
                                     </DataTrigger>
                                 </Style.Triggers>
                             </Style>
                         </Grid.Style>
 
-                        <Border Background="{DynamicResource BgSecondary}"
-                                CornerRadius="24"
-                                Padding="40">
+                        <Border Background="{DynamicResource BgSecondary}" CornerRadius="24" Padding="40,32" VerticalAlignment="Center" Height="500" Width="350">
                             <Border.Effect>
-                                <DropShadowEffect BlurRadius="40"
-                                                  ShadowDepth="0"
-                                                  Opacity="0.05" />
+                                <DropShadowEffect BlurRadius="40" ShadowDepth="0" Opacity="0.05"/>
                             </Border.Effect>
 
-                            <Grid>
+                            <!-- VÙNG ANIMATION LẬT THẺ CHUẨN XAML -->
+                            <Grid RenderTransformOrigin="0.5,0.5">
+                                <Grid.RenderTransform>
+                                    <ScaleTransform ScaleX="1"/>
+                                </Grid.RenderTransform>
+                                <Grid.Style>
+                                    <Style TargetType="Grid">
+                                        <Style.Triggers>
+                                            <!-- Hiệu ứng khi bấm Đăng ký (Từ Login -> Register) -->
+                                            <DataTrigger Binding="{Binding IsLogin}" Value="False">
+                                                <DataTrigger.EnterActions>
+                                                    <BeginStoryboard>
+                                                        <Storyboard>
+                                                            <!-- Lật úp (1 về 0) -->
+                                                            <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)" To="0" Duration="0:0:0.15" />
+                                                            <!-- Mở ngửa (0 lên 1) -->
+                                                            <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)" To="1" Duration="0:0:0.15" BeginTime="0:0:0.15" />
+                                                        </Storyboard>
+                                                    </BeginStoryboard>
+                                                </DataTrigger.EnterActions>
+
+                                                <DataTrigger.ExitActions>
+                                                    <BeginStoryboard>
+                                                        <Storyboard>
+                                                            <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)" To="0" Duration="0:0:0.15" />
+                                                            <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)" To="1" Duration="0:0:0.15" BeginTime="0:0:0.15" />
+                                                        </Storyboard>
+                                                    </BeginStoryboard>
+                                                </DataTrigger.ExitActions>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Grid.Style>
+
                                 <!-- FORM LOGIN -->
-                                <StackPanel x:Name="LoginForm"
-                                            Visibility="{Binding IsLoginVisible, FallbackValue=Visible}"
-                                            VerticalAlignment="Center">
-                                    <TextBlock Text="Đăng Nhập"
-                                               FontSize="30"
-                                               FontWeight="Black"
-                                               Margin="0,0,0,8"
-                                               Foreground="{DynamicResource TextPrimary}" />
-                                    <TextBlock Text="Tiếp tục hành trình học tập của bạn."
-                                               FontSize="14"
-                                               Foreground="{DynamicResource TextSecondary}"
-                                               Margin="0,0,0,32" />
+                                <StackPanel x:Name="LoginForm" VerticalAlignment="Center">
+                                    <StackPanel.Style>
+                                        <Style TargetType="StackPanel">
+                                            <Setter Property="Visibility" Value="Visible"/>
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding IsLogin}" Value="False">
+                                                    <!-- Ẩn Form cũ ĐÚNG vào khoảnh khắc ScaleX = 0 (tức là sau 0.15 giây) -->
+                                                    <DataTrigger.EnterActions>
+                                                        <BeginStoryboard>
+                                                            <Storyboard>
+                                                                <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="Visibility">
+                                                                    <DiscreteObjectKeyFrame KeyTime="0:0:0.15" Value="{x:Static Visibility.Collapsed}" />
+                                                                </ObjectAnimationUsingKeyFrames>
+                                                            </Storyboard>
+                                                        </BeginStoryboard>
+                                                    </DataTrigger.EnterActions>
 
-                                    <TextBlock Text="Tài khoản"
-                                               FontSize="12"
-                                               FontWeight="Bold"
-                                               Foreground="{DynamicResource TextPrimary}"
-                                               Margin="0,0,0,8" />
-                                    <wpfui:TextBox PlaceholderText="Email hoặc tên đăng nhập"
-                                                   Margin="0,0,0,20"
-                                                   Padding="12,10"
-                                                   FontSize="14" />
+                                                    <DataTrigger.ExitActions>
+                                                        <BeginStoryboard>
+                                                            <Storyboard>
+                                                                <!-- Đợi 0.15s (lúc lật về) mới HIỆN lên -->
+                                                                <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="Visibility">
+                                                                    <DiscreteObjectKeyFrame KeyTime="0:0:0.15" Value="{x:Static Visibility.Visible}" />
+                                                                </ObjectAnimationUsingKeyFrames>
+                                                            </Storyboard>
+                                                        </BeginStoryboard>
+                                                    </DataTrigger.ExitActions>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </StackPanel.Style>
 
-                                    <TextBlock Text="Mật khẩu"
-                                               FontSize="12"
-                                               FontWeight="Bold"
-                                               Foreground="{DynamicResource TextPrimary}"
-                                               Margin="0,0,0,8" />
-                                    <wpfui:PasswordBox PlaceholderText="Nhập mật khẩu"
-                                                       Margin="0,0,0,12"
-                                                       Padding="12,10"
-                                                       FontSize="14" />
+                                    <!-- NỘI DUNG ĐĂNG NHẬP -->
+                                    <TextBlock Text="Đăng Nhập" FontSize="30" FontWeight="Black" Margin="0,0,0,8" Foreground="{DynamicResource TextPrimary}"/>
+                                    <TextBlock Text="Tiếp tục hành trình học tập của bạn." FontSize="14" Foreground="{DynamicResource TextSecondary}" Margin="0,0,0,32"/>
+
+                                    <TextBlock Text="Tài khoản" FontSize="12" FontWeight="Bold" Foreground="{DynamicResource TextPrimary}" Margin="0,0,0,8"/>
+                                    <wpfui:TextBox Text="{Binding Username, UpdateSourceTrigger=PropertyChanged}" PlaceholderText="Email hoặc tên đăng nhập" Margin="0,0,0,20" Padding="12,10" FontSize="14"/>
+
+                                    <TextBlock Text="Mật khẩu" FontSize="12" FontWeight="Bold" Foreground="{DynamicResource TextPrimary}" Margin="0,0,0,8"/>
+                                    <wpfui:PasswordBox Password="{Binding Password, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" PlaceholderText="Nhập mật khẩu" Margin="0,0,0,12" Padding="12,10" FontSize="14"/>
 
                                     <Grid Margin="0,0,0,32">
-                                        <CheckBox Content="Ghi nhớ đăng nhập"
-                                                  FontSize="13"
-                                                  HorizontalAlignment="Left"
-                                                  Foreground="{DynamicResource TextSecondary}" />
-                                        <TextBlock Text="Quên mật khẩu?"
-                                                   FontSize="13"
-                                                   FontWeight="Bold"
-                                                   Foreground="{DynamicResource BrandPrimary}"
-                                                   HorizontalAlignment="Right"
-                                                   VerticalAlignment="Center"
-                                                   Cursor="Hand" />
+                                        <CheckBox Content="Ghi nhớ đăng nhập" FontSize="13" HorizontalAlignment="Left" Foreground="{DynamicResource TextSecondary}"/>
+                                        <TextBlock Text="Quên mật khẩu?" FontSize="13" FontWeight="Bold" Foreground="{DynamicResource BrandPrimary}" HorizontalAlignment="Right" VerticalAlignment="Center" Cursor="Hand"/>
                                     </Grid>
 
-                                    <wpfui:Button Content="Bắt Đầu Nào"
-                                                  Appearance="Primary"
-                                                  Command="{Binding LoginCommand}"
-                                                  HorizontalAlignment="Stretch"
-                                                  Padding="0,14"
-                                                  FontSize="15"
-                                                  FontWeight="Bold"
-                                                  Margin="0,0,0,24" />
+                                    <wpfui:Button Content="Bắt Đầu Nào" Appearance="Primary" Command="{Binding LoginCommand}" 
+                                               HorizontalAlignment="Stretch" Padding="0,14" FontSize="15" FontWeight="Bold" Margin="0,0,0,24"/>
 
-                                    <StackPanel Orientation="Horizontal"
-                                                HorizontalAlignment="Center">
-                                        <TextBlock Text="Thành viên mới? "
-                                                   FontSize="14"
-                                                   Foreground="{DynamicResource TextSecondary}" />
-                                        <TextBlock Text="Đăng ký ngay"
-                                                   FontSize="14"
-                                                   FontWeight="Bold"
-                                                   Foreground="{DynamicResource BrandPrimary}"
-                                                   Cursor="Hand">
+                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                        <TextBlock Text="Thành viên mới? " FontSize="14" Foreground="{DynamicResource TextSecondary}"/>
+                                        <TextBlock Text="Đăng ký ngay" FontSize="14" FontWeight="Bold" Foreground="{DynamicResource BrandPrimary}" Cursor="Hand">
                                             <TextBlock.InputBindings>
-                                                <MouseBinding MouseAction="LeftClick"
-                                                              Command="{Binding SwitchToRegisterCommand}" />
+                                                <MouseBinding MouseAction="LeftClick" Command="{Binding ToggleAuthModeCommand}"/>
                                             </TextBlock.InputBindings>
                                         </TextBlock>
                                     </StackPanel>
                                 </StackPanel>
 
-                                <!-- FORM REGISTER -->
-                                <StackPanel x:Name="RegisterForm"
-                                            Visibility="{Binding IsRegisterVisible, FallbackValue=Collapsed}"
-                                            VerticalAlignment="Center">
-                                    <TextBlock Text="Tạo Tài Khoản"
-                                               FontSize="30"
-                                               FontWeight="Black"
-                                               Margin="0,0,0,8" />
-                                    <TextBlock Text="Khởi tạo hồ sơ để mở khóa tính năng."
-                                               FontSize="14"
-                                               Foreground="{DynamicResource TextSecondary}"
-                                               Margin="0,0,0,24" />
+                                <!-- FORM REGISTER (Bao gồm full dữ liệu) -->
+                                <StackPanel x:Name="RegisterForm" VerticalAlignment="Center">
+                                    <StackPanel.Style>
+                                        <Style TargetType="StackPanel">
+                                            <Setter Property="Visibility" Value="Collapsed"/>
+                                            <Style.Triggers>
+                                                <!-- Logic ẩn/hiện tương tự như Login -->
+                                                <DataTrigger Binding="{Binding IsRegister}" Value="True">
+                                                    <DataTrigger.EnterActions>
+                                                        <BeginStoryboard>
+                                                            <Storyboard>
+                                                                <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="Visibility">
+                                                                    <DiscreteObjectKeyFrame KeyTime="0:0:0.15" Value="{x:Static Visibility.Visible}" />
+                                                                </ObjectAnimationUsingKeyFrames>
+                                                            </Storyboard>
+                                                        </BeginStoryboard>
+                                                    </DataTrigger.EnterActions>
+                                                    <DataTrigger.ExitActions>
+                                                        <BeginStoryboard>
+                                                            <Storyboard>
+                                                                <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="Visibility">
+                                                                    <DiscreteObjectKeyFrame KeyTime="0:0:0.15" Value="{x:Static Visibility.Collapsed}" />
+                                                                </ObjectAnimationUsingKeyFrames>
+                                                            </Storyboard>
+                                                        </BeginStoryboard>
+                                                    </DataTrigger.ExitActions>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </StackPanel.Style>
 
-                                    <TextBlock Text="Họ và Tên"
-                                               FontSize="12"
-                                               FontWeight="Bold"
-                                               Margin="0,0,0,8" />
-                                    <wpfui:TextBox PlaceholderText="Ví dụ: Nguyễn Văn A"
-                                                   Margin="0,0,0,16"
-                                                   Padding="12,10" />
+                                    <!-- NỘI DUNG ĐĂNG KÝ -->
+                                    <TextBlock Text="Tạo Tài Khoản" FontSize="26" FontWeight="Black" Margin="0,0,0,4"/>
+                                    <TextBlock Text="Hồ sơ cá nhân dành cho Học viên Laboratory." FontSize="13" Foreground="{DynamicResource TextSecondary}" Margin="0,0,0,20"/>
 
-                                    <TextBlock Text="Tên đăng nhập"
-                                               FontSize="12"
-                                               FontWeight="Bold"
-                                               Margin="0,0,0,8" />
-                                    <wpfui:TextBox PlaceholderText="Tên dùng để đăng nhập"
-                                                   Margin="0,0,0,16"
-                                                   Padding="12,10" />
+                                    <!-- Dòng 1: FullName -->
+                                    <TextBlock Text="Họ và Tên" FontSize="12" FontWeight="Bold" Margin="0,0,0,6"/>
+                                    <wpfui:TextBox Text="{Binding FullName, UpdateSourceTrigger=PropertyChanged}" PlaceholderText="Ví dụ: Nguyễn Văn A" Margin="0,0,0,12" Padding="12,8"/>
 
-                                    <TextBlock Text="Mật khẩu"
-                                               FontSize="12"
-                                               FontWeight="Bold"
-                                               Margin="0,0,0,8" />
-                                    <wpfui:PasswordBox PlaceholderText="Ít nhất 8 ký tự an toàn"
-                                                       Margin="0,0,0,24"
-                                                       Padding="12,10" />
+                                    <!-- Dòng 2: Username & Birthday -->
+                                    <Grid Margin="0,0,0,12">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel Grid.Column="0" Margin="0,0,6,0">
+                                            <TextBlock Text="Tên đăng nhập" FontSize="12" FontWeight="Bold" Margin="0,0,0,6"/>
+                                            <wpfui:TextBox Text="{Binding Username, UpdateSourceTrigger=PropertyChanged}" PlaceholderText="nguyen.son" Padding="12,8"/>
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="1" Margin="6,0,0,0">
+                                            <TextBlock Text="Ngày sinh" FontSize="12" FontWeight="Bold" Margin="0,0,0,6"/>
+                                            <DatePicker SelectedDate="{Binding Birthday}" Height="36"/>
+                                        </StackPanel>
+                                    </Grid>
 
-                                    <wpfui:Button Content="Tạo Hồ Sơ"
-                                                  Appearance="Primary"
-                                                  HorizontalAlignment="Stretch"
-                                                  Padding="0,14"
-                                                  FontSize="15"
-                                                  FontWeight="Bold"
-                                                  Margin="0,0,0,24" />
+                                    <!-- Dòng 3: Password -->
+                                    <TextBlock Text="Mật khẩu" FontSize="12" FontWeight="Bold" Margin="0,0,0,6"/>
+                                    <wpfui:PasswordBox Password="{Binding Password, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" PlaceholderText="Ít nhất 8 ký tự an toàn" Margin="0,0,0,12" Padding="12,8"/>
 
-                                    <StackPanel Orientation="Horizontal"
-                                                HorizontalAlignment="Center">
-                                        <TextBlock Text="Đã có tài khoản? "
-                                                   FontSize="14"
-                                                   Foreground="{DynamicResource TextSecondary}" />
-                                        <TextBlock Text="Đăng nhập"
-                                                   FontSize="14"
-                                                   FontWeight="Bold"
-                                                   Foreground="{DynamicResource BrandPrimary}"
-                                                   Cursor="Hand">
+                                    <!-- Dòng 4: Email & Phone -->
+                                    <Grid Margin="0,0,0,16">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel Grid.Column="0" Margin="0,0,6,0">
+                                            <TextBlock Text="Email" FontSize="12" FontWeight="Bold" Margin="0,0,0,6"/>
+                                            <wpfui:TextBox Text="{Binding Email, UpdateSourceTrigger=PropertyChanged}" PlaceholderText="email@example.com" Padding="12,8"/>
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="1" Margin="6,0,0,0">
+                                            <TextBlock Text="Số điện thoại" FontSize="12" FontWeight="Bold" Margin="0,0,0,6"/>
+                                            <wpfui:TextBox Text="{Binding PhoneNumber, UpdateSourceTrigger=PropertyChanged}" PlaceholderText="09xxxxxxx" Padding="12,8"/>
+                                        </StackPanel>
+                                    </Grid>
+
+                                    <wpfui:Button Content="Tạo Hồ Sơ" Appearance="Primary" HorizontalAlignment="Stretch" Padding="0,12" FontSize="14" FontWeight="Bold" Margin="0,0,0,20" Command="{Binding RegisterCommand}"/>
+
+                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                        <TextBlock Text="Đã có tài khoản? " FontSize="14" Foreground="{DynamicResource TextSecondary}"/>
+                                        <TextBlock Text="Đăng nhập" FontSize="14" FontWeight="Bold" Foreground="{DynamicResource BrandPrimary}" Cursor="Hand">
                                             <TextBlock.InputBindings>
-                                                <MouseBinding MouseAction="LeftClick"
-                                                              Command="{Binding SwitchToLoginCommand}" />
+                                                <MouseBinding MouseAction="LeftClick" Command="{Binding ToggleAuthModeCommand}"/>
                                             </TextBlock.InputBindings>
                                         </TextBlock>
                                     </StackPanel>
