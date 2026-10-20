@@ -161,4 +161,37 @@
                       Offset="1.0" />
     </LinearGradientBrush>
 
+    <!-- ========================================== -->
+    <!-- 7. PHÂN QUYỀN VAI TRÒ (USER ROLES)         -->
+    <!-- ========================================== -->
+    <!-- GIÁO VIÊN (Teacher - Cyan/Xanh ngọc sáng) -->
+    <SolidColorBrush x:Key="RoleTeacher"
+                     Color="#22D3EE" />
+    <SolidColorBrush x:Key="RoleTeacherHover"
+                     Color="#67E8F9" />
+    <SolidColorBrush x:Key="RoleTeacherBg"
+                     Color="#083344" />
+    <SolidColorBrush x:Key="RoleTeacherBorder"
+                     Color="#06B6D4" />
+
+    <!-- QUẢN LÝ (Manager - Orange/Cam rực) -->
+    <SolidColorBrush x:Key="RoleManager"
+                     Color="#FB923C" />
+    <SolidColorBrush x:Key="RoleManagerHover"
+                     Color="#FDBA74" />
+    <SolidColorBrush x:Key="RoleManagerBg"
+                     Color="#431407" />
+    <SolidColorBrush x:Key="RoleManagerBorder"
+                     Color="#F97316" />
+
+    <!-- QUẢN TRỊ VIÊN (Admin - Rose/Đỏ Ruby sáng) -->
+    <SolidColorBrush x:Key="RoleAdmin"
+                     Color="#FB7185" />
+    <SolidColorBrush x:Key="RoleAdminHover"
+                     Color="#FDA4AF" />
+    <SolidColorBrush x:Key="RoleAdminBg"
+                     Color="#4C0519" />
+    <SolidColorBrush x:Key="RoleAdminBorder"
+                     Color="#F43F5E" />
+
 </ResourceDictionary>

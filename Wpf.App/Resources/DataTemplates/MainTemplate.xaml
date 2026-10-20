@@ -1,7 +1,13 @@
 ﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-                    xmlns:dashboard="clr-namespace:Wpf.App.Features.Dashboard">
+                    xmlns:dashboard="clr-namespace:Wpf.App.Features.Dashboard"
+                    xmlns:auth="clr-namespace:Wpf.App.Features.Auth">
     <DataTemplate DataType="{x:Type dashboard:DashboardViewModel}">
         <dashboard:DashboardView />
     </DataTemplate>
+
+    <DataTemplate DataType="{x:Type auth:AuthViewModel}">
+        <auth:AuthView />
+    </DataTemplate>
+
 </ResourceDictionary>

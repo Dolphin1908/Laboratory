@@ -17,6 +17,7 @@ using Wpf.App.Features.Dashboard;
 
 using Chemistry.Features.Shell;
 using Physics.Features.Main;
+using Wpf.App.Features.Auth;
 
 namespace Wpf.App.Features.Shell
 {
@@ -74,6 +75,9 @@ namespace Wpf.App.Features.Shell
             {
                 case "Dashboard":
                     nextVM = _serviceProvider.GetRequiredService<DashboardViewModel>();
+                    break;
+                case "Authentication":
+                    nextVM = _serviceProvider.GetRequiredService<AuthViewModel>();
                     break;
                 case "Chemistry":
                     nextVM = _serviceProvider.GetRequiredService<ChemMainViewModel>();

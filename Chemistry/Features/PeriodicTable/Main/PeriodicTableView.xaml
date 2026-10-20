@@ -26,7 +26,7 @@
                     Value="1" />
             <Setter Property="Cursor"
                     Value="Hand" />
-            
+
             <!-- Bo góc cho nút -->
             <Setter Property="Template">
                 <Setter.Value>
@@ -44,74 +44,74 @@
 
             <Style.Triggers>
                 <DataTrigger Binding="{Binding Category}"
-                             Value="Kim loại kiềm">
+                             Value="Alkali Metal">
                     <Setter Property="Background"
                             Value="{DynamicResource Color_KimLoaiKiem}" />
                 </DataTrigger>
-                
+
                 <DataTrigger Binding="{Binding Category}"
-                             Value="Kim loại kiềm thổ">
+                             Value="Alkaline Earth Metal">
                     <Setter Property="Background"
                             Value="{DynamicResource Color_KimLoaiKiemTho}" />
                 </DataTrigger>
-                
+
                 <DataTrigger Binding="{Binding Category}"
-                             Value="Kim loại chuyển tiếp">
+                             Value="Transition Metal">
                     <Setter Property="Background"
                             Value="{DynamicResource Color_KimLoaiChuyenTiep}" />
                 </DataTrigger>
-                
+
                 <DataTrigger Binding="{Binding Category}"
-                             Value="Kim loại sau chuyển tiếp">
+                             Value="Post-transition Metal">
                     <Setter Property="Background"
                             Value="{DynamicResource Color_KimLoaiSauChuyenTiep}" />
                 </DataTrigger>
-                
+
                 <DataTrigger Binding="{Binding Category}"
-                             Value="Phi kim">
+                             Value="Nonmetal">
                     <Setter Property="Background"
                             Value="{DynamicResource Color_PhiKim}" />
                 </DataTrigger>
-                
+
                 <DataTrigger Binding="{Binding Category}"
-                             Value="Á kim">
+                             Value="Metalloid">
                     <Setter Property="Background"
                             Value="{DynamicResource Color_AKim}" />
                 </DataTrigger>
-                
+
                 <DataTrigger Binding="{Binding Category}"
                              Value="Halogen">
                     <Setter Property="Background"
                             Value="{DynamicResource Color_Halogen}" />
                 </DataTrigger>
-                
+
                 <DataTrigger Binding="{Binding Category}"
-                             Value="Khí hiếm">
+                             Value="Noble Gas">
                     <Setter Property="Background"
                             Value="{DynamicResource Color_KhiHiem}" />
                 </DataTrigger>
-                
+
                 <DataTrigger Binding="{Binding Category}"
-                             Value="Họ Lanthan">
+                             Value="Lanthanide">
                     <Setter Property="Background"
                             Value="{DynamicResource Color_HoLanthan}" />
                 </DataTrigger>
 
                 <DataTrigger Binding="{Binding Category}"
-                             Value="Họ Actini">
+                             Value="Actinide">
                     <Setter Property="Background"
                             Value="{DynamicResource Color_HoActini}" />
                 </DataTrigger>
             </Style.Triggers>
-        </Style> 
+        </Style>
     </UserControl.Resources>
-    
+
     <Grid>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="*"/>
             <ColumnDefinition Width="Auto" />
         </Grid.ColumnDefinitions>
-        
+
         <!--PHẦN 1: BẢNG TUẦN HOÀN (BÊN TRÁI)-->
         <Viewbox Grid.Column="0"
                  Margin="20"
@@ -169,7 +169,7 @@
                                 Value="4" />
                     </Style>
                 </ItemsControl.ItemContainerStyle>
-                
+
                 <!--Giao diện 1 ô nguyên tố (Nút bấm)-->
                 <ItemsControl.ItemTemplate>
                     <DataTemplate>
@@ -255,52 +255,61 @@
                                             Value="{DynamicResource Color_Unknown}" />
                                     <Style.Triggers>
                                         <DataTrigger Binding="{Binding SelectedElement.Category}"
-                                                     Value="Kim loại kiềm">
+                                                     Value="Alkali Metal">
                                             <Setter Property="Background"
                                                     Value="{DynamicResource Color_KimLoaiKiem}" />
                                         </DataTrigger>
+
                                         <DataTrigger Binding="{Binding SelectedElement.Category}"
-                                                     Value="Kim loại kiềm thổ">
+                                                     Value="Alkaline Earth Metal">
                                             <Setter Property="Background"
                                                     Value="{DynamicResource Color_KimLoaiKiemTho}" />
                                         </DataTrigger>
+
                                         <DataTrigger Binding="{Binding SelectedElement.Category}"
-                                                     Value="Kim loại chuyển tiếp">
+                                                     Value="Transition Metal">
                                             <Setter Property="Background"
                                                     Value="{DynamicResource Color_KimLoaiChuyenTiep}" />
                                         </DataTrigger>
+
                                         <DataTrigger Binding="{Binding SelectedElement.Category}"
-                                                     Value="Kim loại sau chuyển tiếp">
+                                                     Value="Post-transition Metal">
                                             <Setter Property="Background"
                                                     Value="{DynamicResource Color_KimLoaiSauChuyenTiep}" />
                                         </DataTrigger>
+
                                         <DataTrigger Binding="{Binding SelectedElement.Category}"
-                                                     Value="Phi kim">
+                                                     Value="Nonmetal">
                                             <Setter Property="Background"
                                                     Value="{DynamicResource Color_PhiKim}" />
                                         </DataTrigger>
+
                                         <DataTrigger Binding="{Binding SelectedElement.Category}"
-                                                     Value="Á kim">
+                                                     Value="Metalloid">
                                             <Setter Property="Background"
                                                     Value="{DynamicResource Color_AKim}" />
                                         </DataTrigger>
+
                                         <DataTrigger Binding="{Binding SelectedElement.Category}"
                                                      Value="Halogen">
                                             <Setter Property="Background"
                                                     Value="{DynamicResource Color_Halogen}" />
                                         </DataTrigger>
+
                                         <DataTrigger Binding="{Binding SelectedElement.Category}"
-                                                     Value="Khí hiếm">
+                                                     Value="Noble Gas">
                                             <Setter Property="Background"
                                                     Value="{DynamicResource Color_KhiHiem}" />
                                         </DataTrigger>
+
                                         <DataTrigger Binding="{Binding SelectedElement.Category}"
-                                                     Value="Họ Lanthan">
+                                                     Value="Lanthanide">
                                             <Setter Property="Background"
                                                     Value="{DynamicResource Color_HoLanthan}" />
                                         </DataTrigger>
+
                                         <DataTrigger Binding="{Binding SelectedElement.Category}"
-                                                     Value="Họ Actini">
+                                                     Value="Actinide">
                                             <Setter Property="Background"
                                                     Value="{DynamicResource Color_HoActini}" />
                                         </DataTrigger>

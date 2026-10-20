@@ -5,5 +5,6 @@
   <Project Path="Chemistry/Chemistry.csproj" Id="dcc02c89-6688-48fb-b1d9-e47021ae4ca2" />
   <Project Path="Core/Core.csproj" Id="2e95f5ee-4424-4be3-82ea-a145442f2ca1" />
   <Project Path="Physics/Physics.csproj" Id="140a64b2-082e-4999-9b33-f8223fcdb223" />
+  <Project Path="Shared/Shared.csproj" Id="f08d795d-a6d0-4763-98c0-0fa4d7fccf93" />
   <Project Path="Wpf.App/Wpf.App.csproj" />
 </Solution>

@@ -7,7 +7,7 @@ using System.Text;
 
 namespace Chemistry.Services.PeriodicTable
 {
-    public class PeriodicTableService
+    public class PeriodicTableService : IPeriodicTableService
     {
         private readonly IDataRepository<ElementModel> _repository;
 
@@ -19,7 +19,7 @@ namespace Chemistry.Services.PeriodicTable
 
         public async Task<IEnumerable<ElementModel>> GetPeriodicTableAsync()
         {
-            return await _repository.GetAllAsync("elements");
+            return await _repository.GetAllAsync();
         }
     }
 }
