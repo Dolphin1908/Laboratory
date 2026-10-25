@@ -194,4 +194,30 @@
     <SolidColorBrush x:Key="RoleAdminBorder"
                      Color="#F43F5E" />
 
+    <!-- ========================================== -->
+    <!-- PHÂN HỆ GIÁO VIÊN (TEACHER WORKSPACE BRAND)-->
+    <!-- ========================================== -->
+    <SolidColorBrush x:Key="TeacherBrand"
+                     Color="#10B981" />
+    <SolidColorBrush x:Key="TeacherHover"
+                     Color="#059669" />
+    <SolidColorBrush x:Key="TeacherPressed"
+                     Color="#047857" />
+    <SolidColorBrush x:Key="TeacherBrandBackground"
+                     Color="#064E3B" />
+    <SolidColorBrush x:Key="TeacherBrandSubtleBg"
+                     Color="#1A10B981" />
+    <SolidColorBrush x:Key="TeacherBrandBorder"
+                     Color="#059669" />
+    <SolidColorBrush x:Key="TeacherOnBannerText"
+                     Color="#065F46" />
+
+    <!-- Gradient cho Banner Giáo viên -->
+    <LinearGradientBrush x:Key="TeacherBannerGradient"
+                         StartPoint="0,0"
+                         EndPoint="1,0.5">
+        <GradientStop Color="#059669" Offset="0.0" />
+        <GradientStop Color="#0D9488" Offset="0.6" />
+        <GradientStop Color="#115E59" Offset="1.0" />
+    </LinearGradientBrush>
 </ResourceDictionary>
