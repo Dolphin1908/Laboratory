@@ -8,144 +8,504 @@
              xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
              Background="{DynamicResource BgSecondary}"
              FontFamily="{DynamicResource MaterialDesignFont}"
-             TextElement.FontSize="13"
-             TextElement.FontWeight="Regular"
+             TextElement.FontSize="13.5"
+             TextElement.FontWeight="Medium"
              TextElement.Foreground="{DynamicResource TextPrimary}"
              TextOptions.TextFormattingMode="Ideal"
              TextOptions.TextRenderingMode="Auto"
-             mc:Ignorable="d">
+             mc:Ignorable="d"
+             d:DesignHeight="850">
 
     <UserControl.Resources>
-        <!-- Gom Style chung để không phải lặp lại TextBlock ở từng Item -->
-        <Style TargetType="wpfui:NavigationViewItem"
-               BasedOn="{StaticResource {x:Type wpfui:NavigationViewItem}}">
-            <Setter Property="FontSize"
-                    Value="15" />
-            <Setter Property="FontWeight"
-                    Value="SemiBold" />
-            <Setter Property="Margin"
-                    Value="0,2" />
+        <BooleanToVisibilityConverter x:Key="BoolToVis" />
+
+        <!-- ========================================================= -->
+        <!-- 1. STYLE NÚT TOGGLE ĐÓNG / MỞ MENU                        -->
+        <!-- ========================================================= -->
+        <Style x:Key="PaneToggleBtnStyle" TargetType="ToggleButton">
+            <Setter Property="Background" Value="{DynamicResource BgPrimary}" />
+            <Setter Property="Foreground" Value="{DynamicResource TextSecondary}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource BorderSecondary}" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ToggleButton">
+                        <Border x:Name="border"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="12">
+                            <wpfui:SymbolIcon x:Name="icon"
+                                              Symbol="Navigation20"
+                                              FontSize="18"
+                                              Foreground="{TemplateBinding Foreground}"
+                                              HorizontalAlignment="Center"
+                                              VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="{DynamicResource BgHover}" />
+                                <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource BrandPrimary}" />
+                                <Setter TargetName="icon" Property="Foreground" Value="{DynamicResource BrandPrimary}" />
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="{DynamicResource BgPressed}" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- ========================================================= -->
+        <!-- 2. STYLE CHO CÁC TAB ĐIỀU HƯỚNG (RADIOBUTTON)             -->
+        <!--    - Tag: Chứa Icon                                       -->
+        <!--    - Content: Chứa Tên Tab (và Badge nếu có)              -->
+        <!--    - BorderBrush: Màu khi Active (Mặc định: BrandPrimary) -->
+        <!-- ========================================================= -->
+        <Style x:Key="NavTabItemStyle" TargetType="RadioButton">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Foreground" Value="{DynamicResource TextSecondary}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource BrandPrimary}" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Margin" Value="0,2" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="GroupName" Value="MainSidebarNavGroup" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="RadioButton">
+                        <Grid Background="Transparent">
+                            <!-- Nền bo góc khi Hover hoặc được chọn -->
+                            <Border x:Name="ItemBg"
+                                    Background="{TemplateBinding Background}"
+                                    CornerRadius="12" />
+
+                            <!-- Vạch dọc báo hiệu Tab đang chọn ở mép trái -->
+                            <Border x:Name="ActiveBar"
+                                    Width="4"
+                                    Height="20"
+                                    CornerRadius="2"
+                                    Background="{TemplateBinding BorderBrush}"
+                                    HorizontalAlignment="Left"
+                                    VerticalAlignment="Center"
+                                    Visibility="Collapsed" />
+
+                            <!-- Khung chứa Icon và Chữ -->
+                            <Grid x:Name="ContentGrid" Margin="12,10">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="24" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+
+                                <!-- Cột 0: Icon luôn nằm chính giữa khung 24px -->
+                                <ContentPresenter x:Name="IconHost"
+                                                  Grid.Column="0"
+                                                  Content="{TemplateBinding Tag}"
+                                                  TextElement.Foreground="{TemplateBinding Foreground}"
+                                                  HorizontalAlignment="Center"
+                                                  VerticalAlignment="Center" />
+
+                                <!-- Cột 1: Tên Tab (Tự ẩn khi thu gọn) -->
+                                <ContentPresenter x:Name="TextHost"
+                                                  Grid.Column="1"
+                                                  Content="{TemplateBinding Content}"
+                                                  TextElement.Foreground="{TemplateBinding Foreground}"
+                                                  Margin="12,0,0,0"
+                                                  VerticalAlignment="Center" />
+                            </Grid>
+                        </Grid>
+
+                        <ControlTemplate.Triggers>
+                            <!-- Khi di chuột vào Tab chưa chọn -->
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="ItemBg" Property="Background" Value="{DynamicResource BgHover}" />
+                                <Setter Property="Foreground" Value="{DynamicResource TextPrimary}" />
+                            </Trigger>
+
+                            <!-- KHI TAB ĐƯỢC CHỌN (ACTIVE): Nền xanh nhạt + Chữ/Icon xanh đậm + Vạch trái -->
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="ItemBg" Property="Background" Value="{DynamicResource MathBrandBackground}" />
+                                <Setter TargetName="ActiveBar" Property="Visibility" Value="Visible" />
+                                <Setter Property="Foreground" Value="{Binding BorderBrush, RelativeSource={RelativeSource Self}}" />
+                                <Setter Property="FontWeight" Value="Bold" />
+                            </Trigger>
+
+                            <!-- KHI THU GỌN MENU: Đưa nút về hình vuông 44x44 căn giữa tuyệt đối -->
+                            <DataTrigger Binding="{Binding ElementName=PaneToggle, Path=IsChecked}" Value="False">
+                                <Setter TargetName="TextHost" Property="Visibility" Value="Collapsed" />
+                                <Setter TargetName="ContentGrid" Property="Margin" Value="10" />
+                                <Setter Property="Width" Value="44" />
+                                <Setter Property="Height" Value="44" />
+                                <Setter Property="HorizontalAlignment" Value="Center" />
+                            </DataTrigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- ========================================================= -->
+        <!-- 3. STYLE CHO NÚT ĐĂNG NHẬP / ĐĂNG XUẤT                    -->
+        <!-- ========================================================= -->
+        <Style x:Key="NavActionBtnStyle" TargetType="Button">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Margin" Value="0,2" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Grid Background="Transparent">
+                            <Border x:Name="ItemBg"
+                                    Background="{TemplateBinding Background}"
+                                    CornerRadius="12" />
+
+                            <Grid x:Name="ContentGrid" Margin="12,10">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="24" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+
+                                <ContentPresenter Grid.Column="0"
+                                                  Content="{TemplateBinding Tag}"
+                                                  TextElement.Foreground="{TemplateBinding Foreground}"
+                                                  HorizontalAlignment="Center"
+                                                  VerticalAlignment="Center" />
+
+                                <ContentPresenter x:Name="TextHost"
+                                                  Grid.Column="1"
+                                                  Content="{TemplateBinding Content}"
+                                                  TextElement.Foreground="{TemplateBinding Foreground}"
+                                                  Margin="12,0,0,0"
+                                                  VerticalAlignment="Center" />
+                            </Grid>
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="ItemBg" Property="Background" Value="{DynamicResource BgHover}" />
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="ItemBg" Property="Background" Value="{DynamicResource BgPressed}" />
+                            </Trigger>
+                            <DataTrigger Binding="{Binding ElementName=PaneToggle, Path=IsChecked}" Value="False">
+                                <Setter TargetName="TextHost" Property="Visibility" Value="Collapsed" />
+                                <Setter TargetName="ContentGrid" Property="Margin" Value="10" />
+                                <Setter Property="Width" Value="44" />
+                                <Setter Property="Height" Value="44" />
+                                <Setter Property="HorizontalAlignment" Value="Center" />
+                            </DataTrigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- ========================================================= -->
+        <!-- 4. STYLE TIÊU ĐỀ NHÓM (TỰ ẨN KHI THU GỌN)                 -->
+        <!-- ========================================================= -->
+        <Style x:Key="NavSectionHeaderStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="11" />
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="Foreground" Value="{DynamicResource TextDisabled}" />
+            <Setter Property="Margin" Value="12,16,0,6" />
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding ElementName=PaneToggle, Path=IsChecked}" Value="False">
+                    <Setter Property="Visibility" Value="Collapsed" />
+                </DataTrigger>
+            </Style.Triggers>
         </Style>
     </UserControl.Resources>
 
+    <!-- Khung chính tự động đổi Width giữa 250px (Mở) và 68px (Đóng) -->
     <Border BorderBrush="{DynamicResource BorderPrimary}"
             BorderThickness="0,0,1,0">
+        <Border.Style>
+            <Style TargetType="Border">
+                <Setter Property="Width" Value="250" />
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding ElementName=PaneToggle, Path=IsChecked}" Value="False">
+                        <Setter Property="Width" Value="68" />
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+        </Border.Style>
 
-        <!-- Dùng OpenPaneLength thay cho MaxWidth, chỉnh PaneDisplayMode="Left" chuẩn Sidebar -->
-        <wpfui:NavigationView x:Name="RootNavigation"
-                              PaneDisplayMode="Left"
-                              OpenPaneLength="200"
-                              IsBackButtonVisible="Collapsed"
-                              Loaded="RootNavigation_Loaded">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <!-- 0. Header: Thẻ User & Nút Toggle -->
+                <RowDefinition Height="*" />
+                <!-- 1. Danh sách Tab chính -->
+                <RowDefinition Height="Auto" />
+                <!-- 2. Footer: Role & Đăng nhập/Đăng xuất -->
+            </Grid.RowDefinitions>
 
-            <!-- ========================================== -->
-            <!-- MENU CHÍNH (MAIN FEATURES)                 -->
-            <!-- ========================================== -->
-            <wpfui:NavigationView.MenuItems>
-                <wpfui:NavigationViewItem Content="Trang chủ"
-                                          Command="{Binding NavigateToDashboardCommand}">
-                    <wpfui:NavigationViewItem.Icon>
-                        <wpfui:SymbolIcon Symbol="Home24"
-                                          FontSize="22" />
-                    </wpfui:NavigationViewItem.Icon>
-                </wpfui:NavigationViewItem>
+            <!-- ========================================================= -->
+            <!-- 1. HEADER: THẺ USER & NÚT THU GỌN                         -->
+            <!-- ========================================================= -->
+            <StackPanel Grid.Row="0" Margin="12,14,12,6">
 
-                <wpfui:NavigationViewItem Content="Hóa học"
-                                          Command="{Binding NavigateToChemistryMainViewCommand}">
-                    <wpfui:NavigationViewItem.Icon>
-                        <wpfui:SymbolIcon Symbol="Beaker24"
-                                          FontSize="22" />
-                    </wpfui:NavigationViewItem.Icon>
-                </wpfui:NavigationViewItem>
+                <!-- TRẠNG THÁI MỞ RỘNG: Thẻ User (Cao 44px) + Nút Toggle (44x44) nằm ngang -->
+                <Grid Height="44"
+                      Margin="0,0,0,12"
+                      Visibility="{Binding ElementName=PaneToggle, Path=IsChecked, Converter={StaticResource BoolToVis}}">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="8" />
+                        <ColumnDefinition Width="44" />
+                    </Grid.ColumnDefinitions>
 
-                <wpfui:NavigationViewItem Content="Bộ công cụ"
-                                          Command="{Binding .}">
-                    <wpfui:NavigationViewItem.Icon>
-                        <wpfui:SymbolIcon Symbol="Toolbox24"
-                                          FontSize="22" />
-                    </wpfui:NavigationViewItem.Icon>
-                </wpfui:NavigationViewItem>
-            </wpfui:NavigationView.MenuItems>
+                    <!-- Thẻ User -->
+                    <Border Grid.Column="0"
+                            Height="44"
+                            Background="{DynamicResource BgPrimary}"
+                            BorderBrush="{DynamicResource BorderSecondary}"
+                            BorderThickness="1"
+                            CornerRadius="12"
+                            Padding="8,0">
+                        <Grid VerticalAlignment="Center">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
 
-            <!-- ========================================== -->
-            <!-- MENU DƯỚI (FOOTER & AUTHENTICATION)        -->
-            <!-- ========================================== -->
-            <wpfui:NavigationView.FooterMenuItems>
+                            <Border Grid.Column="0"
+                                    Width="30" Height="30"
+                                    CornerRadius="15"
+                                    Background="{DynamicResource MathBrandBackground}"
+                                    VerticalAlignment="Center"
+                                    Margin="0,0,8,0">
+                                <TextBlock Text="{Binding UserInitials, FallbackValue='NA'}"
+                                           FontSize="11.5"
+                                           FontWeight="Bold"
+                                           Foreground="{DynamicResource BrandPrimary}"
+                                           HorizontalAlignment="Center"
+                                           VerticalAlignment="Center" />
+                            </Border>
 
-                <!-- Khu vực dành riêng cho Giáo viên / Admin -->
-                <wpfui:NavigationViewItem Content="Quản trị viên"
-                          Command="{Binding .}"
-                          Foreground="{DynamicResource RoleAdmin}"
-                          Visibility="{Binding IsTeacher, Converter={StaticResource TrueFalseToVisibilityConverter}}">
-                    <wpfui:NavigationViewItem.Icon>
-                        <wpfui:SymbolIcon Symbol="ShieldKeyhole24"
-                          Filled="True"
-                          FontSize="22"
-                          Foreground="{DynamicResource RoleAdmin}" />
-                    </wpfui:NavigationViewItem.Icon>
-                </wpfui:NavigationViewItem>
+                            <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                <TextBlock Text="{Binding CurrentUserName, FallbackValue='Khách'}"
+                                           FontSize="13"
+                                           FontWeight="Bold"
+                                           Foreground="{DynamicResource TextPrimary}"
+                                           TextTrimming="CharacterEllipsis" />
 
-                <wpfui:NavigationViewItem Content="Quản lý"
-                                          Command="{Binding .}"
-                                          Foreground="{DynamicResource RoleManager}"
-                                          Visibility="{Binding IsTeacher, Converter={StaticResource TrueFalseToVisibilityConverter}}">
-                    <wpfui:NavigationViewItem.Icon>
-                        <wpfui:SymbolIcon Symbol="PersonStar24"
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                    <Ellipse Width="6" Height="6"
+                                             Fill="{DynamicResource StatusSuccess}"
+                                             VerticalAlignment="Center"
+                                             Margin="0,0,4,0" />
+                                    <TextBlock Text="Lớp 11A1 • 🔥15"
+                                               FontSize="10.5"
+                                               Foreground="{DynamicResource TextSecondary}"
+                                               TextTrimming="CharacterEllipsis" />
+                                </StackPanel>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+
+                    <!-- Nút Toggle gốc (Điều khiển đóng/mở toàn bộ Sidebar) -->
+                    <ToggleButton x:Name="PaneToggle"
+                                  Grid.Column="2"
+                                  Width="44" Height="44"
+                                  IsChecked="True"
+                                  Style="{StaticResource PaneToggleBtnStyle}"
+                                  ToolTip="Thu gọn thanh điều hướng" />
+                </Grid>
+
+                <!-- TRẠNG THÁI THU GỌN: Cả Nút Toggle và Icon Person20 đều 44x44 căn giữa -->
+                <StackPanel HorizontalAlignment="Center" Margin="0,0,0,10">
+                    <StackPanel.Style>
+                        <Style TargetType="StackPanel">
+                            <Setter Property="Visibility" Value="Collapsed" />
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding ElementName=PaneToggle, Path=IsChecked}" Value="False">
+                                    <Setter Property="Visibility" Value="Visible" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </StackPanel.Style>
+
+                    <!-- Nút mở rộng liên kết 2 chiều với PaneToggle -->
+                    <ToggleButton Width="44" Height="44"
+                                  Style="{StaticResource PaneToggleBtnStyle}"
+                                  IsChecked="{Binding ElementName=PaneToggle, Path=IsChecked, Mode=TwoWay}"
+                                  Margin="0,0,0,8"
+                                  ToolTip="Mở rộng thanh điều hướng" />
+
+                    <!-- Thẻ User thu gọn thành Icon Person20 (44x44 thẳng hàng với các icon dưới) -->
+                    <Border Width="44" Height="44"
+                            CornerRadius="12"
+                            Background="{DynamicResource MathBrandBackground}"
+                            BorderBrush="{DynamicResource BorderSecondary}"
+                            BorderThickness="0"
+                            HorizontalAlignment="Center"
+                            Cursor="Hand"
+                            ToolTip="{Binding CurrentUserName, FallbackValue='Khách • Lớp 11A1'}">
+                        <wpfui:SymbolIcon Symbol="Person20"
                                           Filled="True"
-                                          FontSize="22"
-                                          Foreground="{DynamicResource RoleManager}" />
-                    </wpfui:NavigationViewItem.Icon>
-                </wpfui:NavigationViewItem>
-                
-                <wpfui:NavigationViewItem Content="Giáo viên"
-                                          Command="{Binding .}"
-                                          Foreground="{DynamicResource RoleTeacher}"
-                                          Visibility="{Binding IsTeacher, Converter={StaticResource TrueFalseToVisibilityConverter}}">
-                    <wpfui:NavigationViewItem.Icon>
-                        <wpfui:SymbolIcon Symbol="HatGraduation24"
-                                          Filled="True"
-                                          FontSize="22"
-                                          Foreground="{DynamicResource RoleTeacher}" />
-                    </wpfui:NavigationViewItem.Icon>
-                </wpfui:NavigationViewItem>
+                                          FontSize="20"
+                                          Foreground="{DynamicResource BrandPrimary}"
+                                          HorizontalAlignment="Center"
+                                          VerticalAlignment="Center" />
+                    </Border>
+                </StackPanel>
 
-                <wpfui:NavigationViewItem Content="{Binding CurrentUserName}"
-                                          Foreground="{DynamicResource BrandPrimary}">
-                    <wpfui:NavigationViewItem.Icon>
-                        <wpfui:SymbolIcon Symbol="PersonCircle24"
-                                          Filled="True"
-                                          FontSize="22"
-                                          Foreground="{DynamicResource BrandPrimary}" />
-                    </wpfui:NavigationViewItem.Icon>
-                </wpfui:NavigationViewItem>
+                <!-- Đường kẻ ngang phân cách -->
+                <Border Height="1"
+                        Background="{DynamicResource BorderSecondary}" />
+            </StackPanel>
 
-                <!-- Đăng xuất -->
-                <wpfui:NavigationViewItem Content="Đăng xuất"
-                                          Command="{Binding LogoutCommand}"
-                                          Foreground="{DynamicResource StatusError}"
-                                          Visibility="{Binding IsAuthenticated, Converter={StaticResource TrueFalseToVisibilityConverter}}">
-                    <wpfui:NavigationViewItem.Icon>
-                        <wpfui:SymbolIcon Symbol="SignOut24"
-                                          Filled="True"
-                                          FontSize="22"
-                                          Foreground="{DynamicResource StatusError}" />
-                    </wpfui:NavigationViewItem.Icon>
-                </wpfui:NavigationViewItem>
+            <!-- ========================================================= -->
+            <!-- 2. DANH SÁCH TAB ĐIỀU HƯỚNG CHÍNH                         -->
+            <!-- ========================================================= -->
+            <ScrollViewer Grid.Row="1"
+                          VerticalScrollBarVisibility="Auto"
+                          HorizontalScrollBarVisibility="Disabled"
+                          Padding="12,2">
+                <StackPanel>
 
-                <!-- Đăng nhập -->
-                <wpfui:NavigationViewItem Content="Đăng nhập"
-                                          Command="{Binding NavigateToAuthViewCommand}"
-                                          Foreground="{DynamicResource StatusSuccess}"
-                                          Visibility="{Binding IsUnauthenticated, Converter={StaticResource TrueFalseToVisibilityConverter}}">
-                    <wpfui:NavigationViewItem.Icon>
-                        <wpfui:SymbolIcon Symbol="Key24"
-                                          Filled="True"
-                                          FontSize="22"
-                                          Foreground="{DynamicResource StatusSuccess}" />
-                    </wpfui:NavigationViewItem.Icon>
-                </wpfui:NavigationViewItem>
+                    <TextBlock Text="KHÔNG GIAN CHÍNH"
+                               Style="{StaticResource NavSectionHeaderStyle}"
+                               Margin="12,6,0,6" />
 
-            </wpfui:NavigationView.FooterMenuItems>
-        </wpfui:NavigationView>
+                    <!-- Bảng điều khiển (Mặc định chọn khi mở App: IsChecked="True") -->
+                    <RadioButton Style="{StaticResource NavTabItemStyle}"
+                                 IsChecked="True"
+                                 Content="Bảng điều khiển"
+                                 ToolTip="Bảng điều khiển"
+                                 Command="{Binding NavigateToDashboardCommand}">
+                        <RadioButton.Tag>
+                            <wpfui:SymbolIcon Symbol="Home24" FontSize="19" />
+                        </RadioButton.Tag>
+                    </RadioButton>
+
+                    <!-- Kho công cụ (Tools) + Badge số 9 -->
+                    <RadioButton Style="{StaticResource NavTabItemStyle}"
+                                 ToolTip="Kho công cụ (Tools)"
+                                 Command="{Binding NavigateToToolkitsDashboardCommand}">
+                        <RadioButton.Tag>
+                            <wpfui:SymbolIcon Symbol="Toolbox24" FontSize="19" />
+                        </RadioButton.Tag>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0" Text="Kho công cụ (Tools)" VerticalAlignment="Center" />
+                            <Border Grid.Column="1"
+                                    Background="{DynamicResource BgPrimary}"
+                                    BorderBrush="{DynamicResource BorderSecondary}"
+                                    BorderThickness="1"
+                                    CornerRadius="10"
+                                    Padding="7,2"
+                                    VerticalAlignment="Center">
+                                <TextBlock Text="9" FontSize="11" FontWeight="Bold"
+                                           Foreground="{DynamicResource BrandPrimary}" />
+                            </Border>
+                        </Grid>
+                    </RadioButton>
+
+                    <!-- Sổ tay công thức -->
+                    <RadioButton Style="{StaticResource NavTabItemStyle}"
+                                 Content="Sổ tay công thức"
+                                 ToolTip="Sổ tay công thức"
+                                 Command="{Binding .}">
+                        <RadioButton.Tag>
+                            <wpfui:SymbolIcon Symbol="Book24" FontSize="19" />
+                        </RadioButton.Tag>
+                    </RadioButton>
+
+                    <!-- Từ điển hợp chất -->
+                    <RadioButton Style="{StaticResource NavTabItemStyle}"
+                                 Content="Từ điển hợp chất"
+                                 ToolTip="Từ điển hợp chất"
+                                 Command="{Binding .}">
+                        <RadioButton.Tag>
+                            <wpfui:SymbolIcon Symbol="Database24" FontSize="19" />
+                        </RadioButton.Tag>
+                    </RadioButton>
+
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- ========================================================= -->
+            <!-- 3. FOOTER: PHÂN QUYỀN & ĐĂNG NHẬP / ĐĂNG XUẤT             -->
+            <!-- ========================================================= -->
+            <Border Grid.Row="2"
+                    BorderBrush="{DynamicResource BorderSecondary}"
+                    BorderThickness="0,1,0,0"
+                    Padding="12,8">
+                <StackPanel>
+
+                    <!-- Quản trị viên (Admin) -->
+                    <RadioButton Style="{StaticResource NavTabItemStyle}"
+                                 Content="Quản trị viên"
+                                 ToolTip="Quản trị viên"
+                                 Foreground="{DynamicResource RoleAdmin}"
+                                 BorderBrush="{DynamicResource RoleAdmin}"
+                                 Command="{Binding .}"
+                                 Visibility="{Binding IsAdmin, Converter={StaticResource BoolToVis}}">
+                        <RadioButton.Tag>
+                            <wpfui:SymbolIcon Symbol="ShieldPerson20" Filled="True" FontSize="19" />
+                        </RadioButton.Tag>
+                    </RadioButton>
+
+                    <!-- Quản lý (Manager) -->
+                    <RadioButton Style="{StaticResource NavTabItemStyle}"
+                                 Content="Quản lý"
+                                 ToolTip="Quản lý"
+                                 Foreground="{DynamicResource RoleManager}"
+                                 BorderBrush="{DynamicResource RoleManager}"
+                                 Command="{Binding .}"
+                                 Visibility="{Binding IsManager, Converter={StaticResource BoolToVis}}">
+                        <RadioButton.Tag>
+                            <wpfui:SymbolIcon Symbol="PersonStar24" Filled="True" FontSize="19" />
+                        </RadioButton.Tag>
+                    </RadioButton>
+
+                    <!-- Giáo viên (Teacher) -->
+                    <RadioButton Style="{StaticResource NavTabItemStyle}"
+                                 Content="Giáo viên"
+                                 ToolTip="Giáo viên"
+                                 Foreground="{DynamicResource RoleTeacher}"
+                                 BorderBrush="{DynamicResource RoleTeacher}"
+                                 Command="{Binding .}"
+                                 Visibility="{Binding IsTeacher, Converter={StaticResource BoolToVis}}">
+                        <RadioButton.Tag>
+                            <wpfui:SymbolIcon Symbol="HatGraduation24" Filled="True" FontSize="19" />
+                        </RadioButton.Tag>
+                    </RadioButton>
+
+                    <!-- Đăng nhập -->
+                    <Button Style="{StaticResource NavActionBtnStyle}"
+                            Content="Đăng nhập"
+                            ToolTip="Đăng nhập"
+                            Foreground="{DynamicResource StatusSuccess}"
+                            Command="{Binding NavigateToAuthViewCommand}"
+                            Visibility="{Binding IsUnauthenticated, Converter={StaticResource BoolToVis}}">
+                        <Button.Tag>
+                            <wpfui:SymbolIcon Symbol="Key24" Filled="True" FontSize="19" />
+                        </Button.Tag>
+                    </Button>
+
+                    <!-- Đăng xuất -->
+                    <Button Style="{StaticResource NavActionBtnStyle}"
+                            Content="Đăng xuất"
+                            ToolTip="Đăng xuất"
+                            Foreground="{DynamicResource StatusError}"
+                            Command="{Binding LogoutCommand}"
+                            Visibility="{Binding IsAuthenticated, Converter={StaticResource BoolToVis}}">
+                        <Button.Tag>
+                            <wpfui:SymbolIcon Symbol="SignOut24" Filled="True" FontSize="19" />
+                        </Button.Tag>
+                    </Button>
+
+                </StackPanel>
+            </Border>
+        </Grid>
     </Border>
 </UserControl>

@@ -24,6 +24,9 @@
                 <ResourceDictionary Source="/Chemistry;component/Resources/DataTemplates/PeriodicTableTemplate.xaml" />
                 
                 <ResourceDictionary Source="/Resources/DataTemplates/PhysicsTemplate.xaml" />
+
+                <ResourceDictionary Source="/Resources/DataTemplates/TeacherTemplate.xaml" />
+                <ResourceDictionary Source="/Resources/DataTemplates/ToolkitsTemplate.xaml" />
             </ResourceDictionary.MergedDictionaries>
         </ResourceDictionary>
     </Application.Resources>

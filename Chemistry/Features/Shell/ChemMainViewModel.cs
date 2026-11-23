@@ -15,11 +15,11 @@ namespace Chemistry.Features.Shell
     public partial class ChemMainViewModel : ObservableObject, INestedNavigation
     {
         private readonly IServiceProvider _serviceProvider;
+        private readonly Stack<ObservableObject> _navigationHistory = new();
 
         [ObservableProperty]
         private ObservableObject _currentVM;
-
-        private readonly Stack<ObservableObject> _navigationHistory = new();
+         
 
         public ChemMainViewModel(IServiceProvider serviceProvider, IMessenger messenger)
         {

@@ -7,8 +7,6 @@ namespace Core.Messages
 {
     public class ChemNavigationMessage : ValueChangedMessage<string>
     {
-        public ChemNavigationMessage(string targetView) : base(targetView)
-        {
-        }
+        public ChemNavigationMessage(string targetView) : base(targetView) { }
     }
 }

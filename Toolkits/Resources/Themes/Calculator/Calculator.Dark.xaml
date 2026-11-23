@@ -1,0 +1,51 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- Nền cửa sổ & Màn hình hiển thị -->
+    <SolidColorBrush x:Key="CalcWindowBg" Color="#131722" />
+    <SolidColorBrush x:Key="CalcDisplayBg" Color="#0A0D14" />
+    <SolidColorBrush x:Key="CalcDisplayBorder" Color="#1F273B" />
+
+    <!-- Nút Mode Pill & DEG/RAD -->
+    <SolidColorBrush x:Key="CalcModePillBg" Color="#1A2540" />
+    <SolidColorBrush x:Key="CalcModePillBorder" Color="#2C4170" />
+    <SolidColorBrush x:Key="CalcModePillFg" Color="#60A5FA" />
+    <SolidColorBrush x:Key="CalcSegmentBg" Color="#101522" />
+    <SolidColorBrush x:Key="CalcSegmentActiveBg" Color="#1F2B47" />
+
+    <!-- Nút Số (0-9, ., ±) -->
+    <SolidColorBrush x:Key="CalcNumBtnBg" Color="#192030" />
+    <SolidColorBrush x:Key="CalcNumBtnHover" Color="#232D42" />
+    <SolidColorBrush x:Key="CalcNumBtnPressed" Color="#121826" />
+    <SolidColorBrush x:Key="CalcNumBtnBorder" Color="#263147" />
+
+    <!-- Nút Hàm Khoa học (sin, cos, ln...) & Xóa lùi / % -->
+    <SolidColorBrush x:Key="CalcSciBtnHover" Color="#1D2538" />
+    <SolidColorBrush x:Key="CalcSciBtnPressed" Color="#141A29" />
+
+    <!-- Nút Phép tính (+, -, ×, ÷) -->
+    <SolidColorBrush x:Key="CalcOpBtnBg" Color="#1B2845" />
+    <SolidColorBrush x:Key="CalcOpBtnHover" Color="#24365C" />
+    <SolidColorBrush x:Key="CalcOpBtnBorder" Color="#2B406E" />
+    <SolidColorBrush x:Key="CalcOpBtnFg" Color="#60A5FA" />
+
+    <!-- Nút AC -->
+    <SolidColorBrush x:Key="CalcAcBtnBg" Color="#3A1E2D" />
+    <SolidColorBrush x:Key="CalcAcBtnHover" Color="#4D263B" />
+    <SolidColorBrush x:Key="CalcAcBtnBorder" Color="#592A42" />
+    <SolidColorBrush x:Key="CalcAcBtnFg" Color="#FB7185" />
+
+    <!-- Nút 2nd -->
+    <SolidColorBrush x:Key="CalcSecondBtnBg" Color="#24264D" />
+    <SolidColorBrush x:Key="CalcSecondBtnHover" Color="#303366" />
+    <SolidColorBrush x:Key="CalcSecondBtnBorder" Color="#3C4080" />
+    <SolidColorBrush x:Key="CalcSecondBtnFg" Color="#818CF8" />
+
+    <!-- Nút Dấu bằng (=) -->
+    <LinearGradientBrush x:Key="CalcEqualsGradient" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#2563EB" Offset="0.0" />
+        <GradientStop Color="#6366F1" Offset="0.6" />
+        <GradientStop Color="#7C3AED" Offset="1.0" />
+    </LinearGradientBrush>
+
+</ResourceDictionary>

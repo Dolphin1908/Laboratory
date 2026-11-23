@@ -21,9 +21,12 @@ namespace Wpf.App.Features.Navigation
         private bool _isUnauthenticated = true;
         [ObservableProperty]
         private string _currentUserName = "Khách";
-
         [ObservableProperty]
         private bool _isTeacher;
+        [ObservableProperty]
+        private bool _isManager;
+        [ObservableProperty]
+        private bool _isAdmin;
 
         public NavigationViewModel(IAuthService authService, IMessenger messenger)
         {
@@ -59,11 +62,21 @@ namespace Wpf.App.Features.Navigation
         }
 
         [RelayCommand]
+        public void NavigateToTeacherDashboard()
+        {
+            _messenger.Send(new NavigationMessage("TeacherDashboard"));
+        }
+
+        [RelayCommand]
+        public void NavigateToToolkitsDashboard()
+        {
+            _messenger.Send(new NavigationMessage("ToolkitsDashboard"));
+        }
+
+        [RelayCommand]
         public void Logout()
         {
             _authService.Logout();
-            UpdateAuthUI(); // Cập nhật lại nút bấm ngay lập tức
-            _messenger.Send(new NavigationMessage("Auth")); // Đẩy về trang đăng nhập (nếu muốn)
         }
 
         // Hàm này tự động chạy khi nhận được AuthStateChangedMessage từ AuthViewModel
@@ -86,11 +99,15 @@ namespace Wpf.App.Features.Navigation
 
                 // Kiểm tra quyền Admin/Teacher (Tuỳ chỉnh theo Enum UserRole của bạn)
                 IsTeacher = _authService.HasRole(UserRole.Teacher);
+                IsManager = _authService.HasRole(UserRole.Manager);
+                IsAdmin = _authService.HasRole(UserRole.Admin);
             }
             else
             {
                 CurrentUserName = "Khách";
                 IsTeacher = false;
+                IsManager = false;
+                IsAdmin = false;
             }
         }
     }
