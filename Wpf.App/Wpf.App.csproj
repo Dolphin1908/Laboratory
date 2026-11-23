@@ -26,7 +26,9 @@
 		<ProjectReference Include="..\Chemistry\Chemistry.csproj" />
 		<ProjectReference Include="..\Core\Core.csproj" />
 		<ProjectReference Include="..\Physics\Physics.csproj" />
+		<ProjectReference Include="..\Shared\Shared.csproj" />
 		<ProjectReference Include="..\Teacher\Teacher.csproj" />
+		<ProjectReference Include="..\Toolkits\Toolkits.csproj" />
 	</ItemGroup>
 
 	<ItemGroup>

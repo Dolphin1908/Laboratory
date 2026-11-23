@@ -1,0 +1,859 @@
+﻿<UserControl x:Class="Toolkits.Features.Dashboard.ToolkitsDashboardView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:wpfui="http://schemas.lepo.co/wpfui/2022/xaml"
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+             x:Name="RootControl"
+             Background="{DynamicResource BgPrimary}"
+             FontFamily="{DynamicResource MaterialDesignFont}"
+             TextElement.Foreground="{DynamicResource TextPrimary}"
+             TextOptions.TextFormattingMode="Ideal"
+             TextOptions.TextRenderingMode="Auto"
+             mc:Ignorable="d"
+             d:DesignWidth="1440"
+             d:DesignHeight="980">
+
+    <UserControl.Resources>
+        <!-- ========================================================= -->
+        <!-- 1. STYLE CHO THẺ CARD CHUNG                               -->
+        <!-- ========================================================= -->
+        <Style x:Key="ToolkitCardStyle" TargetType="Border">
+            <Setter Property="Background" Value="{DynamicResource BgSecondary}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource BorderPrimary}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="18" />
+            <Setter Property="Padding" Value="20" />
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="BorderBrush" Value="{DynamicResource BrandPrimary}" />
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <!-- ========================================================= -->
+        <!-- 2. STYLE CHO CÁC NÚT FILTER PILL (TAB LỌC CÔNG CỤ)        -->
+        <!-- ========================================================= -->
+        <!-- Nút Filter trạng thái thường -->
+        <Style x:Key="FilterPillButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="{DynamicResource BgPrimary}" />
+            <Setter Property="Foreground" Value="{DynamicResource TextSecondary}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource BorderPrimary}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Padding" Value="14,8" />
+            <Setter Property="Margin" Value="0,0,10,8" />
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="10"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="{DynamicResource BgHover}" />
+                                <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource BrandPrimary}" />
+                                <Setter Property="Foreground" Value="{DynamicResource TextPrimary}" />
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="{DynamicResource BgPressed}" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Nút Filter trạng thái Đang chọn (Active - Đã ghim) -->
+        <Style x:Key="FilterPillActiveButtonStyle" TargetType="Button" BasedOn="{StaticResource FilterPillButtonStyle}">
+            <Setter Property="Background" Value="#0F172A" />
+            <Setter Property="Foreground" Value="#FFFFFF" />
+            <Setter Property="BorderBrush" Value="#0F172A" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="10"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#1E293B" />
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#334155" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- ========================================================= -->
+        <!-- 3. STYLE NÚT BẤM TRONG WIDGET (MỞ RỘNG, TÍNH, LƯU...)     -->
+        <!-- ========================================================= -->
+        <!-- Nút Pill nhỏ góc phải trên của mỗi Widget -->
+        <Style x:Key="WidgetActionPillButtonStyle" TargetType="Button">
+            <Setter Property="Padding" Value="12,5" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border"
+                                Background="{TemplateBinding Background}"
+                                CornerRadius="10"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Opacity" Value="0.82" />
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="border" Property="Opacity" Value="0.65" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Nút Hành động chính trong hộp tương tác (= Tính, Lưu) -->
+        <Style x:Key="WidgetSolidButtonStyle" TargetType="Button">
+            <Setter Property="Foreground" Value="#FFFFFF" />
+            <Setter Property="FontSize" Value="12.5" />
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="Padding" Value="14,7" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border"
+                                Background="{TemplateBinding Background}"
+                                CornerRadius="8"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Opacity" Value="0.88" />
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="border" Property="Opacity" Value="0.72" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Nút Link không nền (Đề xuất thêm công cụ mới, Mở ngay ->, Ngôi sao ghim) -->
+        <Style x:Key="GhostLinkButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Foreground" Value="{DynamicResource TextPrimary}" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Padding" Value="6,4" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border"
+                                Background="{TemplateBinding Background}"
+                                CornerRadius="6"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="{DynamicResource BgHover}" />
+                                <Setter Property="Foreground" Value="{DynamicResource BrandPrimary}" />
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="{DynamicResource BgPressed}" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </UserControl.Resources>
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto"
+                  HorizontalScrollBarVisibility="Disabled">
+        <Grid x:Name="MainContainer" Margin="28,24">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <!-- 0. Hero Banner & Thanh lọc -->
+                <RowDefinition Height="Auto" />
+                <!-- 1. Tiện ích Tương tác Nhanh -->
+                <RowDefinition Height="Auto" />
+                <!-- 2. Danh mục Công cụ -->
+            </Grid.RowDefinitions>
+
+            <!-- ========================================================= -->
+            <!-- PHẦN 1: HERO CARD & THANH LỌC PHÂN LOẠI                   -->
+            <!-- ========================================================= -->
+            <Border Grid.Row="0"
+                    Background="{DynamicResource BgSecondary}"
+                    BorderBrush="{DynamicResource BorderPrimary}"
+                    BorderThickness="1"
+                    CornerRadius="24"
+                    Padding="32,28,32,20"
+                    Margin="0,0,0,28"
+                    ClipToBounds="True">
+                <Grid>
+                    <!-- Hiệu ứng quầng sáng mờ góc phải trên -->
+                    <Ellipse Width="380" Height="260"
+                             HorizontalAlignment="Right"
+                             VerticalAlignment="Top"
+                             Margin="0,-90,-90,0"
+                             IsHitTestVisible="False"
+                             Opacity="0.45">
+                        <Ellipse.Fill>
+                            <RadialGradientBrush>
+                                <GradientStop Color="#C4B5FD" Offset="0.0" />
+                                <GradientStop Color="#00C4B5FD" Offset="1.0" />
+                            </RadialGradientBrush>
+                        </Ellipse.Fill>
+                    </Ellipse>
+
+                    <StackPanel>
+                        <!-- Khối trên: Tiêu đề bên trái & Tìm kiếm bên phải -->
+                        <Grid Margin="0,0,0,24">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="6*" />
+                                <ColumnDefinition Width="24" />
+                                <ColumnDefinition Width="4*" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+
+                            <!-- Cột trái: Badge + Tiêu đề lớn + Mô tả -->
+                            <StackPanel Grid.Column="0" Grid.Row="0">
+                                <!-- Badge tím nhạt -->
+                                <Border Background="{DynamicResource PhysicsBrandBackground}"
+                                        CornerRadius="12"
+                                        Padding="12,5"
+                                        HorizontalAlignment="Left"
+                                        Margin="0,0,0,14">
+                                    <StackPanel Orientation="Horizontal">
+                                        <materialDesign:PackIcon Kind="Sparkles"
+                                                                 Width="14" Height="14"
+                                                                 Foreground="{DynamicResource PhysicsBrand}"
+                                                                 VerticalAlignment="Center"
+                                                                 Margin="0,0,6,0" />
+                                        <TextBlock Text="Hộp dụng cụ đa năng • Sẵn sàng mở rộng"
+                                                   FontSize="11.5"
+                                                   FontWeight="Bold"
+                                                   Foreground="{DynamicResource PhysicsBrand}" />
+                                    </StackPanel>
+                                </Border>
+
+                                <!-- Tiêu đề chính 2 dòng phối Gradient -->
+                                <TextBlock FontSize="32"
+                                           FontWeight="Black"
+                                           LineHeight="40"
+                                           TextWrapping="Wrap"
+                                           Margin="0,0,0,12">
+                                    <Run Text="Mọi công cụ học tập, " Foreground="{DynamicResource TextPrimary}" />
+                                    <Run Text="gói gọn tại" Foreground="{DynamicResource BrandPrimary}" />
+                                    <LineBreak />
+                                    <Run Text="một nơi." Foreground="{DynamicResource MathGradient}" />
+                                </TextBlock>
+
+                                <!-- Mô tả phụ -->
+                                <TextBlock Text="Mở nhanh máy tính khoa học, tra cứu thuật ngữ chuyên ngành, ghi nhật ký học tập hoặc ghim các tiện ích yêu thích của bạn lên đầu trang."
+                                           FontSize="14"
+                                           Foreground="{DynamicResource TextSecondary}"
+                                           TextWrapping="Wrap"
+                                           MaxWidth="560"
+                                           HorizontalAlignment="Left"
+                                           LineHeight="22" />
+                            </StackPanel>
+
+                            <!-- Cột phải: Ô tìm kiếm + Chú thích ghim -->
+                            <StackPanel VerticalAlignment="Center">
+                                <StackPanel.Style>
+                                    <Style TargetType="StackPanel">
+                                        <Setter Property="Grid.Column" Value="2" />
+                                        <Setter Property="Grid.Row" Value="0" />
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding ElementName=MainContainer, Path=ActualWidth, Converter={StaticResource IsLessThanConverter}, ConverterParameter=960}" Value="True">
+                                                <Setter Property="Grid.Column" Value="0" />
+                                                <Setter Property="Grid.ColumnSpan" Value="3" />
+                                                <Setter Property="Grid.Row" Value="1" />
+                                                <Setter Property="Margin" Value="0,20,0,0" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </StackPanel.Style>
+
+                                <!-- Ô Search bo góc -->
+                                <Border Background="{DynamicResource BgPrimary}"
+                                        BorderBrush="{DynamicResource BorderPrimary}"
+                                        BorderThickness="1"
+                                        CornerRadius="14"
+                                        Padding="14,4"
+                                        Margin="0,0,0,10">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+                                        <wpfui:SymbolIcon Grid.Column="0"
+                                                          Symbol="Search24"
+                                                          FontSize="18"
+                                                          Foreground="{DynamicResource TextDisabled}"
+                                                          VerticalAlignment="Center"
+                                                          Margin="0,0,10,0" />
+                                        <wpfui:TextBox Grid.Column="1"
+                                                       PlaceholderText="Tìm máy tính, từ điển, nhật ký... (Ctrl + F)"
+                                                       BorderThickness="0"
+                                                       Background="Transparent"
+                                                       FontSize="13.5"
+                                                       Padding="0,8" />
+                                    </Grid>
+                                </Border>
+
+                                <!-- Dòng ghi chú nhỏ bên dưới ô Search -->
+                                <Grid Margin="4,0">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                                        <materialDesign:PackIcon Kind="Pin"
+                                                                 Width="13" Height="13"
+                                                                 Foreground="{DynamicResource EnglishBrand}"
+                                                                 VerticalAlignment="Center"
+                                                                 Margin="0,0,5,0" />
+                                        <TextBlock Text="Nhấn biểu tượng ghim trên thẻ để đưa lên mục Yêu thích"
+                                                   FontSize="11.5"
+                                                   Foreground="{DynamicResource TextSecondary}"
+                                                   TextTrimming="CharacterEllipsis" />
+                                    </StackPanel>
+                                    <TextBlock Grid.Column="1"
+                                               Text="1 công cụ"
+                                               FontFamily="Consolas"
+                                               FontSize="12"
+                                               FontWeight="Bold"
+                                               Foreground="{DynamicResource PhysicsBrand}"
+                                               Margin="12,0,0,0" />
+                                </Grid>
+                            </StackPanel>
+                        </Grid>
+
+                        <!-- Đường kẻ phân cách mờ -->
+                        <Border Height="1"
+                                Background="{DynamicResource BorderSecondary}"
+                                Margin="0,0,0,16" />
+
+                        <!-- Khối dưới: Danh sách các nút Filter Pills -->
+                        <WrapPanel>
+                            <!-- Tất cả công cụ -->
+                            <Button Command="{Binding .}" Style="{StaticResource FilterPillButtonStyle}">
+                                <StackPanel Orientation="Horizontal">
+                                    <wpfui:SymbolIcon Symbol="Grid24" FontSize="15" Margin="0,0,8,0" />
+                                    <TextBlock Text="Tất cả công cụ" VerticalAlignment="Center" />
+                                </StackPanel>
+                            </Button>
+
+                            <!-- Đã ghim (1) - Trạng thái Active -->
+                            <Button Command="{Binding .}" Style="{StaticResource FilterPillActiveButtonStyle}">
+                                <StackPanel Orientation="Horizontal">
+                                    <wpfui:SymbolIcon Symbol="Star24" Filled="True" FontSize="15"
+                                                      Foreground="{DynamicResource StatusWarning}"
+                                                      Margin="0,0,8,0" />
+                                    <TextBlock Text="Đã ghim ( 1 )" VerticalAlignment="Center" />
+                                </StackPanel>
+                            </Button>
+
+                            <!-- Tính toán & Quy đổi -->
+                            <Button Command="{Binding .}" Style="{StaticResource FilterPillButtonStyle}">
+                                <StackPanel Orientation="Horizontal">
+                                    <wpfui:SymbolIcon Symbol="Calculator24" FontSize="15"
+                                                      Foreground="{DynamicResource MathBrand}"
+                                                      Margin="0,0,8,0" />
+                                    <TextBlock Text="Tính toán &amp; Quy đổi" VerticalAlignment="Center" />
+                                </StackPanel>
+                            </Button>
+
+                            <!-- Từ điển & Tra cứu -->
+                            <Button Command="{Binding .}" Style="{StaticResource FilterPillButtonStyle}">
+                                <StackPanel Orientation="Horizontal">
+                                    <wpfui:SymbolIcon Symbol="BookOpen24" FontSize="15"
+                                                      Foreground="{DynamicResource ChemBrand}"
+                                                      Margin="0,0,8,0" />
+                                    <TextBlock Text="Từ điển &amp; Tra cứu" VerticalAlignment="Center" />
+                                </StackPanel>
+                            </Button>
+
+                            <!-- Nhật ký & Năng suất -->
+                            <Button Command="{Binding .}" Style="{StaticResource FilterPillButtonStyle}">
+                                <StackPanel Orientation="Horizontal">
+                                    <wpfui:SymbolIcon Symbol="Notebook24" FontSize="15"
+                                                      Foreground="{DynamicResource EnglishBrand}"
+                                                      Margin="0,0,8,0" />
+                                    <TextBlock Text="Nhật ký &amp; Năng suất" VerticalAlignment="Center" />
+                                </StackPanel>
+                            </Button>
+                        </WrapPanel>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- ========================================================= -->
+            <!-- PHẦN 2: TIỆN ÍCH TƯƠNG TÁC NHANH (3 WIDGET CARDS)         -->
+            <!-- ========================================================= -->
+            <!--<StackPanel Grid.Row="1" Margin="0,0,0,28">
+                --><!-- Tiêu đề mục Tiện ích Tương tác Nhanh --><!--
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,16" VerticalAlignment="Center">
+                    <Border Width="5" Height="20"
+                            CornerRadius="2.5"
+                            Background="{DynamicResource PhysicsBrand}"
+                            Margin="0,0,10,0" />
+                    <TextBlock Text="Tiện ích Tương tác Nhanh"
+                               FontSize="17"
+                               FontWeight="Bold"
+                               VerticalAlignment="Center" />
+                    <TextBlock Text=" • Sử dụng trực tiếp không cần rời trang"
+                               FontSize="13"
+                               Foreground="{DynamicResource TextSecondary}"
+                               VerticalAlignment="Center"
+                               Margin="4,1,0,0" />
+                </StackPanel>
+
+                --><!-- Lưới 3 cột tự động co giãn (Responsive) --><!--
+                <UniformGrid Margin="-8,0">
+                    <UniformGrid.Style>
+                        <Style TargetType="UniformGrid">
+                            <Setter Property="Columns" Value="3" />
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding ElementName=MainContainer, Path=ActualWidth, Converter={StaticResource IsLessThanConverter}, ConverterParameter=1050}" Value="True">
+                                    <Setter Property="Columns" Value="1" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </UniformGrid.Style>
+
+                    --><!-- WIDGET 1: MÁY TÍNH KHOA HỌC --><!--
+                    <Border Style="{StaticResource ToolkitCardStyle}" Margin="8">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="*" />
+                            </Grid.RowDefinitions>
+
+                            --><!-- Header Widget 1 --><!--
+                            <Grid Grid.Row="0" Margin="0,0,0,16">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+
+                                <Border Grid.Column="0" Width="44" Height="44" CornerRadius="12"
+                                        Background="{DynamicResource MathBrandBackground}"
+                                        Margin="0,0,12,0">
+                                    <wpfui:SymbolIcon Symbol="Calculator24" FontSize="22"
+                                                      Foreground="{DynamicResource MathBrand}" />
+                                </Border>
+
+                                <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="0,0,8,0">
+                                    <TextBlock Text="Máy tính Khoa học" FontSize="15.5" FontWeight="Bold" TextTrimming="CharacterEllipsis" />
+                                    <TextBlock Text="Hỗ trợ hàm lượng giác, số mũ, hằng số" FontSize="12"
+                                               Foreground="{DynamicResource TextSecondary}" Margin="0,2,0,0" TextTrimming="CharacterEllipsis" />
+                                </StackPanel>
+
+                                <Button Grid.Column="2"
+                                        Content="Mở rộng ↗"
+                                        Command="{Binding .}"
+                                        Background="{DynamicResource MathBrandBackground}"
+                                        Foreground="{DynamicResource MathBrand}"
+                                        Style="{StaticResource WidgetActionPillButtonStyle}" />
+                            </Grid>
+
+                            --><!-- Hộp tương tác bên trong Widget 1 --><!--
+                            <Border Grid.Row="1"
+                                    Background="{DynamicResource BgPrimary}"
+                                    BorderBrush="{DynamicResource BorderSecondary}"
+                                    BorderThickness="1"
+                                    CornerRadius="12"
+                                    Padding="14,12">
+                                <Grid>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                    </Grid.RowDefinitions>
+
+                                    <Grid Grid.Row="0" Margin="0,0,0,10">
+                                        <TextBlock Text="Biểu thức tính nhanh" FontSize="11.5"
+                                                   Foreground="{DynamicResource TextSecondary}" HorizontalAlignment="Left" />
+                                        <TextBlock Text="sin(30°) = 0.5" FontFamily="Consolas" FontSize="12" FontWeight="Bold"
+                                                   Foreground="{DynamicResource MathBrand}" HorizontalAlignment="Right" />
+                                    </Grid>
+
+                                    <Grid Grid.Row="1">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBox Grid.Column="0"
+                                                 Text="Nhập phép tính: VD (12.5 * 4) + 98"
+                                                 FontFamily="Consolas"
+                                                 FontSize="12.5"
+                                                 Foreground="{DynamicResource TextSecondary}"
+                                                 Background="Transparent"
+                                                 BorderThickness="0"
+                                                 VerticalContentAlignment="Center"
+                                                 Margin="0,0,10,0" />
+                                        <Button Grid.Column="1"
+                                                Content="= Tính"
+                                                Command="{Binding .}"
+                                                Background="{DynamicResource MathBrand}"
+                                                Style="{StaticResource WidgetSolidButtonStyle}" />
+                                    </Grid>
+                                </Grid>
+                            </Border>
+                        </Grid>
+                    </Border>
+
+                    --><!-- WIDGET 2: TỪ ĐIỂN HỌC THUẬT --><!--
+                    <Border Style="{StaticResource ToolkitCardStyle}" Margin="8">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="*" />
+                            </Grid.RowDefinitions>
+
+                            --><!-- Header Widget 2 --><!--
+                            <Grid Grid.Row="0" Margin="0,0,0,16">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+
+                                <Border Grid.Column="0" Width="44" Height="44" CornerRadius="12"
+                                        Background="{DynamicResource ChemBrandBackground}"
+                                        Margin="0,0,12,0">
+                                    <materialDesign:PackIcon Kind="Translate" Width="22" Height="22"
+                                                             Foreground="{DynamicResource ChemBrand}"
+                                                             HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                </Border>
+
+                                <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="0,0,8,0">
+                                    <TextBlock Text="Từ điển Học thuật" FontSize="15.5" FontWeight="Bold" TextTrimming="CharacterEllipsis" />
+                                    <TextBlock Text="Anh - Việt &amp; Thuật ngữ STEM" FontSize="12"
+                                               Foreground="{DynamicResource TextSecondary}" Margin="0,2,0,0" TextTrimming="CharacterEllipsis" />
+                                </StackPanel>
+
+                                <Button Grid.Column="2"
+                                        Content="Tra sâu ↗"
+                                        Command="{Binding .}"
+                                        Background="{DynamicResource ChemBrandBackground}"
+                                        Foreground="{DynamicResource ChemBrand}"
+                                        Style="{StaticResource WidgetActionPillButtonStyle}" />
+                            </Grid>
+
+                            --><!-- Hộp tương tác bên trong Widget 2 --><!--
+                            <Border Grid.Row="1"
+                                    Background="{DynamicResource BgPrimary}"
+                                    BorderBrush="{DynamicResource BorderSecondary}"
+                                    BorderThickness="1"
+                                    CornerRadius="12"
+                                    Padding="14,12">
+                                <Grid>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                    </Grid.RowDefinitions>
+
+                                    <Grid Grid.Row="0" Margin="0,0,0,8">
+                                        <TextBlock Text="Catalyst /'kæt.əl.ɪst/"
+                                                   FontSize="13" FontWeight="Bold"
+                                                   Foreground="{DynamicResource ChemBrand}"
+                                                   HorizontalAlignment="Left" VerticalAlignment="Center" />
+                                        <Border Background="{DynamicResource ChemBrandBackground}"
+                                                CornerRadius="6" Padding="8,2" HorizontalAlignment="Right">
+                                            <TextBlock Text="Hóa học" FontSize="10.5" FontWeight="Bold"
+                                                       Foreground="{DynamicResource ChemBrand}" />
+                                        </Border>
+                                    </Grid>
+
+                                    <TextBlock Grid.Row="1"
+                                               FontSize="12.5"
+                                               Foreground="{DynamicResource TextSecondary}"
+                                               TextTrimming="CharacterEllipsis"
+                                               VerticalAlignment="Center">
+                                        <Run Text="Chất xúc tác:" FontWeight="Bold" Foreground="{DynamicResource TextPrimary}" />
+                                        <Run Text=" Chất làm tăng tốc độ phản ứng mà không bị tiêu..." />
+                                    </TextBlock>
+                                </Grid>
+                            </Border>
+                        </Grid>
+                    </Border>
+
+                    --><!-- WIDGET 3: NHẬT KÝ HỌC TẬP (DIARY) --><!--
+                    <Border Style="{StaticResource ToolkitCardStyle}" Margin="8">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="*" />
+                            </Grid.RowDefinitions>
+
+                            --><!-- Header Widget 3 --><!--
+                            <Grid Grid.Row="0" Margin="0,0,0,16">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+
+                                <Border Grid.Column="0" Width="44" Height="44" CornerRadius="12"
+                                        Background="{DynamicResource EnglishBrandBackground}"
+                                        Margin="0,0,12,0">
+                                    <wpfui:SymbolIcon Symbol="Notebook24" FontSize="22"
+                                                      Foreground="{DynamicResource EnglishBrand}" />
+                                </Border>
+
+                                <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="0,0,8,0">
+                                    <TextBlock Text="Nhật ký Học tập (Diary)" FontSize="15.5" FontWeight="Bold" TextTrimming="CharacterEllipsis" />
+                                    <TextBlock Text="3 ghi chú tuần này • Lưu tự động" FontSize="12"
+                                               Foreground="{DynamicResource TextSecondary}" Margin="0,2,0,0" TextTrimming="CharacterEllipsis" />
+                                </StackPanel>
+
+                                <Button Grid.Column="2"
+                                        Content="Viết bài ✎"
+                                        Command="{Binding .}"
+                                        Background="{DynamicResource EnglishBrandBackground}"
+                                        Foreground="{DynamicResource EnglishBrand}"
+                                        Style="{StaticResource WidgetActionPillButtonStyle}" />
+                            </Grid>
+
+                            --><!-- Hộp tương tác bên trong Widget 3 --><!--
+                            <Border Grid.Row="1"
+                                    Background="{DynamicResource BgPrimary}"
+                                    BorderBrush="{DynamicResource BorderSecondary}"
+                                    BorderThickness="1"
+                                    CornerRadius="12"
+                                    Padding="14,12">
+                                <Grid VerticalAlignment="Center">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+
+                                    <TextBox Grid.Column="0"
+                                             Text="Ghi nhanh mục tiêu hoặc kiến thức hôm nay..."
+                                             FontSize="12.5"
+                                             Foreground="{DynamicResource TextSecondary}"
+                                             Background="Transparent"
+                                             BorderThickness="0"
+                                             VerticalContentAlignment="Center"
+                                             Margin="0,0,10,0" />
+
+                                    <Button Grid.Column="1"
+                                            Content="Lưu"
+                                            Command="{Binding .}"
+                                            Background="{DynamicResource EnglishBrand}"
+                                            Style="{StaticResource WidgetSolidButtonStyle}" />
+                                </Grid>
+                            </Border>
+                        </Grid>
+                    </Border>
+                </UniformGrid>
+            </StackPanel>-->
+
+            <!-- ========================================================= -->
+            <!-- PHẦN 3: DANH MỤC CÔNG CỤ (TOOL CATALOG)                   -->
+            <!-- ========================================================= -->
+            <StackPanel Grid.Row="2">
+                <!-- Header Danh mục Công cụ -->
+                <Grid Margin="0,0,0,16">
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Left">
+                        <Border Width="5" Height="20"
+                                CornerRadius="2.5"
+                                Background="{DynamicResource ChemBrand}"
+                                Margin="0,0,10,0" />
+                        <TextBlock Text="Danh mục Công cụ"
+                                   FontSize="17"
+                                   FontWeight="Bold"
+                                   VerticalAlignment="Center" />
+                    </StackPanel>
+
+                    <Button Command="{Binding .}"
+                            Style="{StaticResource GhostLinkButtonStyle}"
+                            Foreground="{DynamicResource PhysicsBrand}"
+                            HorizontalAlignment="Right">
+                        <StackPanel Orientation="Horizontal">
+                            <wpfui:SymbolIcon Symbol="AddCircle24" FontSize="16" Margin="0,0,6,0" />
+                            <TextBlock Text="Đề xuất thêm công cụ mới" FontSize="13" FontWeight="Bold" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </Button>
+                </Grid>
+
+                <!-- Lưới các thẻ Công cụ (4 cột trên màn hình rộng, tự giảm xuống 2 cột khi thu nhỏ) -->
+                <UniformGrid Margin="-8,0">
+                    <UniformGrid.Style>
+                        <Style TargetType="UniformGrid">
+                            <Setter Property="Columns" Value="4" />
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding ElementName=MainContainer, Path=ActualWidth, Converter={StaticResource IsLessThanConverter}, ConverterParameter=1100}" Value="True">
+                                    <Setter Property="Columns" Value="2" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </UniformGrid.Style>
+
+                    <!-- CARD 1: MÁY TÍNH KHOA HỌC -->
+                    <Border Style="{StaticResource ToolkitCardStyle}" Margin="8">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="*" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+
+                            <!-- Hàng 0: Icon & Nút Ghim -->
+                            <Grid Grid.Row="0" Margin="0,0,0,18">
+                                <Border Width="46" Height="46" CornerRadius="14"
+                                        Background="{DynamicResource MathBrandBackground}"
+                                        HorizontalAlignment="Left">
+                                    <wpfui:SymbolIcon Symbol="Calculator24" FontSize="22"
+                                                      Foreground="{DynamicResource MathBrand}" />
+                                </Border>
+
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top">
+                                    <Border Background="{DynamicResource MathBrandBackground}"
+                                            CornerRadius="8" Padding="10,4" Margin="0,0,6,0" VerticalAlignment="Center">
+                                        <TextBlock Text="Phổ biến" FontSize="11" FontWeight="Bold"
+                                                   Foreground="{DynamicResource MathBrand}" />
+                                    </Border>
+
+                                    <Button Command="{Binding .}"
+                                            Style="{StaticResource GhostLinkButtonStyle}"
+                                            ToolTip="Bỏ ghim / Ghim công cụ">
+                                        <wpfui:SymbolIcon Symbol="Star24" Filled="True" FontSize="18"
+                                                          Foreground="{DynamicResource StatusWarning}" />
+                                    </Button>
+                                </StackPanel>
+                            </Grid>
+
+                            <!-- Hàng 1: Nhãn phân loại & Tên công cụ -->
+                            <StackPanel Grid.Row="1" Margin="0,0,0,8">
+                                <TextBlock Text="TÍNH TOÁN" FontSize="10.5" FontWeight="Bold"
+                                           Foreground="{DynamicResource TextDisabled}" Margin="0,0,0,4" />
+                                <TextBlock Text="Máy tính Khoa học" FontSize="16.5" FontWeight="Bold" />
+                            </StackPanel>
+
+                            <!-- Hàng 2: Mô tả chi tiết -->
+                            <TextBlock Grid.Row="2"
+                                       Text="Máy tính biểu thức STEM tích hợp sẵn hằng số Vật lý, Hóa học và lịch sử phép tính."
+                                       FontSize="12.5"
+                                       Foreground="{DynamicResource TextSecondary}"
+                                       TextWrapping="Wrap"
+                                       LineHeight="19"
+                                       Margin="0,0,0,18" />
+
+                            <!-- Hàng 3: Đường kẻ ngang -->
+                            <Border Grid.Row="3" Height="1"
+                                    Background="{DynamicResource BorderSecondary}"
+                                    Margin="0,0,0,12" />
+
+                            <!-- Hàng 4: Phím tắt & Nút Mở ngay -->
+                            <Grid Grid.Row="4">
+                                <Border Background="{DynamicResource BgPrimary}"
+                                        BorderBrush="{DynamicResource BorderPrimary}"
+                                        BorderThickness="1"
+                                        CornerRadius="6"
+                                        Padding="8,3"
+                                        HorizontalAlignment="Left"
+                                        VerticalAlignment="Center">
+                                    <TextBlock Text="Alt + C" FontFamily="Consolas" FontSize="11.5" FontWeight="Bold"
+                                               Foreground="{DynamicResource TextSecondary}" />
+                                </Border>
+
+                                <Button Command="{Binding .}"
+                                        Style="{StaticResource GhostLinkButtonStyle}"
+                                        HorizontalAlignment="Right">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="Mở ngay" FontSize="13" FontWeight="Bold" Margin="0,0,6,0" />
+                                        <wpfui:SymbolIcon Symbol="ArrowRight24" FontSize="14" />
+                                    </StackPanel>
+                                </Button>
+                            </Grid>
+                        </Grid>
+                    </Border>
+
+                    <!-- CARD 2: CẬP NHẬT THÊM CÔNG CỤ (VIỀN NÉT ĐỨT) -->
+                    <Grid Margin="8">
+                        <!-- Khung nền mờ bên dưới -->
+                        <Border Background="{DynamicResource BgSecondary}"
+                                CornerRadius="18"
+                                Opacity="0.55" />
+
+                        <!-- Đường viền nét đứt bo góc bằng Rectangle -->
+                        <Rectangle RadiusX="18" RadiusY="18"
+                                   Stroke="{DynamicResource BorderPrimary}"
+                                   StrokeThickness="1.5"
+                                   StrokeDashArray="5 4"
+                                   IsHitTestVisible="False" />
+
+                        <!-- Nút bấm toàn vùng thẻ hoặc nút dấu cộng ở giữa -->
+                        <StackPanel VerticalAlignment="Center"
+                                    HorizontalAlignment="Center"
+                                    Margin="24">
+                            <Button Command="{Binding .}"
+                                    Width="44" Height="44"
+                                    HorizontalAlignment="Center"
+                                    Margin="0,0,0,14"
+                                    Background="{DynamicResource BgTertiary}"
+                                    Foreground="{DynamicResource TextSecondary}"
+                                    Style="{StaticResource WidgetActionPillButtonStyle}">
+                                <wpfui:SymbolIcon Symbol="Add24" FontSize="20" />
+                            </Button>
+
+                            <TextBlock Text="Cập nhật thêm công cụ"
+                                       FontSize="14.5"
+                                       FontWeight="Bold"
+                                       Foreground="{DynamicResource TextPrimary}"
+                                       HorizontalAlignment="Center"
+                                       Margin="0,0,0,6" />
+
+                            <TextBlock Text="Hệ thống hỗ trợ cài đặt thêm plugin &amp; công cụ môn học mới trong tương lai."
+                                       FontSize="12"
+                                       Foreground="{DynamicResource TextSecondary}"
+                                       TextWrapping="Wrap"
+                                       TextAlignment="Center"
+                                       LineHeight="18"
+                                       MaxWidth="210" />
+                        </StackPanel>
+                    </Grid>
+                </UniformGrid>
+            </StackPanel>
+        </Grid>
+    </ScrollViewer>
+</UserControl>

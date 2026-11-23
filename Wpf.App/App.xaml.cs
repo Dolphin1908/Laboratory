@@ -20,6 +20,8 @@ using Shared.Infrastructure.Data;
 using Shared.Services.Auth;
 using System.IO;
 using System.Windows;
+using Teacher.Features.Dashboard;
+using Toolkits.Features.Dashboard;
 using Wpf.App.Features.Auth;
 using Wpf.App.Features.ControlBar;
 using Wpf.App.Features.Dashboard;
@@ -80,6 +82,8 @@ namespace Wpf.App
             services.AddSingleton<ControlBarViewModel>();
             services.AddTransient<DashboardViewModel>();
             services.AddTransient<AuthViewModel>();
+            services.AddTransient<TeacherDashboardViewModel>();
+            services.AddTransient<ToolkitsDashboardViewModel>();
 
 
             // Chemistry View Models

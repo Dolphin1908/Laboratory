@@ -107,15 +107,7 @@ namespace Wpf.App.Features.Auth
                 // 2. Thay thế .Result bằng await để tránh Deadlock giao diện
                 var isSuccess = await _authSevice.LoginAsync(Username, Password);
 
-                if (isSuccess)
-                {
-                    MessageBox.Show("Login successful!", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
-
-                    _messenger.Send(new AuthStateChangedMessage(true));
-                    // Chuyển hướng sang màn hình chính
-                    _messenger.Send(new NavigationMessage("Dashboard"));
-                }
-                else
+                if (!isSuccess)
                 {
                     MessageBox.Show("Sai tài khoản hoặc mật khẩu!", "Lỗi đăng nhập", MessageBoxButton.OK, MessageBoxImage.Warning);
                 }

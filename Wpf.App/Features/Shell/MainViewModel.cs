@@ -18,12 +18,15 @@ using Wpf.App.Features.Dashboard;
 using Chemistry.Features.Shell;
 using Physics.Features.Main;
 using Wpf.App.Features.Auth;
+using Teacher.Features.Dashboard;
+using Toolkits.Features.Dashboard;
 
 namespace Wpf.App.Features.Shell
 {
     public partial class MainViewModel : ObservableObject
     {
         private readonly IServiceProvider _serviceProvider;
+        private readonly IAuthService _authService;
 
         [ObservableProperty]
         private ObservableObject _currentVM;
@@ -35,11 +38,13 @@ namespace Wpf.App.Features.Shell
 
 
         public MainViewModel(IServiceProvider serviceProvider,
+                             IAuthService authService,
                              IMessenger messenger,
                              ControlBarViewModel controlBarVM,
                              NavigationViewModel navigationVM)
         {
             _serviceProvider = serviceProvider;
+            _authService = authService;
 
             ControlBarVM = controlBarVM;
             NavigationVM = navigationVM;
@@ -47,6 +52,17 @@ namespace Wpf.App.Features.Shell
             messenger.Register<NavigationMessage>(this, (recipient, message) =>
             {
                 SwitchView(message.Value);
+            });
+            messenger.Register<AuthStateChangedMessage>(this, (recipient, message) =>
+            {
+                if (message.IsAuthenticated)
+                {
+                    SwitchView("Dashboard");
+                }
+                else
+                {
+                    SwitchView("Authentication");
+                }
             });
 
             SwitchView("Dashboard");
@@ -71,21 +87,15 @@ namespace Wpf.App.Features.Shell
 
             ObservableObject? nextVM = null;
 
-            switch (targetView)
+            CurrentVM = targetView switch
             {
-                case "Dashboard":
-                    nextVM = _serviceProvider.GetRequiredService<DashboardViewModel>();
-                    break;
-                case "Authentication":
-                    nextVM = _serviceProvider.GetRequiredService<AuthViewModel>();
-                    break;
-                case "Chemistry":
-                    nextVM = _serviceProvider.GetRequiredService<ChemMainViewModel>();
-                    break;
-                case "Physics":
-                    nextVM = _serviceProvider.GetRequiredService<PhysicsMainViewModel>();
-                    break;
-            }
+                "Dashboard"         => _serviceProvider.GetRequiredService<DashboardViewModel>(),
+                "Authentication"    => _serviceProvider.GetRequiredService<AuthViewModel>(),
+                "Chemistry"         => _serviceProvider.GetRequiredService<ChemMainViewModel>(),
+                "TeacherDashboard"  => _serviceProvider.GetRequiredService<TeacherDashboardViewModel>(),
+                "ToolkitsDashboard" => _serviceProvider.GetRequiredService<ToolkitsDashboardViewModel>(),
+                _ => _serviceProvider.GetRequiredService<DashboardViewModel>()
+            };
 
             if (nextVM != null)
             {

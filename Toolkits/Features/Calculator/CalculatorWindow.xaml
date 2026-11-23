@@ -1,0 +1,707 @@
+﻿<Window x:Class="Toolkits.Features.Calculator.CalculatorWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:wpfui="http://schemas.lepo.co/wpfui/2022/xaml"
+        xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+        x:Name="CalcWindow"
+        Title="Máy tính Khoa học"
+        Width="430"
+        Height="640"
+        MinWidth="400"
+        MinHeight="590"
+        WindowStartupLocation="CenterScreen"
+        Background="{DynamicResource CalcWindowBg}"
+        FontFamily="{DynamicResource MaterialDesignFont}"
+        TextElement.Foreground="{DynamicResource TextPrimary}"
+        TextOptions.TextFormattingMode="Ideal"
+        TextOptions.TextRenderingMode="Auto"
+        mc:Ignorable="d">
+
+    <Window.Resources>
+        <BooleanToVisibilityConverter x:Key="BoolToVis" />
+
+        <!-- ========================================================= -->
+        <!-- 1. STYLE NÚT TOGGLE CHUYỂN BASIC <-> SCIENTIFIC MODE      -->
+        <!-- ========================================================= -->
+        <Style x:Key="ModeToggleButtonStyle" TargetType="ToggleButton">
+            <Setter Property="Background" Value="{DynamicResource CalcModePillBg}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource CalcModePillBorder}" />
+            <Setter Property="Foreground" Value="{DynamicResource CalcModePillFg}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Height" Value="34" />
+            <Setter Property="Padding" Value="14,0" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ToggleButton">
+                        <Border x:Name="border"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="10"
+                                Padding="{TemplateBinding Padding}">
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <wpfui:SymbolIcon x:Name="ModeIcon"
+                                                  Symbol="Grid20"
+                                                  Filled="True"
+                                                  FontSize="15"
+                                                  Foreground="{TemplateBinding Foreground}"
+                                                  Margin="0,0,8,0" />
+                                <TextBlock x:Name="ModeText"
+                                           Text="Basic Mode"
+                                           FontSize="12.5"
+                                           FontWeight="Bold"
+                                           Foreground="{TemplateBinding Foreground}"
+                                           VerticalAlignment="Center" />
+                            </StackPanel>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="ModeIcon" Property="Symbol" Value="MathFormula20" />
+                                <Setter TargetName="ModeText" Property="Text" Value="Scientific Mode" />
+                            </Trigger>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Opacity" Value="0.88" />
+                                <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource BrandPrimary}" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- ========================================================= -->
+        <!-- 2. STYLE SEGMENTED RADIO BUTTON CHO DEG / RAD             -->
+        <!-- ========================================================= -->
+        <Style x:Key="AngleRadioStyle" TargetType="RadioButton">
+            <Setter Property="Foreground" Value="{DynamicResource TextSecondary}" />
+            <Setter Property="FontSize" Value="11.5" />
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="Padding" Value="12,0" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="GroupName" Value="AngleUnitGroup" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="RadioButton">
+                        <Border x:Name="bg"
+                                Background="Transparent"
+                                CornerRadius="7"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="bg" Property="Background" Value="{DynamicResource CalcSegmentActiveBg}" />
+                                <Setter Property="Foreground" Value="{DynamicResource CalcModePillFg}" />
+                            </Trigger>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Foreground" Value="{DynamicResource TextPrimary}" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- ========================================================= -->
+        <!-- 3. STYLE NÚT MEMORY (MC, MR, M+, M-, MS)                  -->
+        <!-- ========================================================= -->
+        <Style x:Key="MemoryBtnStyle" TargetType="Button">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Foreground" Value="{DynamicResource TextPrimary}" />
+            <Setter Property="FontFamily" Value="Consolas" />
+            <Setter Property="FontSize" Value="12.5" />
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="Height" Value="30" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="bg" Background="{TemplateBinding Background}" CornerRadius="8">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="bg" Property="Background" Value="{DynamicResource CalcSciBtnHover}" />
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="bg" Property="Background" Value="{DynamicResource CalcSciBtnPressed}" />
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Foreground" Value="{DynamicResource TextDisabled}" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- ========================================================= -->
+        <!-- 4. CÁC STYLE PHÍM BẤM MÁY TÍNH                            -->
+        <!-- ========================================================= -->
+        <!-- Phím Số (7, 8, 9, 4, 5, 6, 1, 2, 3, 0, ., ±) -->
+        <Style x:Key="CalcNumButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="{DynamicResource CalcNumBtnBg}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource CalcNumBtnBorder}" />
+            <Setter Property="Foreground" Value="{DynamicResource TextPrimary}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="FontFamily" Value="Consolas" />
+            <Setter Property="FontSize" Value="19" />
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="Margin" Value="5" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="14">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="{DynamicResource CalcNumBtnHover}" />
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="{DynamicResource CalcNumBtnPressed}" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Phím Phẳng (Hàm khoa học & Xóa lùi, %) -->
+        <Style x:Key="CalcFlatButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Foreground" Value="{DynamicResource TextPrimary}" />
+            <Setter Property="FontFamily" Value="Consolas" />
+            <Setter Property="FontSize" Value="14.5" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Margin" Value="5" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border"
+                                Background="{TemplateBinding Background}"
+                                CornerRadius="14">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="{DynamicResource CalcSciBtnHover}" />
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="{DynamicResource CalcSciBtnPressed}" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Phím Phép tính (÷, ×, -, +) -->
+        <Style x:Key="CalcOperatorButtonStyle" TargetType="Button" BasedOn="{StaticResource CalcNumButtonStyle}">
+            <Setter Property="Background" Value="{DynamicResource CalcOpBtnBg}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource CalcOpBtnBorder}" />
+            <Setter Property="Foreground" Value="{DynamicResource CalcOpBtnFg}" />
+            <Setter Property="FontSize" Value="21" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="14">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="{DynamicResource CalcOpBtnHover}" />
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="border" Property="Opacity" Value="0.8" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Phím AC -->
+        <Style x:Key="CalcAcButtonStyle" TargetType="Button" BasedOn="{StaticResource CalcNumButtonStyle}">
+            <Setter Property="Background" Value="{DynamicResource CalcAcBtnBg}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource CalcAcBtnBorder}" />
+            <Setter Property="Foreground" Value="{DynamicResource CalcAcBtnFg}" />
+            <Setter Property="FontSize" Value="16" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="14">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="{DynamicResource CalcAcBtnHover}" />
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="border" Property="Opacity" Value="0.8" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Phím 2nd (ToggleButton) -->
+        <Style x:Key="CalcSecondToggleStyle" TargetType="ToggleButton">
+            <Setter Property="Background" Value="{DynamicResource CalcSecondBtnBg}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource CalcSecondBtnBorder}" />
+            <Setter Property="Foreground" Value="{DynamicResource CalcSecondBtnFg}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="FontFamily" Value="Consolas" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="Margin" Value="5" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ToggleButton">
+                        <Border x:Name="border"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="14">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="{DynamicResource CalcSecondBtnHover}" />
+                            </Trigger>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="{DynamicResource PhysicsBrand}" />
+                                <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource PhysicsHover}" />
+                                <Setter Property="Foreground" Value="#FFFFFF" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Phím Dấu Bằng (=) Gradient nổi bật -->
+        <Style x:Key="CalcEqualsButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="{DynamicResource CalcEqualsGradient}" />
+            <Setter Property="Foreground" Value="#FFFFFF" />
+            <Setter Property="FontFamily" Value="Consolas" />
+            <Setter Property="FontSize" Value="22" />
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="Margin" Value="5" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border"
+                                Background="{TemplateBinding Background}"
+                                CornerRadius="14">
+                            <Border.Effect>
+                                <DropShadowEffect Color="#4F46E5" BlurRadius="16" ShadowDepth="2" Opacity="0.35" />
+                            </Border.Effect>
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Opacity" Value="0.92" />
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="border" Property="Opacity" Value="0.78" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <!-- ============================================================= -->
+    <!-- LAYOUT CHÍNH                                                  -->
+    <!-- ============================================================= -->
+    <Grid Margin="20,18">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <!-- 0. Top Bar: Mode Toggle + DEG/RAD + Ans -->
+            <RowDefinition Height="Auto" />
+            <!-- 1. Display Panel -->
+            <RowDefinition Height="Auto" />
+            <!-- 2. Memory Bar (MC, MR, M+, M-, MS) -->
+            <RowDefinition Height="*" />
+            <!-- 3. Keypad (4 cột Basic <-> 8 cột Scientific) -->
+        </Grid.RowDefinitions>
+
+        <!-- ========================================================= -->
+        <!-- 1. TOP BAR                                                -->
+        <!-- ========================================================= -->
+        <Grid Grid.Row="0" Margin="0,0,0,16">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                <!-- NÚT TOGGLE CHUYỂN ĐỔI BASIC <-> SCIENTIFIC MODE -->
+                <ToggleButton x:Name="ModeToggle"
+                              Style="{StaticResource ModeToggleButtonStyle}"
+                              IsChecked="False"
+                              ToolTip="Chuyển đổi giữa chế độ Cơ bản và Khoa học">
+                    <ToggleButton.Triggers>
+                        <!-- Trượt mở rộng cửa sổ sang Scientific Mode (790px) -->
+                        <EventTrigger RoutedEvent="ToggleButton.Checked">
+                            <BeginStoryboard>
+                                <Storyboard>
+                                    <DoubleAnimation Storyboard.TargetName="CalcWindow"
+                                                     Storyboard.TargetProperty="Width"
+                                                     To="790"
+                                                     Duration="0:0:0.25">
+                                        <DoubleAnimation.EasingFunction>
+                                            <CubicEase EasingMode="EaseOut" />
+                                        </DoubleAnimation.EasingFunction>
+                                    </DoubleAnimation>
+                                </Storyboard>
+                            </BeginStoryboard>
+                        </EventTrigger>
+
+                        <!-- Trượt thu gọn cửa sổ về Basic Mode (430px) -->
+                        <EventTrigger RoutedEvent="ToggleButton.Unchecked">
+                            <BeginStoryboard>
+                                <Storyboard>
+                                    <DoubleAnimation Storyboard.TargetName="CalcWindow"
+                                                     Storyboard.TargetProperty="Width"
+                                                     To="430"
+                                                     Duration="0:0:0.25">
+                                        <DoubleAnimation.EasingFunction>
+                                            <CubicEase EasingMode="EaseInOut" />
+                                        </DoubleAnimation.EasingFunction>
+                                    </DoubleAnimation>
+                                </Storyboard>
+                            </BeginStoryboard>
+                        </EventTrigger>
+                    </ToggleButton.Triggers>
+                </ToggleButton>
+
+                <!-- BỘ CHUYỂN DEG / RAD (CHỈ HIỆN KHI Ở SCIENTIFIC MODE) -->
+                <Border Background="{DynamicResource CalcSegmentBg}"
+                        BorderBrush="{DynamicResource CalcDisplayBorder}"
+                        BorderThickness="1"
+                        CornerRadius="10"
+                        Height="34"
+                        Padding="3"
+                        Margin="10,0,0,0"
+                        Visibility="{Binding ElementName=ModeToggle, Path=IsChecked, Converter={StaticResource BoolToVis}}">
+                    <StackPanel Orientation="Horizontal">
+                        <RadioButton x:Name="DegRadio" Content="DEG" IsChecked="True" Style="{StaticResource AngleRadioStyle}" />
+                        <RadioButton x:Name="RadRadio" Content="RAD" Style="{StaticResource AngleRadioStyle}" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+
+            <!-- HIỂN THỊ GIÁ TRỊ ANS GÓC PHẢI -->
+            <TextBlock Grid.Column="2"
+                       FontFamily="Consolas"
+                       FontSize="12.5"
+                       VerticalAlignment="Center">
+                <Run Text="Ans = " Foreground="{DynamicResource TextSecondary}" />
+                <Run Text="{Binding LastAnswer, FallbackValue='6.022e+21'}"
+                     FontWeight="Bold"
+                     Foreground="{DynamicResource TextPrimary}" />
+            </TextBlock>
+        </Grid>
+
+        <!-- ========================================================= -->
+        <!-- 2. MÀN HÌNH HIỂN THỊ KẾT QUẢ (DISPLAY PANEL)              -->
+        <!-- ========================================================= -->
+        <Border Grid.Row="1"
+                Background="{DynamicResource CalcDisplayBg}"
+                BorderBrush="{DynamicResource CalcDisplayBorder}"
+                BorderThickness="1"
+                CornerRadius="18"
+                Padding="20,16"
+                Margin="0,0,0,16">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <!-- Nhãn trạng thái (Tự đổi theo Mode & DEG/RAD) -->
+                <Grid Grid.Row="0" Margin="0,0,0,10">
+                    <TextBlock FontFamily="Consolas"
+                               FontSize="11.5"
+                               FontWeight="Bold"
+                               Foreground="{DynamicResource CalcModePillFg}"
+                               HorizontalAlignment="Left">
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="Text" Value="BASIC MODE" />
+                                <Style.Triggers>
+                                    <MultiDataTrigger>
+                                        <MultiDataTrigger.Conditions>
+                                            <Condition Binding="{Binding ElementName=ModeToggle, Path=IsChecked}" Value="True" />
+                                            <Condition Binding="{Binding ElementName=DegRadio, Path=IsChecked}" Value="True" />
+                                        </MultiDataTrigger.Conditions>
+                                        <Setter Property="Text" Value="SCIENTIFIC • DEG" />
+                                    </MultiDataTrigger>
+                                    <MultiDataTrigger>
+                                        <MultiDataTrigger.Conditions>
+                                            <Condition Binding="{Binding ElementName=ModeToggle, Path=IsChecked}" Value="True" />
+                                            <Condition Binding="{Binding ElementName=RadRadio, Path=IsChecked}" Value="True" />
+                                        </MultiDataTrigger.Conditions>
+                                        <Setter Property="Text" Value="SCIENTIFIC • RAD" />
+                                    </MultiDataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+
+                    <!-- Biểu thức đang nhập (nếu có) -->
+                    <TextBlock Text="{Binding ExpressionText, FallbackValue=''}"
+                               FontFamily="Consolas"
+                               FontSize="12"
+                               Foreground="{DynamicResource TextSecondary}"
+                               HorizontalAlignment="Right"
+                               TextTrimming="CharacterEllipsis" />
+                </Grid>
+
+                <!-- Hàng chính: Nút Copy bên trái + Số lớn bên phải -->
+                <Grid Grid.Row="1" Margin="0,2,0,14">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Nút Copy kết quả -->
+                    <Button Grid.Column="0"
+                            Width="36" Height="36"
+                            VerticalAlignment="Center"
+                            Background="{DynamicResource CalcNumBtnBg}"
+                            BorderBrush="{DynamicResource CalcNumBtnBorder}"
+                            BorderThickness="1"
+                            Cursor="Hand"
+                            ToolTip="Sao chép kết quả">
+                        <Button.Template>
+                            <ControlTemplate TargetType="Button">
+                                <Border x:Name="b"
+                                        Background="{TemplateBinding Background}"
+                                        BorderBrush="{TemplateBinding BorderBrush}"
+                                        BorderThickness="{TemplateBinding BorderThickness}"
+                                        CornerRadius="10">
+                                    <wpfui:SymbolIcon Symbol="Copy20" FontSize="16"
+                                                      Foreground="{DynamicResource TextSecondary}" />
+                                </Border>
+                                <ControlTemplate.Triggers>
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter TargetName="b" Property="Background" Value="{DynamicResource CalcNumBtnHover}" />
+                                    </Trigger>
+                                </ControlTemplate.Triggers>
+                            </ControlTemplate>
+                        </Button.Template>
+                    </Button>
+
+                    <!-- Giá trị hiển thị chính -->
+                    <TextBlock Grid.Column="1"
+                               Text="{Binding DisplayValue, FallbackValue='0'}"
+                               FontFamily="Consolas"
+                               FontSize="42"
+                               FontWeight="Black"
+                               Foreground="{DynamicResource TextPrimary}"
+                               HorizontalAlignment="Right"
+                               VerticalAlignment="Center"
+                               TextTrimming="CharacterEllipsis" />
+                </Grid>
+
+                <!-- Đường kẻ phân cách mờ -->
+                <Border Grid.Row="2"
+                        Height="1"
+                        Background="{DynamicResource CalcDisplayBorder}"
+                        Margin="0,0,0,10" />
+
+                <!-- Dạng chuẩn khoa học -->
+                <TextBlock Grid.Row="3"
+                           FontFamily="Consolas"
+                           FontSize="12"
+                           Foreground="{DynamicResource TextSecondary}">
+                    <Run Text="Dạng chuẩn: " />
+                    <Run Text="{Binding ScientificNotation, FallbackValue='0 × 10⁰'}" />
+                </TextBlock>
+            </Grid>
+        </Border>
+
+        <!-- ========================================================= -->
+        <!-- 3. THANH BỘ NHỚ (MC, MR, M+, M-, MS)                      -->
+        <!-- ========================================================= -->
+        <UniformGrid Grid.Row="2" Columns="5" Margin="0,0,0,12">
+            <Button Content="MC" Style="{StaticResource MemoryBtnStyle}" IsEnabled="False" />
+            <Button Content="MR" Style="{StaticResource MemoryBtnStyle}" IsEnabled="False" />
+            <Button Content="M+" Style="{StaticResource MemoryBtnStyle}" />
+            <Button Content="M-" Style="{StaticResource MemoryBtnStyle}" />
+            <Button Content="MS" Style="{StaticResource MemoryBtnStyle}" />
+        </UniformGrid>
+
+        <!-- ========================================================= -->
+        <!-- 4. KHU VỰC BÀN PHÍM (4 CỘT BASIC <-> 8 CỘT SCIENTIFIC)    -->
+        <!-- ========================================================= -->
+        <Grid Grid.Row="3" Margin="-5">
+            <Grid.ColumnDefinitions>
+                <!-- Cột 0: Cụm Scientific 4x5 (0px ở Basic Mode, * ở Scientific Mode) -->
+                <ColumnDefinition>
+                    <ColumnDefinition.Style>
+                        <Style TargetType="ColumnDefinition">
+                            <Setter Property="Width" Value="0" />
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding ElementName=ModeToggle, Path=IsChecked}" Value="True">
+                                    <Setter Property="Width" Value="*" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </ColumnDefinition.Style>
+                </ColumnDefinition>
+
+                <!-- Cột 1: Khoảng cách nhỏ giữa 2 cụm khi ở Scientific Mode -->
+                <ColumnDefinition>
+                    <ColumnDefinition.Style>
+                        <Style TargetType="ColumnDefinition">
+                            <Setter Property="Width" Value="0" />
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding ElementName=ModeToggle, Path=IsChecked}" Value="True">
+                                    <Setter Property="Width" Value="10" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </ColumnDefinition.Style>
+                </ColumnDefinition>
+
+                <!-- Cột 2: Cụm Basic 4x5 luôn hiển thị -->
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <!-- ..................................................... -->
+            <!-- CỤM TRÁI: SCIENTIFIC KEYPAD (4x5)                     -->
+            <!-- ..................................................... -->
+            <UniformGrid Grid.Column="0"
+                         Columns="4" Rows="5"
+                         Visibility="{Binding ElementName=ModeToggle, Path=IsChecked, Converter={StaticResource BoolToVis}}">
+                <!-- Hàng 1 -->
+                <ToggleButton x:Name="SecondToggle" Content="2nd" Style="{StaticResource CalcSecondToggleStyle}" />
+                <Button Content="π" Style="{StaticResource CalcFlatButtonStyle}" />
+                <Button Content="e" Style="{StaticResource CalcFlatButtonStyle}" />
+                <Button Content="Ans" Style="{StaticResource CalcFlatButtonStyle}" Foreground="{DynamicResource CalcOpBtnFg}" FontWeight="Bold" />
+
+                <!-- Hàng 2 (Tự đổi nhãn sang sin⁻¹, cos⁻¹, tan⁻¹ khi bật 2nd) -->
+                <Button>
+                    <Button.Style>
+                        <Style TargetType="Button" BasedOn="{StaticResource CalcFlatButtonStyle}">
+                            <Setter Property="Content" Value="sin" />
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding ElementName=SecondToggle, Path=IsChecked}" Value="True">
+                                    <Setter Property="Content" Value="sin⁻¹" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Button.Style>
+                </Button>
+                <Button>
+                    <Button.Style>
+                        <Style TargetType="Button" BasedOn="{StaticResource CalcFlatButtonStyle}">
+                            <Setter Property="Content" Value="cos" />
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding ElementName=SecondToggle, Path=IsChecked}" Value="True">
+                                    <Setter Property="Content" Value="cos⁻¹" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Button.Style>
+                </Button>
+                <Button>
+                    <Button.Style>
+                        <Style TargetType="Button" BasedOn="{StaticResource CalcFlatButtonStyle}">
+                            <Setter Property="Content" Value="tan" />
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding ElementName=SecondToggle, Path=IsChecked}" Value="True">
+                                    <Setter Property="Content" Value="tan⁻¹" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Button.Style>
+                </Button>
+                <Button Content="xʸ" Style="{StaticResource CalcFlatButtonStyle}" />
+
+                <!-- Hàng 3 -->
+                <Button Content="x²" Style="{StaticResource CalcFlatButtonStyle}" />
+                <Button Content="√x" Style="{StaticResource CalcFlatButtonStyle}" />
+                <Button Content="∛x" Style="{StaticResource CalcFlatButtonStyle}" />
+                <Button Content="1/x" Style="{StaticResource CalcFlatButtonStyle}" />
+
+                <!-- Hàng 4 -->
+                <Button Content="ln" Style="{StaticResource CalcFlatButtonStyle}" />
+                <Button Content="log₁₀" Style="{StaticResource CalcFlatButtonStyle}" />
+                <Button Content="×10ˣ" Style="{StaticResource CalcFlatButtonStyle}" />
+                <Button Content="n!" Style="{StaticResource CalcFlatButtonStyle}" />
+
+                <!-- Hàng 5 -->
+                <Button Content="(" Style="{StaticResource CalcFlatButtonStyle}" />
+                <Button Content=")" Style="{StaticResource CalcFlatButtonStyle}" />
+                <Button Content="|x|" Style="{StaticResource CalcFlatButtonStyle}" />
+                <Button Content="x³" Style="{StaticResource CalcFlatButtonStyle}" />
+            </UniformGrid>
+
+            <!-- ..................................................... -->
+            <!-- CỤM PHẢI: BASIC KEYPAD (4x5)                          -->
+            <!-- ..................................................... -->
+            <UniformGrid Grid.Column="2" Columns="4" Rows="5">
+                <!-- Hàng 1 -->
+                <Button Content="AC" Style="{StaticResource CalcAcButtonStyle}" />
+                <Button Style="{StaticResource CalcFlatButtonStyle}" ToolTip="Xóa lùi">
+                    <materialDesign:PackIcon Kind="BackspaceOutline" Width="20" Height="20" />
+                </Button>
+                <Button Content="%" Style="{StaticResource CalcFlatButtonStyle}" FontSize="17" FontWeight="Bold" />
+                <Button Content="÷" Style="{StaticResource CalcOperatorButtonStyle}" />
+
+                <!-- Hàng 2 -->
+                <Button Content="7" Style="{StaticResource CalcNumButtonStyle}" />
+                <Button Content="8" Style="{StaticResource CalcNumButtonStyle}" />
+                <Button Content="9" Style="{StaticResource CalcNumButtonStyle}" />
+                <Button Content="×" Style="{StaticResource CalcOperatorButtonStyle}" />
+
+                <!-- Hàng 3 -->
+                <Button Content="4" Style="{StaticResource CalcNumButtonStyle}" />
+                <Button Content="5" Style="{StaticResource CalcNumButtonStyle}" />
+                <Button Content="6" Style="{StaticResource CalcNumButtonStyle}" />
+                <Button Content="-" Style="{StaticResource CalcOperatorButtonStyle}" />
+
+                <!-- Hàng 4 -->
+                <Button Content="1" Style="{StaticResource CalcNumButtonStyle}" />
+                <Button Content="2" Style="{StaticResource CalcNumButtonStyle}" />
+                <Button Content="3" Style="{StaticResource CalcNumButtonStyle}" />
+                <Button Content="+" Style="{StaticResource CalcOperatorButtonStyle}" />
+
+                <!-- Hàng 5 -->
+                <Button Content="±" Style="{StaticResource CalcNumButtonStyle}" />
+                <Button Content="0" Style="{StaticResource CalcNumButtonStyle}" />
+                <Button Content="." Style="{StaticResource CalcNumButtonStyle}" />
+                <Button Content="=" Style="{StaticResource CalcEqualsButtonStyle}" />
+            </UniformGrid>
+        </Grid>
+    </Grid>
+</Window>

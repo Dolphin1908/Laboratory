@@ -39,9 +39,172 @@
                 </Trigger>
             </Style.Triggers>
         </Style>
+
+        <!-- 1. STYLE NÚT TRẮNG TRÊN BANNER (Tạo Bài Tập Mới) -->
+        <Style x:Key="BannerWhiteButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="#FFFFFF" />
+            <Setter Property="Foreground" Value="{DynamicResource TeacherOnBannerText}" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Padding" Value="18,12" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border"
+                                Background="{TemplateBinding Background}"
+                                CornerRadius="12"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <!-- Đổi sang trắng ánh xanh ngọc nhạt và nhích nhẹ khi di chuột -->
+                                <Setter TargetName="border" Property="Background" Value="#ECFDF5" />
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#A7F3D0" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- 2. STYLE NÚT KÍNH MỜ TRÊN BANNER (Thêm Học Sinh) -->
+        <Style x:Key="BannerGlassButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="#33000000" />
+            <Setter Property="Foreground" Value="#FFFFFF" />
+            <Setter Property="BorderBrush" Value="#4DFFFFFF" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Padding" Value="18,12" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="12"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#26FFFFFF" />
+                                <Setter TargetName="border" Property="BorderBrush" Value="#FFFFFF" />
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#4D000000" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- 3. STYLE NÚT VIỀN MỜ (+ Tạo mới) -->
+        <Style x:Key="TeacherSubtleButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="{DynamicResource TeacherBrandSubtleBg}" />
+            <Setter Property="Foreground" Value="{DynamicResource TeacherBrand}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource TeacherBrandBorder}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="Padding" Value="14,8" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="8"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <!-- Khi di chuột vào: Nền rực lên màu Brand, chữ chuyển sang màu Trắng -->
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="{DynamicResource TeacherBrand}" />
+                    <Setter Property="Foreground" Value="#FFFFFF" />
+                </Trigger>
+                <Trigger Property="IsPressed" Value="True">
+                    <Setter Property="Background" Value="{DynamicResource TeacherPressed}" />
+                    <Setter Property="Foreground" Value="#FFFFFF" />
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <!-- 4. STYLE NÚT PHỤ XEM CHI TIẾT (Chi tiết) -->
+        <Style x:Key="SecondaryOutlineButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="{DynamicResource BgSecondary}" />
+            <Setter Property="Foreground" Value="{DynamicResource TextPrimary}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource BorderPrimary}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Padding" Value="14,8" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="8"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <!-- Khi di chuột: Nền đổi sang BgHover, viền và chữ sáng màu xanh TeacherBrand -->
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="{DynamicResource BgHover}" />
+                    <Setter Property="BorderBrush" Value="{DynamicResource TeacherBrandBorder}" />
+                    <Setter Property="Foreground" Value="{DynamicResource TeacherBrand}" />
+                </Trigger>
+                <Trigger Property="IsPressed" Value="True">
+                    <Setter Property="Background" Value="{DynamicResource BgPressed}" />
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <!-- 5. STYLE NÚT CHÍNH ĐẶC (Chấm 9.5đ, Chấm 9.0đ...) -->
+        <Style x:Key="TeacherPrimaryButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="{DynamicResource TeacherBrand}" />
+            <Setter Property="Foreground" Value="#FFFFFF" />
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="Padding" Value="12,7" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                                CornerRadius="8"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="{DynamicResource TeacherHover}" />
+                </Trigger>
+                <Trigger Property="IsPressed" Value="True">
+                    <Setter Property="Background" Value="{DynamicResource TeacherPressed}" />
+                </Trigger>
+            </Style.Triggers>
+        </Style>
     </UserControl.Resources>
 
-    <ScrollViewer VerticalScrollBarVisibility="Auto"
+    <ScrollViewer VerticalScrollBarVisibility="Hidden"
                   HorizontalScrollBarVisibility="Disabled">
         <Grid x:Name="MainContainer" Margin="28,24">
             <Grid.RowDefinitions>
@@ -133,22 +296,9 @@
                                HorizontalAlignment="Right"
                                Margin="20,0,0,0">
                         <!-- Nút Tạo Bài Tập Mới (Trắng) -->
-                        <Button Command="{Binding CreateAssignmentCommand}"
-                                Background="#FFFFFF"
-                                Foreground="{DynamicResource TeacherOnBannerText}"
-                                BorderThickness="0"
-                                Padding="18,12"
-                                Margin="0,6,12,6"
-                                Cursor="Hand">
-                            <Button.Template>
-                                <ControlTemplate TargetType="Button">
-                                    <Border Background="{TemplateBinding Background}"
-                                            CornerRadius="12"
-                                            Padding="{TemplateBinding Padding}">
-                                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
-                                    </Border>
-                                </ControlTemplate>
-                            </Button.Template>
+                        <Button Command="{Binding .}"
+                                Style="{StaticResource BannerWhiteButtonStyle}"
+                                Margin="0,6,12,6">
                             <StackPanel Orientation="Horizontal">
                                 <wpfui:SymbolIcon Symbol="AddCircle24" FontSize="18" Margin="0,0,8,0" />
                                 <TextBlock Text="Tạo Bài Tập Mới" FontWeight="Bold" FontSize="13.5" VerticalAlignment="Center" />
@@ -156,25 +306,9 @@
                         </Button>
 
                         <!-- Nút Thêm Học Sinh (Nền tối bán trong suốt) -->
-                        <Button Command="{Binding AddStudentCommand}"
-                                Background="#33000000"
-                                Foreground="#FFFFFF"
-                                BorderBrush="#4DFFFFFF"
-                                BorderThickness="1"
-                                Padding="18,12"
-                                Margin="0,6,0,6"
-                                Cursor="Hand">
-                            <Button.Template>
-                                <ControlTemplate TargetType="Button">
-                                    <Border Background="{TemplateBinding Background}"
-                                            BorderBrush="{TemplateBinding BorderBrush}"
-                                            BorderThickness="{TemplateBinding BorderThickness}"
-                                            CornerRadius="12"
-                                            Padding="{TemplateBinding Padding}">
-                                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
-                                    </Border>
-                                </ControlTemplate>
-                            </Button.Template>
+                        <Button Command="{Binding .}"
+                                Style="{StaticResource BannerGlassButtonStyle}"
+                                Margin="0,6,0,6">
                             <StackPanel Orientation="Horizontal">
                                 <wpfui:SymbolIcon Symbol="PersonAdd24" FontSize="18" Margin="0,0,8,0" />
                                 <TextBlock Text="Thêm Học Sinh" FontWeight="Bold" FontSize="13.5" VerticalAlignment="Center" />
@@ -332,7 +466,7 @@
                 <!-- ..................................................... -->
                 <!-- CỘT TRÁI: QUẢN LÝ & GIAO BÀI TẬP                      -->
                 <!-- ..................................................... -->
-                <Border Padding="24">
+                <Border Padding="24,24,24,12">
                     <Border.Style>
                         <Style TargetType="Border" BasedOn="{StaticResource DashboardCardStyle}">
                             <Setter Property="Grid.Column" Value="0" />
@@ -347,15 +481,20 @@
                         </Style>
                     </Border.Style>
 
-                    <StackPanel>
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+
                         <!-- Header Quản lý bài tập -->
-                        <Grid Margin="0,0,0,20">
+                        <Grid Grid.Row="0" Margin="0,0,0,20">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*" />
                                 <ColumnDefinition Width="Auto" />
                             </Grid.ColumnDefinitions>
 
-                            <StackPanel Grid.Column="0">
+                            <StackPanel Grid.Column="0" Margin="0,0,12,0">
                                 <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
                                     <wpfui:SymbolIcon Symbol="BookOpen24" FontSize="20"
                                                       Foreground="{DynamicResource TeacherBrand}"
@@ -364,7 +503,8 @@
                                                FontSize="18" FontWeight="Bold" />
                                 </StackPanel>
                                 <TextBlock Text="Theo dõi tiến độ làm bài, gia hạn hoặc tạo bài kiểm tra thực hành Lab."
-                                           FontSize="12.5" Foreground="{DynamicResource TextSecondary}" />
+                                           FontSize="12.5" Foreground="{DynamicResource TextSecondary}" 
+                                           TextWrapping="Wrap" />
                             </StackPanel>
 
                             <!-- Bộ lọc & Nút tạo mới -->
@@ -377,230 +517,171 @@
                                 </ComboBox>
 
                                 <Button Content="+ Tạo mới"
-                                        Background="{DynamicResource TeacherBrandSubtleBg}"
-                                        Foreground="{DynamicResource TeacherBrand}"
-                                        BorderBrush="{DynamicResource TeacherBrandBorder}"
-                                        BorderThickness="1"
-                                        FontWeight="Bold"
-                                        Padding="14,8"
-                                        Cursor="Hand">
-                                    <Button.Template>
-                                        <ControlTemplate TargetType="Button">
-                                            <Border Background="{TemplateBinding Background}"
-                                                    BorderBrush="{TemplateBinding BorderBrush}"
-                                                    BorderThickness="{TemplateBinding BorderThickness}"
-                                                    CornerRadius="8"
-                                                    Padding="{TemplateBinding Padding}">
-                                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
-                                            </Border>
-                                        </ControlTemplate>
-                                    </Button.Template>
-                                </Button>
+                                        Command="{Binding .}"
+                                        Style="{StaticResource TeacherSubtleButtonStyle}" />
                             </StackPanel>
                         </Grid>
 
-                        <!-- BÀI TẬP 1 -->
-                        <Border Style="{StaticResource SubItemCardStyle}">
-                            <Grid>
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="*" />
-                                    <ColumnDefinition Width="Auto" />
-                                    <ColumnDefinition Width="Auto" />
-                                </Grid.ColumnDefinitions>
+                        <UniformGrid Grid.Row="1" Columns="1">
+                            <!-- BÀI TẬP 1 -->
+                            <Border Style="{StaticResource SubItemCardStyle}">
+                                <Grid VerticalAlignment="Center">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
 
-                                <StackPanel Grid.Column="0" VerticalAlignment="Center" Margin="0,0,16,0">
-                                    <WrapPanel Margin="0,0,0,8" VerticalAlignment="Center">
-                                        <Border Background="{DynamicResource TeacherBrandBackground}" CornerRadius="6" Padding="8,3" Margin="0,0,8,0">
-                                            <TextBlock Text="LỚP 11A1" FontSize="10.5" FontWeight="Bold" Foreground="{DynamicResource StatusSuccess}" />
-                                        </Border>
-                                        <Border Background="{DynamicResource BgTertiary}" CornerRadius="6" Padding="8,3" Margin="0,0,10,0">
-                                            <TextBlock Text="Thí nghiệm 3D Lab" FontSize="11" Foreground="{DynamicResource TextSecondary}" />
-                                        </Border>
-                                        <TextBlock Text="🕒 Hạn: Hôm nay, 23:59" FontSize="12" Foreground="{DynamicResource TextSecondary}" VerticalAlignment="Center" />
-                                    </WrapPanel>
-                                    <TextBlock Text="Thực hành Lab 3D: Chuẩn độ Axit - Bazơ"
+                                    <StackPanel Grid.Column="0" VerticalAlignment="Center" Margin="0,0,16,0">
+                                        <WrapPanel Margin="0,0,0,8" VerticalAlignment="Center">
+                                            <Border Background="{DynamicResource TeacherBrandBackground}" CornerRadius="6" Padding="8,3" Margin="0,0,8,0">
+                                                <TextBlock Text="LỚP 11A1" FontSize="10.5" FontWeight="Bold" Foreground="{DynamicResource StatusSuccess}" />
+                                            </Border>
+                                            <Border Background="{DynamicResource BgTertiary}" CornerRadius="6" Padding="8,3" Margin="0,0,10,0">
+                                                <TextBlock Text="Thí nghiệm 3D Lab" FontSize="11" Foreground="{DynamicResource TextSecondary}" />
+                                            </Border>
+                                            <TextBlock Text="🕒 Hạn: Hôm nay, 23:59" FontSize="12" Foreground="{DynamicResource TextSecondary}" VerticalAlignment="Center" />
+                                        </WrapPanel>
+                                        <TextBlock Text="Thực hành Lab 3D: Chuẩn độ Axit - Bazơ"
                                                FontSize="15" FontWeight="Bold" TextTrimming="CharacterEllipsis" />
-                                </StackPanel>
+                                    </StackPanel>
 
-                                <!-- Tiến độ nộp bài -->
-                                <StackPanel Grid.Column="1" Width="130" VerticalAlignment="Center" Margin="0,0,16,0">
-                                    <Grid Margin="0,0,0,6">
-                                        <TextBlock Text="Đã nộp" FontSize="11.5" Foreground="{DynamicResource TextSecondary}" HorizontalAlignment="Left" />
-                                        <TextBlock Text="32/35 (91%)" FontSize="11.5" FontWeight="Bold" Foreground="{DynamicResource StatusSuccess}" HorizontalAlignment="Right" />
-                                    </Grid>
-                                    <ProgressBar Value="91" Maximum="100" Height="6"
+                                    <!-- Tiến độ nộp bài -->
+                                    <StackPanel Grid.Column="1" Width="130" VerticalAlignment="Center" Margin="0,0,16,0">
+                                        <Grid Margin="0,0,0,6">
+                                            <TextBlock Text="Đã nộp" FontSize="11.5" Foreground="{DynamicResource TextSecondary}" HorizontalAlignment="Left" />
+                                            <TextBlock Text="32/35 (91%)" FontSize="11.5" FontWeight="Bold" Foreground="{DynamicResource StatusSuccess}" HorizontalAlignment="Right" />
+                                        </Grid>
+                                        <ProgressBar Value="91" Maximum="100" Height="6"
                                                  Background="{DynamicResource BgTertiary}"
                                                  Foreground="{DynamicResource TeacherBrand}"
                                                  BorderThickness="0" />
-                                </StackPanel>
+                                    </StackPanel>
 
-                                <!-- Nút Chi tiết -->
-                                <Button Grid.Column="2" Content="Chi tiết"
-                                        Background="{DynamicResource BgSecondary}"
-                                        Foreground="{DynamicResource TextPrimary}"
-                                        BorderBrush="{DynamicResource BorderPrimary}"
-                                        BorderThickness="1" Padding="14,8" Cursor="Hand" VerticalAlignment="Center">
-                                    <Button.Template>
-                                        <ControlTemplate TargetType="Button">
-                                            <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="8" Padding="{TemplateBinding Padding}">
-                                                <ContentPresenter />
+                                    <!-- Nút Chi tiết -->
+                                    <Button Grid.Column="2" Content="Chi tiết"
+                                        Style="{StaticResource SecondaryOutlineButtonStyle}" />
+                                </Grid>
+                            </Border>
+
+                            <!-- BÀI TẬP 2 -->
+                            <Border Style="{StaticResource SubItemCardStyle}">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+
+                                    <StackPanel Grid.Column="0" VerticalAlignment="Center" Margin="0,0,16,0">
+                                        <WrapPanel Margin="0,0,0,8" VerticalAlignment="Center">
+                                            <Border Background="{DynamicResource TeacherBrandBackground}" CornerRadius="6" Padding="8,3" Margin="0,0,8,0">
+                                                <TextBlock Text="LỚP 11A1" FontSize="10.5" FontWeight="Bold" Foreground="{DynamicResource StatusSuccess}" />
                                             </Border>
-                                        </ControlTemplate>
-                                    </Button.Template>
-                                </Button>
-                            </Grid>
-                        </Border>
-
-                        <!-- BÀI TẬP 2 -->
-                        <Border Style="{StaticResource SubItemCardStyle}">
-                            <Grid>
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="*" />
-                                    <ColumnDefinition Width="Auto" />
-                                    <ColumnDefinition Width="Auto" />
-                                </Grid.ColumnDefinitions>
-
-                                <StackPanel Grid.Column="0" VerticalAlignment="Center" Margin="0,0,16,0">
-                                    <WrapPanel Margin="0,0,0,8" VerticalAlignment="Center">
-                                        <Border Background="{DynamicResource TeacherBrandBackground}" CornerRadius="6" Padding="8,3" Margin="0,0,8,0">
-                                            <TextBlock Text="LỚP 11A1" FontSize="10.5" FontWeight="Bold" Foreground="{DynamicResource StatusSuccess}" />
-                                        </Border>
-                                        <Border Background="{DynamicResource BgTertiary}" CornerRadius="6" Padding="8,3" Margin="0,0,10,0">
-                                            <TextBlock Text="Trắc nghiệm" FontSize="11" Foreground="{DynamicResource TextSecondary}" />
-                                        </Border>
-                                        <TextBlock Text="🕒 Hạn: Đã đóng" FontSize="12" Foreground="{DynamicResource TextSecondary}" VerticalAlignment="Center" />
-                                    </WrapPanel>
-                                    <TextBlock Text="Bài tập tự luyện: Cân bằng phản ứng Oxi hóa khử"
+                                            <Border Background="{DynamicResource BgTertiary}" CornerRadius="6" Padding="8,3" Margin="0,0,10,0">
+                                                <TextBlock Text="Trắc nghiệm" FontSize="11" Foreground="{DynamicResource TextSecondary}" />
+                                            </Border>
+                                            <TextBlock Text="🕒 Hạn: Đã đóng" FontSize="12" Foreground="{DynamicResource TextSecondary}" VerticalAlignment="Center" />
+                                        </WrapPanel>
+                                        <TextBlock Text="Bài tập tự luyện: Cân bằng phản ứng Oxi hóa khử"
                                                FontSize="15" FontWeight="Bold" TextTrimming="CharacterEllipsis" />
-                                </StackPanel>
+                                    </StackPanel>
 
-                                <StackPanel Grid.Column="1" Width="130" VerticalAlignment="Center" Margin="0,0,16,0">
-                                    <Grid Margin="0,0,0,6">
-                                        <TextBlock Text="Đã nộp" FontSize="11.5" Foreground="{DynamicResource TextSecondary}" HorizontalAlignment="Left" />
-                                        <TextBlock Text="35/35 (100%)" FontSize="11.5" FontWeight="Bold" Foreground="{DynamicResource StatusSuccess}" HorizontalAlignment="Right" />
-                                    </Grid>
-                                    <ProgressBar Value="100" Maximum="100" Height="6"
+                                    <StackPanel Grid.Column="1" Width="130" VerticalAlignment="Center" Margin="0,0,16,0">
+                                        <Grid Margin="0,0,0,6">
+                                            <TextBlock Text="Đã nộp" FontSize="11.5" Foreground="{DynamicResource TextSecondary}" HorizontalAlignment="Left" />
+                                            <TextBlock Text="35/35 (100%)" FontSize="11.5" FontWeight="Bold" Foreground="{DynamicResource StatusSuccess}" HorizontalAlignment="Right" />
+                                        </Grid>
+                                        <ProgressBar Value="100" Maximum="100" Height="6"
                                                  Background="{DynamicResource BgTertiary}"
                                                  Foreground="{DynamicResource TeacherBrand}"
                                                  BorderThickness="0" />
-                                </StackPanel>
+                                    </StackPanel>
 
-                                <Button Grid.Column="2" Content="Chi tiết"
-                                        Background="{DynamicResource BgSecondary}"
-                                        Foreground="{DynamicResource TextPrimary}"
-                                        BorderBrush="{DynamicResource BorderPrimary}"
-                                        BorderThickness="1" Padding="14,8" Cursor="Hand" VerticalAlignment="Center">
-                                    <Button.Template>
-                                        <ControlTemplate TargetType="Button">
-                                            <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="8" Padding="{TemplateBinding Padding}">
-                                                <ContentPresenter />
+                                    <Button Grid.Column="2" Content="Chi tiết"
+                                        Style="{StaticResource SecondaryOutlineButtonStyle}" />
+                                </Grid>
+                            </Border>
+
+                            <!-- BÀI TẬP 3 -->
+                            <Border Style="{StaticResource SubItemCardStyle}">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+
+                                    <StackPanel Grid.Column="0" VerticalAlignment="Center" Margin="0,0,16,0">
+                                        <WrapPanel Margin="0,0,0,8" VerticalAlignment="Center">
+                                            <Border Background="{DynamicResource TeacherBrandBackground}" CornerRadius="6" Padding="8,3" Margin="0,0,8,0">
+                                                <TextBlock Text="LỚP 11A2" FontSize="10.5" FontWeight="Bold" Foreground="{DynamicResource StatusSuccess}" />
                                             </Border>
-                                        </ControlTemplate>
-                                    </Button.Template>
-                                </Button>
-                            </Grid>
-                        </Border>
-
-                        <!-- BÀI TẬP 3 -->
-                        <Border Style="{StaticResource SubItemCardStyle}">
-                            <Grid>
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="*" />
-                                    <ColumnDefinition Width="Auto" />
-                                    <ColumnDefinition Width="Auto" />
-                                </Grid.ColumnDefinitions>
-
-                                <StackPanel Grid.Column="0" VerticalAlignment="Center" Margin="0,0,16,0">
-                                    <WrapPanel Margin="0,0,0,8" VerticalAlignment="Center">
-                                        <Border Background="{DynamicResource TeacherBrandBackground}" CornerRadius="6" Padding="8,3" Margin="0,0,8,0">
-                                            <TextBlock Text="LỚP 11A2" FontSize="10.5" FontWeight="Bold" Foreground="{DynamicResource StatusSuccess}" />
-                                        </Border>
-                                        <Border Background="{DynamicResource BgTertiary}" CornerRadius="6" Padding="8,3" Margin="0,0,10,0">
-                                            <TextBlock Text="Thí nghiệm 3D Lab" FontSize="11" Foreground="{DynamicResource TextSecondary}" />
-                                        </Border>
-                                        <TextBlock Text="🕒 Hạn: Ngày mai, 17:00" FontSize="12" Foreground="{DynamicResource TextSecondary}" VerticalAlignment="Center" />
-                                    </WrapPanel>
-                                    <TextBlock Text="Mô phỏng Con lắc đơn &amp; Bảo toàn cơ năng"
+                                            <Border Background="{DynamicResource BgTertiary}" CornerRadius="6" Padding="8,3" Margin="0,0,10,0">
+                                                <TextBlock Text="Thí nghiệm 3D Lab" FontSize="11" Foreground="{DynamicResource TextSecondary}" />
+                                            </Border>
+                                            <TextBlock Text="🕒 Hạn: Ngày mai, 17:00" FontSize="12" Foreground="{DynamicResource TextSecondary}" VerticalAlignment="Center" />
+                                        </WrapPanel>
+                                        <TextBlock Text="Mô phỏng Con lắc đơn &amp; Bảo toàn cơ năng"
                                                FontSize="15" FontWeight="Bold" TextTrimming="CharacterEllipsis" />
-                                </StackPanel>
+                                    </StackPanel>
 
-                                <StackPanel Grid.Column="1" Width="130" VerticalAlignment="Center" Margin="0,0,16,0">
-                                    <Grid Margin="0,0,0,6">
-                                        <TextBlock Text="Đã nộp" FontSize="11.5" Foreground="{DynamicResource TextSecondary}" HorizontalAlignment="Left" />
-                                        <TextBlock Text="24/32 (75%)" FontSize="11.5" FontWeight="Bold" Foreground="{DynamicResource StatusSuccess}" HorizontalAlignment="Right" />
-                                    </Grid>
-                                    <ProgressBar Value="75" Maximum="100" Height="6"
+                                    <StackPanel Grid.Column="1" Width="130" VerticalAlignment="Center" Margin="0,0,16,0">
+                                        <Grid Margin="0,0,0,6">
+                                            <TextBlock Text="Đã nộp" FontSize="11.5" Foreground="{DynamicResource TextSecondary}" HorizontalAlignment="Left" />
+                                            <TextBlock Text="24/32 (75%)" FontSize="11.5" FontWeight="Bold" Foreground="{DynamicResource StatusSuccess}" HorizontalAlignment="Right" />
+                                        </Grid>
+                                        <ProgressBar Value="75" Maximum="100" Height="6"
                                                  Background="{DynamicResource BgTertiary}"
                                                  Foreground="{DynamicResource TeacherBrand}"
                                                  BorderThickness="0" />
-                                </StackPanel>
+                                    </StackPanel>
 
-                                <Button Grid.Column="2" Content="Chi tiết"
-                                        Background="{DynamicResource BgSecondary}"
-                                        Foreground="{DynamicResource TextPrimary}"
-                                        BorderBrush="{DynamicResource BorderPrimary}"
-                                        BorderThickness="1" Padding="14,8" Cursor="Hand" VerticalAlignment="Center">
-                                    <Button.Template>
-                                        <ControlTemplate TargetType="Button">
-                                            <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="8" Padding="{TemplateBinding Padding}">
-                                                <ContentPresenter />
+                                    <Button Grid.Column="2" Content="Chi tiết"
+                                        Style="{StaticResource SecondaryOutlineButtonStyle}" />
+                                </Grid>
+                            </Border>
+
+                            <!-- BÀI TẬP 4 -->
+                            <Border Style="{StaticResource SubItemCardStyle}">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+
+                                    <StackPanel Grid.Column="0" VerticalAlignment="Center" Margin="0,0,16,0">
+                                        <WrapPanel Margin="0,0,0,8" VerticalAlignment="Center">
+                                            <Border Background="{DynamicResource TeacherBrandBackground}" CornerRadius="6" Padding="8,3" Margin="0,0,8,0">
+                                                <TextBlock Text="LỚP 10A1" FontSize="10.5" FontWeight="Bold" Foreground="{DynamicResource StatusSuccess}" />
                                             </Border>
-                                        </ControlTemplate>
-                                    </Button.Template>
-                                </Button>
-                            </Grid>
-                        </Border>
-
-                        <!-- BÀI TẬP 4 -->
-                        <Border Style="{StaticResource SubItemCardStyle}" Margin="0">
-                            <Grid>
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="*" />
-                                    <ColumnDefinition Width="Auto" />
-                                    <ColumnDefinition Width="Auto" />
-                                </Grid.ColumnDefinitions>
-
-                                <StackPanel Grid.Column="0" VerticalAlignment="Center" Margin="0,0,16,0">
-                                    <WrapPanel Margin="0,0,0,8" VerticalAlignment="Center">
-                                        <Border Background="{DynamicResource TeacherBrandBackground}" CornerRadius="6" Padding="8,3" Margin="0,0,8,0">
-                                            <TextBlock Text="LỚP 10A1" FontSize="10.5" FontWeight="Bold" Foreground="{DynamicResource StatusSuccess}" />
-                                        </Border>
-                                        <Border Background="{DynamicResource BgTertiary}" CornerRadius="6" Padding="8,3" Margin="0,0,10,0">
-                                            <TextBlock Text="Trắc nghiệm" FontSize="11" Foreground="{DynamicResource TextSecondary}" />
-                                        </Border>
-                                        <TextBlock Text="🕒 Hạn: 24/10/2026" FontSize="12" Foreground="{DynamicResource TextSecondary}" VerticalAlignment="Center" />
-                                    </WrapPanel>
-                                    <TextBlock Text="Kiểm tra 15 phút: Bảng tuần hoàn &amp; Cấu hình e"
+                                            <Border Background="{DynamicResource BgTertiary}" CornerRadius="6" Padding="8,3" Margin="0,0,10,0">
+                                                <TextBlock Text="Trắc nghiệm" FontSize="11" Foreground="{DynamicResource TextSecondary}" />
+                                            </Border>
+                                            <TextBlock Text="🕒 Hạn: 24/10/2026" FontSize="12" Foreground="{DynamicResource TextSecondary}" VerticalAlignment="Center" />
+                                        </WrapPanel>
+                                        <TextBlock Text="Kiểm tra 15 phút: Bảng tuần hoàn &amp; Cấu hình e"
                                                FontSize="15" FontWeight="Bold" TextTrimming="CharacterEllipsis" />
-                                </StackPanel>
+                                    </StackPanel>
 
-                                <StackPanel Grid.Column="1" Width="130" VerticalAlignment="Center" Margin="0,0,16,0">
-                                    <Grid Margin="0,0,0,6">
-                                        <TextBlock Text="Đã nộp" FontSize="11.5" Foreground="{DynamicResource TextSecondary}" HorizontalAlignment="Left" />
-                                        <TextBlock Text="30/36 (83%)" FontSize="11.5" FontWeight="Bold" Foreground="{DynamicResource StatusSuccess}" HorizontalAlignment="Right" />
-                                    </Grid>
-                                    <ProgressBar Value="83" Maximum="100" Height="6"
+                                    <StackPanel Grid.Column="1" Width="130" VerticalAlignment="Center" Margin="0,0,16,0">
+                                        <Grid Margin="0,0,0,6">
+                                            <TextBlock Text="Đã nộp" FontSize="11.5" Foreground="{DynamicResource TextSecondary}" HorizontalAlignment="Left" />
+                                            <TextBlock Text="30/36 (83%)" FontSize="11.5" FontWeight="Bold" Foreground="{DynamicResource StatusSuccess}" HorizontalAlignment="Right" />
+                                        </Grid>
+                                        <ProgressBar Value="83" Maximum="100" Height="6"
                                                  Background="{DynamicResource BgTertiary}"
                                                  Foreground="{DynamicResource TeacherBrand}"
                                                  BorderThickness="0" />
-                                </StackPanel>
+                                    </StackPanel>
 
-                                <Button Grid.Column="2" Content="Chi tiết"
-                                        Background="{DynamicResource BgSecondary}"
-                                        Foreground="{DynamicResource TextPrimary}"
-                                        BorderBrush="{DynamicResource BorderPrimary}"
-                                        BorderThickness="1" Padding="14,8" Cursor="Hand" VerticalAlignment="Center">
-                                    <Button.Template>
-                                        <ControlTemplate TargetType="Button">
-                                            <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="8" Padding="{TemplateBinding Padding}">
-                                                <ContentPresenter />
-                                            </Border>
-                                        </ControlTemplate>
-                                    </Button.Template>
-                                </Button>
-                            </Grid>
-                        </Border>
-                    </StackPanel>
+                                    <Button Grid.Column="2" Content="Chi tiết"
+                                        Style="{StaticResource SecondaryOutlineButtonStyle}" />
+                                </Grid>
+                            </Border>
+                        </UniformGrid>
+                    </Grid>
                 </Border>
 
                 <!-- ..................................................... -->
@@ -655,16 +736,7 @@
                                                    Foreground="{DynamicResource StatusSuccess}" />
                                     </StackPanel>
                                     <Button Grid.Column="1" Content="Chấm 9.5đ"
-                                            Background="{DynamicResource TeacherBrand}" Foreground="#FFFFFF"
-                                            FontWeight="Bold" FontSize="12" Padding="12,7" VerticalAlignment="Center" Cursor="Hand">
-                                        <Button.Template>
-                                            <ControlTemplate TargetType="Button">
-                                                <Border Background="{TemplateBinding Background}" CornerRadius="8" Padding="{TemplateBinding Padding}">
-                                                    <ContentPresenter />
-                                                </Border>
-                                            </ControlTemplate>
-                                        </Button.Template>
-                                    </Button>
+                                            Style="{StaticResource TeacherPrimaryButtonStyle}" />
                                 </Grid>
                             </Border>
 
@@ -683,16 +755,7 @@
                                                    Foreground="{DynamicResource StatusSuccess}" />
                                     </StackPanel>
                                     <Button Grid.Column="1" Content="Chấm 9.0đ"
-                                            Background="{DynamicResource TeacherBrand}" Foreground="#FFFFFF"
-                                            FontWeight="Bold" FontSize="12" Padding="12,7" VerticalAlignment="Center" Cursor="Hand">
-                                        <Button.Template>
-                                            <ControlTemplate TargetType="Button">
-                                                <Border Background="{TemplateBinding Background}" CornerRadius="8" Padding="{TemplateBinding Padding}">
-                                                    <ContentPresenter />
-                                                </Border>
-                                            </ControlTemplate>
-                                        </Button.Template>
-                                    </Button>
+                                            Style="{StaticResource TeacherPrimaryButtonStyle}" />
                                 </Grid>
                             </Border>
 
@@ -711,16 +774,7 @@
                                                    Foreground="{DynamicResource StatusWarning}" />
                                     </StackPanel>
                                     <Button Grid.Column="1" Content="Chấm 8.0đ"
-                                            Background="{DynamicResource TeacherBrand}" Foreground="#FFFFFF"
-                                            FontWeight="Bold" FontSize="12" Padding="12,7" VerticalAlignment="Center" Cursor="Hand">
-                                        <Button.Template>
-                                            <ControlTemplate TargetType="Button">
-                                                <Border Background="{TemplateBinding Background}" CornerRadius="8" Padding="{TemplateBinding Padding}">
-                                                    <ContentPresenter />
-                                                </Border>
-                                            </ControlTemplate>
-                                        </Button.Template>
-                                    </Button>
+                                            Style="{StaticResource TeacherPrimaryButtonStyle}" />
                                 </Grid>
                             </Border>
                         </StackPanel>

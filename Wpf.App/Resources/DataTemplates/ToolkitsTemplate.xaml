@@ -1,0 +1,8 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:dashboard="clr-namespace:Toolkits.Features.Dashboard;assembly=Toolkits">
+    <DataTemplate DataType="{x:Type dashboard:ToolkitsDashboardViewModel}">
+        <dashboard:ToolkitsDashboardView/>
+    </DataTemplate>
+
+</ResourceDictionary>

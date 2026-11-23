@@ -1,6 +1,8 @@
-﻿using Core.Entities;
+﻿using CommunityToolkit.Mvvm.Messaging;
+using Core.Entities;
 using Core.Enums;
 using Core.Interfaces;
+using Core.Messages;
 using Shared.Utils;
 using System;
 using System.Collections.Generic;
@@ -11,14 +13,17 @@ namespace Shared.Services.Auth
     public class AuthService : IAuthService
     {
         private readonly IDataRepository<User> _userRepository;
+        private readonly IMessenger _messenger;
 
         // Lưu trữ thông tin người dùng đang đăng nhập
         public User? CurrentUser { get; private set; }
         public bool IsAuthenticated => CurrentUser != null;
 
-        public AuthService(IDataRepository<User> userRepository)
+        public AuthService(IDataRepository<User> userRepository,
+                           IMessenger messenger)
         {
             _userRepository = userRepository;
+            _messenger = messenger;
         }
 
         public async Task<bool> LoginAsync(string username, string password)
@@ -28,6 +33,8 @@ namespace Shared.Services.Auth
             if (user != null && PasswordHasher.VerifyPassword(password, user.Password))
             {
                 CurrentUser = user; // Lưu thông tin người dùng hiện tại
+
+                _messenger.Send(new AuthStateChangedMessage(true));
                 return true;
             }
 
@@ -48,7 +55,13 @@ namespace Shared.Services.Auth
             await _userRepository.AddAsync(newUser);
             return (true, string.Empty);
         }
-        public void Logout() => CurrentUser = null; // Xóa thông tin người dùng hiện tại
+        public void Logout()
+        {
+            CurrentUser = null; // Xóa thông tin người dùng hiện tại
+
+            _messenger.Send(new AuthStateChangedMessage(false));
+        }
+
         public bool HasRole(UserRole requiredRole) => CurrentUser != null && CurrentUser.Role.HasFlag(requiredRole);
     }
 }

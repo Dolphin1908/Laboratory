@@ -1,0 +1,27 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <SolidColorBrush x:Key="TeacherBrand"
+                 Color="#10B981" />
+    <SolidColorBrush x:Key="TeacherHover"
+                 Color="#059669" />
+    <SolidColorBrush x:Key="TeacherPressed"
+                 Color="#047857" />
+    <SolidColorBrush x:Key="TeacherBrandBackground"
+                 Color="#064E3B" />
+    <SolidColorBrush x:Key="TeacherBrandSubtleBg"
+                 Color="#1A10B981" />
+    <SolidColorBrush x:Key="TeacherBrandBorder"
+                 Color="#059669" />
+    <SolidColorBrush x:Key="TeacherOnBannerText"
+                 Color="#065F46" />
+
+    <LinearGradientBrush x:Key="TeacherBannerGradient"
+                     StartPoint="0,0"
+                     EndPoint="1,0.5">
+        <GradientStop Color="#059669" Offset="0.0" />
+        <GradientStop Color="#0D9488" Offset="0.6" />
+        <GradientStop Color="#115E59" Offset="1.0" />
+    </LinearGradientBrush>
+
+</ResourceDictionary>
