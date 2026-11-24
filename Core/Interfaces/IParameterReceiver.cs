@@ -6,6 +6,6 @@ namespace Core.Interfaces
 {
     public interface IParameterReceiver
     {
-        void ReceiveParameter(object? parameter);
+        void ReceiveParameter(object parameter);
     }
 }
