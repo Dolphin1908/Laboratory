@@ -14,13 +14,14 @@ namespace Shared.Wpf.Windowing
         private readonly IServiceProvider _serviceProvider;
         private readonly Dictionary<AppWindowKey, Type> _windowTypes;
         private readonly Dictionary<AppWindowKey, Window> _activeSingleWindows = new();
+        private readonly Dictionary<AppWindowKey, WindowRegistration> _registrations;
 
         public WindowManager(IServiceProvider serviceProvider,
                              IMessenger messenger,
                              IEnumerable<WindowRegistration> registrations)
         {
             _serviceProvider = serviceProvider;
-            _windowTypes = registrations.ToDictionary(r => r.Key, r => r.WindowType);
+            _registrations = registrations.ToDictionary(r => r.Key);
 
             messenger.Register(this);
         }
@@ -42,23 +43,35 @@ namespace Shared.Wpf.Windowing
                 return;
             }
 
-            if (!_windowTypes.TryGetValue(message.WindowKey, out var windowType))
+            if (!_registrations.TryGetValue(message.WindowKey, out var registration))
                 throw new InvalidOperationException($"Chưa đăng ký Window cho key '{message.WindowKey}'.");
 
-            var window = (Window)_serviceProvider.GetRequiredService(windowType);
+            var window = (Window)_serviceProvider.GetRequiredService(registration.WindowType);
+
+            if (registration.ViewModelType is not null)
+            {
+                window.DataContext = _serviceProvider.GetRequiredService(registration.ViewModelType);
+            }
+
             PassParameter(window, message.Parameter);
 
             if (message.IsSingleInstance)
             {
                 _activeSingleWindows[message.WindowKey] = window;
-                window.Closed += (_, _) => _activeSingleWindows.Remove(message.WindowKey);
+                window.Closed += (_, _) =>
+                {
+                    if (message.IsSingleInstance)
+                        _activeSingleWindows.Remove(message.WindowKey);
+
+                    window.DataContext = null;
+                };
             }
 
             if (message.IsDialog)
             {
                 window.Owner = Application.Current.MainWindow;
                 window.ShowDialog();
-            }
+            }    
             else
             {
                 window.Show();

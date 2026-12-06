@@ -8,6 +8,7 @@ namespace Core.Messages
     // 1. Enum các trang con nằm BÊN TRONG ToolkitShell
     public enum ToolkitViewKey
     {
+        GoBack,
         Dashboard
     }
 

@@ -7,7 +7,6 @@
         xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
         x:Name="CalcWindow"
         Title="Máy tính Khoa học"
-        Width="430"
         Height="640"
         MinWidth="400"
         MinHeight="590"
@@ -17,7 +16,46 @@
         TextElement.Foreground="{DynamicResource TextPrimary}"
         TextOptions.TextFormattingMode="Ideal"
         TextOptions.TextRenderingMode="Auto"
+        PreviewTextInput="OnWindowPreviewTextInput"
+        PreviewKeyDown="OnWindowPreviewKeyDown"
         mc:Ignorable="d">
+
+    <!-- Điều khiển độ rộng mượt theo IsScientificMode (hoạt động cả khi bấm nút lẫn mở từ Dashboard) -->
+    <Window.Style>
+        <Style TargetType="Window">
+            <Setter Property="Width" Value="430" />
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding IsScientificMode}" Value="True">
+                    <DataTrigger.EnterActions>
+                        <BeginStoryboard>
+                            <Storyboard>
+                                <DoubleAnimation Storyboard.TargetProperty="Width"
+                                                 To="790"
+                                                 Duration="0:0:0.25">
+                                    <DoubleAnimation.EasingFunction>
+                                        <CubicEase EasingMode="EaseOut" />
+                                    </DoubleAnimation.EasingFunction>
+                                </DoubleAnimation>
+                            </Storyboard>
+                        </BeginStoryboard>
+                    </DataTrigger.EnterActions>
+                    <DataTrigger.ExitActions>
+                        <BeginStoryboard>
+                            <Storyboard>
+                                <DoubleAnimation Storyboard.TargetProperty="Width"
+                                                 To="430"
+                                                 Duration="0:0:0.25">
+                                    <DoubleAnimation.EasingFunction>
+                                        <CubicEase EasingMode="EaseInOut" />
+                                    </DoubleAnimation.EasingFunction>
+                                </DoubleAnimation>
+                            </Storyboard>
+                        </BeginStoryboard>
+                    </DataTrigger.ExitActions>
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+    </Window.Style>
 
     <Window.Resources>
         <BooleanToVisibilityConverter x:Key="BoolToVis" />
@@ -81,7 +119,6 @@
             <Setter Property="FontWeight" Value="Bold" />
             <Setter Property="Padding" Value="12,0" />
             <Setter Property="Cursor" Value="Hand" />
-            <Setter Property="GroupName" Value="AngleUnitGroup" />
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="RadioButton">
@@ -141,7 +178,6 @@
         <!-- ========================================================= -->
         <!-- 4. CÁC STYLE PHÍM BẤM MÁY TÍNH                            -->
         <!-- ========================================================= -->
-        <!-- Phím Số (7, 8, 9, 4, 5, 6, 1, 2, 3, 0, ., ±) -->
         <Style x:Key="CalcNumButtonStyle" TargetType="Button">
             <Setter Property="Background" Value="{DynamicResource CalcNumBtnBg}" />
             <Setter Property="BorderBrush" Value="{DynamicResource CalcNumBtnBorder}" />
@@ -175,7 +211,6 @@
             </Setter>
         </Style>
 
-        <!-- Phím Phẳng (Hàm khoa học & Xóa lùi, %) -->
         <Style x:Key="CalcFlatButtonStyle" TargetType="Button">
             <Setter Property="Background" Value="Transparent" />
             <Setter Property="Foreground" Value="{DynamicResource TextPrimary}" />
@@ -205,7 +240,6 @@
             </Setter>
         </Style>
 
-        <!-- Phím Phép tính (÷, ×, -, +) -->
         <Style x:Key="CalcOperatorButtonStyle" TargetType="Button" BasedOn="{StaticResource CalcNumButtonStyle}">
             <Setter Property="Background" Value="{DynamicResource CalcOpBtnBg}" />
             <Setter Property="BorderBrush" Value="{DynamicResource CalcOpBtnBorder}" />
@@ -234,7 +268,6 @@
             </Setter>
         </Style>
 
-        <!-- Phím AC -->
         <Style x:Key="CalcAcButtonStyle" TargetType="Button" BasedOn="{StaticResource CalcNumButtonStyle}">
             <Setter Property="Background" Value="{DynamicResource CalcAcBtnBg}" />
             <Setter Property="BorderBrush" Value="{DynamicResource CalcAcBtnBorder}" />
@@ -263,7 +296,6 @@
             </Setter>
         </Style>
 
-        <!-- Phím 2nd (ToggleButton) -->
         <Style x:Key="CalcSecondToggleStyle" TargetType="ToggleButton">
             <Setter Property="Background" Value="{DynamicResource CalcSecondBtnBg}" />
             <Setter Property="BorderBrush" Value="{DynamicResource CalcSecondBtnBorder}" />
@@ -299,7 +331,6 @@
             </Setter>
         </Style>
 
-        <!-- Phím Dấu Bằng (=) Gradient nổi bật -->
         <Style x:Key="CalcEqualsButtonStyle" TargetType="Button">
             <Setter Property="Background" Value="{DynamicResource CalcEqualsGradient}" />
             <Setter Property="Foreground" Value="#FFFFFF" />
@@ -339,13 +370,9 @@
     <Grid Margin="20,18">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
-            <!-- 0. Top Bar: Mode Toggle + DEG/RAD + Ans -->
             <RowDefinition Height="Auto" />
-            <!-- 1. Display Panel -->
             <RowDefinition Height="Auto" />
-            <!-- 2. Memory Bar (MC, MR, M+, M-, MS) -->
             <RowDefinition Height="*" />
-            <!-- 3. Keypad (4 cột Basic <-> 8 cột Scientific) -->
         </Grid.RowDefinitions>
 
         <!-- ========================================================= -->
@@ -359,47 +386,13 @@
             </Grid.ColumnDefinitions>
 
             <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
-                <!-- NÚT TOGGLE CHUYỂN ĐỔI BASIC <-> SCIENTIFIC MODE -->
+                <!-- Toggle Basic <-> Scientific (Binding TwoWay với IsScientificMode) -->
                 <ToggleButton x:Name="ModeToggle"
                               Style="{StaticResource ModeToggleButtonStyle}"
-                              IsChecked="False"
-                              ToolTip="Chuyển đổi giữa chế độ Cơ bản và Khoa học">
-                    <ToggleButton.Triggers>
-                        <!-- Trượt mở rộng cửa sổ sang Scientific Mode (790px) -->
-                        <EventTrigger RoutedEvent="ToggleButton.Checked">
-                            <BeginStoryboard>
-                                <Storyboard>
-                                    <DoubleAnimation Storyboard.TargetName="CalcWindow"
-                                                     Storyboard.TargetProperty="Width"
-                                                     To="790"
-                                                     Duration="0:0:0.25">
-                                        <DoubleAnimation.EasingFunction>
-                                            <CubicEase EasingMode="EaseOut" />
-                                        </DoubleAnimation.EasingFunction>
-                                    </DoubleAnimation>
-                                </Storyboard>
-                            </BeginStoryboard>
-                        </EventTrigger>
+                              IsChecked="{Binding IsScientificMode, Mode=TwoWay}"
+                              ToolTip="Chuyển đổi giữa chế độ Cơ bản và Khoa học" />
 
-                        <!-- Trượt thu gọn cửa sổ về Basic Mode (430px) -->
-                        <EventTrigger RoutedEvent="ToggleButton.Unchecked">
-                            <BeginStoryboard>
-                                <Storyboard>
-                                    <DoubleAnimation Storyboard.TargetName="CalcWindow"
-                                                     Storyboard.TargetProperty="Width"
-                                                     To="430"
-                                                     Duration="0:0:0.25">
-                                        <DoubleAnimation.EasingFunction>
-                                            <CubicEase EasingMode="EaseInOut" />
-                                        </DoubleAnimation.EasingFunction>
-                                    </DoubleAnimation>
-                                </Storyboard>
-                            </BeginStoryboard>
-                        </EventTrigger>
-                    </ToggleButton.Triggers>
-                </ToggleButton>
-
-                <!-- BỘ CHUYỂN DEG / RAD (CHỈ HIỆN KHI Ở SCIENTIFIC MODE) -->
+                <!-- Bộ chuyển DEG / RAD (Binding TwoWay với IsDegreeMode / IsRadianMode) -->
                 <Border Background="{DynamicResource CalcSegmentBg}"
                         BorderBrush="{DynamicResource CalcDisplayBorder}"
                         BorderThickness="1"
@@ -409,19 +402,25 @@
                         Margin="10,0,0,0"
                         Visibility="{Binding ElementName=ModeToggle, Path=IsChecked, Converter={StaticResource BoolToVis}}">
                     <StackPanel Orientation="Horizontal">
-                        <RadioButton x:Name="DegRadio" Content="DEG" IsChecked="True" Style="{StaticResource AngleRadioStyle}" />
-                        <RadioButton x:Name="RadRadio" Content="RAD" Style="{StaticResource AngleRadioStyle}" />
+                        <RadioButton x:Name="DegRadio"
+                                     Content="DEG"
+                                     IsChecked="{Binding IsDegreeMode, Mode=TwoWay}"
+                                     Style="{StaticResource AngleRadioStyle}" />
+                        <RadioButton x:Name="RadRadio"
+                                     Content="RAD"
+                                     IsChecked="{Binding IsRadianMode, Mode=TwoWay}"
+                                     Style="{StaticResource AngleRadioStyle}" />
                     </StackPanel>
                 </Border>
             </StackPanel>
 
-            <!-- HIỂN THỊ GIÁ TRỊ ANS GÓC PHẢI -->
+            <!-- Hiển thị Ans -->
             <TextBlock Grid.Column="2"
                        FontFamily="Consolas"
                        FontSize="12.5"
                        VerticalAlignment="Center">
                 <Run Text="Ans = " Foreground="{DynamicResource TextSecondary}" />
-                <Run Text="{Binding LastAnswer, FallbackValue='6.022e+21'}"
+                <Run Text="{Binding LastAnswer, FallbackValue='0'}"
                      FontWeight="Bold"
                      Foreground="{DynamicResource TextPrimary}" />
             </TextBlock>
@@ -445,7 +444,6 @@
                     <RowDefinition Height="Auto" />
                 </Grid.RowDefinitions>
 
-                <!-- Nhãn trạng thái (Tự đổi theo Mode & DEG/RAD) -->
                 <Grid Grid.Row="0" Margin="0,0,0,10">
                     <TextBlock FontFamily="Consolas"
                                FontSize="11.5"
@@ -475,7 +473,6 @@
                         </TextBlock.Style>
                     </TextBlock>
 
-                    <!-- Biểu thức đang nhập (nếu có) -->
                     <TextBlock Text="{Binding ExpressionText, FallbackValue=''}"
                                FontFamily="Consolas"
                                FontSize="12"
@@ -484,17 +481,17 @@
                                TextTrimming="CharacterEllipsis" />
                 </Grid>
 
-                <!-- Hàng chính: Nút Copy bên trái + Số lớn bên phải -->
                 <Grid Grid.Row="1" Margin="0,2,0,14">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="Auto" />
                         <ColumnDefinition Width="*" />
                     </Grid.ColumnDefinitions>
 
-                    <!-- Nút Copy kết quả -->
+                    <!-- Nút Copy kết quả -> CopyResultCommand -->
                     <Button Grid.Column="0"
                             Width="36" Height="36"
                             VerticalAlignment="Center"
+                            Command="{Binding CopyResultCommand}"
                             Background="{DynamicResource CalcNumBtnBg}"
                             BorderBrush="{DynamicResource CalcNumBtnBorder}"
                             BorderThickness="1"
@@ -519,7 +516,6 @@
                         </Button.Template>
                     </Button>
 
-                    <!-- Giá trị hiển thị chính -->
                     <TextBlock Grid.Column="1"
                                Text="{Binding DisplayValue, FallbackValue='0'}"
                                FontFamily="Consolas"
@@ -531,13 +527,11 @@
                                TextTrimming="CharacterEllipsis" />
                 </Grid>
 
-                <!-- Đường kẻ phân cách mờ -->
                 <Border Grid.Row="2"
                         Height="1"
                         Background="{DynamicResource CalcDisplayBorder}"
                         Margin="0,0,0,10" />
 
-                <!-- Dạng chuẩn khoa học -->
                 <TextBlock Grid.Row="3"
                            FontFamily="Consolas"
                            FontSize="12"
@@ -552,11 +546,11 @@
         <!-- 3. THANH BỘ NHỚ (MC, MR, M+, M-, MS)                      -->
         <!-- ========================================================= -->
         <UniformGrid Grid.Row="2" Columns="5" Margin="0,0,0,12">
-            <Button Content="MC" Style="{StaticResource MemoryBtnStyle}" IsEnabled="False" />
-            <Button Content="MR" Style="{StaticResource MemoryBtnStyle}" IsEnabled="False" />
-            <Button Content="M+" Style="{StaticResource MemoryBtnStyle}" />
-            <Button Content="M-" Style="{StaticResource MemoryBtnStyle}" />
-            <Button Content="MS" Style="{StaticResource MemoryBtnStyle}" />
+            <Button Content="MC" Command="{Binding MemoryClearCommand}" IsEnabled="{Binding HasMemory}" Style="{StaticResource MemoryBtnStyle}" />
+            <Button Content="MR" Command="{Binding MemoryRecallCommand}" IsEnabled="{Binding HasMemory}" Style="{StaticResource MemoryBtnStyle}" />
+            <Button Content="M+" Command="{Binding MemoryAddCommand}" Style="{StaticResource MemoryBtnStyle}" />
+            <Button Content="M-" Command="{Binding MemorySubtractCommand}" Style="{StaticResource MemoryBtnStyle}" />
+            <Button Content="MS" Command="{Binding MemoryStoreCommand}" Style="{StaticResource MemoryBtnStyle}" />
         </UniformGrid>
 
         <!-- ========================================================= -->
@@ -564,7 +558,6 @@
         <!-- ========================================================= -->
         <Grid Grid.Row="3" Margin="-5">
             <Grid.ColumnDefinitions>
-                <!-- Cột 0: Cụm Scientific 4x5 (0px ở Basic Mode, * ở Scientific Mode) -->
                 <ColumnDefinition>
                     <ColumnDefinition.Style>
                         <Style TargetType="ColumnDefinition">
@@ -578,7 +571,6 @@
                     </ColumnDefinition.Style>
                 </ColumnDefinition>
 
-                <!-- Cột 1: Khoảng cách nhỏ giữa 2 cụm khi ở Scientific Mode -->
                 <ColumnDefinition>
                     <ColumnDefinition.Style>
                         <Style TargetType="ColumnDefinition">
@@ -592,7 +584,6 @@
                     </ColumnDefinition.Style>
                 </ColumnDefinition>
 
-                <!-- Cột 2: Cụm Basic 4x5 luôn hiển thị -->
                 <ColumnDefinition Width="*" />
             </Grid.ColumnDefinitions>
 
@@ -603,13 +594,16 @@
                          Columns="4" Rows="5"
                          Visibility="{Binding ElementName=ModeToggle, Path=IsChecked, Converter={StaticResource BoolToVis}}">
                 <!-- Hàng 1 -->
-                <ToggleButton x:Name="SecondToggle" Content="2nd" Style="{StaticResource CalcSecondToggleStyle}" />
-                <Button Content="π" Style="{StaticResource CalcFlatButtonStyle}" />
-                <Button Content="e" Style="{StaticResource CalcFlatButtonStyle}" />
-                <Button Content="Ans" Style="{StaticResource CalcFlatButtonStyle}" Foreground="{DynamicResource CalcOpBtnFg}" FontWeight="Bold" />
+                <ToggleButton x:Name="SecondToggle"
+                              Content="2nd"
+                              IsChecked="{Binding IsSecondFunction, Mode=TwoWay}"
+                              Style="{StaticResource CalcSecondToggleStyle}" />
+                <Button Content="π" Command="{Binding InputTokenCommand}" CommandParameter="π" Style="{StaticResource CalcFlatButtonStyle}" />
+                <Button Content="e" Command="{Binding InputTokenCommand}" CommandParameter="e" Style="{StaticResource CalcFlatButtonStyle}" />
+                <Button Content="Ans" Command="{Binding InputTokenCommand}" CommandParameter="Ans" Style="{StaticResource CalcFlatButtonStyle}" Foreground="{DynamicResource CalcOpBtnFg}" FontWeight="Bold" />
 
-                <!-- Hàng 2 (Tự đổi nhãn sang sin⁻¹, cos⁻¹, tan⁻¹ khi bật 2nd) -->
-                <Button>
+                <!-- Hàng 2: Lượng giác (tự đổi sang hàm ngược khi 2nd bật) -->
+                <Button Command="{Binding InputFunctionCommand}" CommandParameter="sin">
                     <Button.Style>
                         <Style TargetType="Button" BasedOn="{StaticResource CalcFlatButtonStyle}">
                             <Setter Property="Content" Value="sin" />
@@ -621,7 +615,7 @@
                         </Style>
                     </Button.Style>
                 </Button>
-                <Button>
+                <Button Command="{Binding InputFunctionCommand}" CommandParameter="cos">
                     <Button.Style>
                         <Style TargetType="Button" BasedOn="{StaticResource CalcFlatButtonStyle}">
                             <Setter Property="Content" Value="cos" />
@@ -633,7 +627,7 @@
                         </Style>
                     </Button.Style>
                 </Button>
-                <Button>
+                <Button Command="{Binding InputFunctionCommand}" CommandParameter="tan">
                     <Button.Style>
                         <Style TargetType="Button" BasedOn="{StaticResource CalcFlatButtonStyle}">
                             <Setter Property="Content" Value="tan" />
@@ -645,25 +639,25 @@
                         </Style>
                     </Button.Style>
                 </Button>
-                <Button Content="xʸ" Style="{StaticResource CalcFlatButtonStyle}" />
+                <Button Content="xʸ" Command="{Binding InputTokenCommand}" CommandParameter="^" Style="{StaticResource CalcFlatButtonStyle}" />
 
                 <!-- Hàng 3 -->
-                <Button Content="x²" Style="{StaticResource CalcFlatButtonStyle}" />
-                <Button Content="√x" Style="{StaticResource CalcFlatButtonStyle}" />
-                <Button Content="∛x" Style="{StaticResource CalcFlatButtonStyle}" />
-                <Button Content="1/x" Style="{StaticResource CalcFlatButtonStyle}" />
+                <Button Content="x²" Command="{Binding ApplyPowerOrReciprocalCommand}" CommandParameter="square" Style="{StaticResource CalcFlatButtonStyle}" />
+                <Button Content="√x" Command="{Binding InputFunctionCommand}" CommandParameter="sqrt" Style="{StaticResource CalcFlatButtonStyle}" />
+                <Button Content="∛x" Command="{Binding InputFunctionCommand}" CommandParameter="cbrt" Style="{StaticResource CalcFlatButtonStyle}" />
+                <Button Content="1/x" Command="{Binding ApplyPowerOrReciprocalCommand}" CommandParameter="reciprocal" Style="{StaticResource CalcFlatButtonStyle}" />
 
                 <!-- Hàng 4 -->
-                <Button Content="ln" Style="{StaticResource CalcFlatButtonStyle}" />
-                <Button Content="log₁₀" Style="{StaticResource CalcFlatButtonStyle}" />
-                <Button Content="×10ˣ" Style="{StaticResource CalcFlatButtonStyle}" />
-                <Button Content="n!" Style="{StaticResource CalcFlatButtonStyle}" />
+                <Button Content="ln" Command="{Binding InputFunctionCommand}" CommandParameter="ln" Style="{StaticResource CalcFlatButtonStyle}" />
+                <Button Content="log₁₀" Command="{Binding InputFunctionCommand}" CommandParameter="log10" Style="{StaticResource CalcFlatButtonStyle}" />
+                <Button Content="×10ˣ" Command="{Binding InputTokenCommand}" CommandParameter="×10^" Style="{StaticResource CalcFlatButtonStyle}" />
+                <Button Content="n!" Command="{Binding InputTokenCommand}" CommandParameter="!" Style="{StaticResource CalcFlatButtonStyle}" />
 
                 <!-- Hàng 5 -->
-                <Button Content="(" Style="{StaticResource CalcFlatButtonStyle}" />
-                <Button Content=")" Style="{StaticResource CalcFlatButtonStyle}" />
-                <Button Content="|x|" Style="{StaticResource CalcFlatButtonStyle}" />
-                <Button Content="x³" Style="{StaticResource CalcFlatButtonStyle}" />
+                <Button Content="(" Command="{Binding InputTokenCommand}" CommandParameter="(" Style="{StaticResource CalcFlatButtonStyle}" />
+                <Button Content=")" Command="{Binding InputTokenCommand}" CommandParameter=")" Style="{StaticResource CalcFlatButtonStyle}" />
+                <Button Content="|x|" Command="{Binding InputFunctionCommand}" CommandParameter="abs" Style="{StaticResource CalcFlatButtonStyle}" />
+                <Button Content="x³" Command="{Binding ApplyPowerOrReciprocalCommand}" CommandParameter="cube" Style="{StaticResource CalcFlatButtonStyle}" />
             </UniformGrid>
 
             <!-- ..................................................... -->
@@ -671,36 +665,36 @@
             <!-- ..................................................... -->
             <UniformGrid Grid.Column="2" Columns="4" Rows="5">
                 <!-- Hàng 1 -->
-                <Button Content="AC" Style="{StaticResource CalcAcButtonStyle}" />
-                <Button Style="{StaticResource CalcFlatButtonStyle}" ToolTip="Xóa lùi">
+                <Button Content="AC" Command="{Binding ClearAllCommand}" Style="{StaticResource CalcAcButtonStyle}" />
+                <Button Command="{Binding BackspaceCommand}" Style="{StaticResource CalcFlatButtonStyle}" ToolTip="Xóa lùi">
                     <materialDesign:PackIcon Kind="BackspaceOutline" Width="20" Height="20" />
                 </Button>
-                <Button Content="%" Style="{StaticResource CalcFlatButtonStyle}" FontSize="17" FontWeight="Bold" />
-                <Button Content="÷" Style="{StaticResource CalcOperatorButtonStyle}" />
+                <Button Content="%" Command="{Binding InputTokenCommand}" CommandParameter="%" Style="{StaticResource CalcFlatButtonStyle}" FontSize="17" FontWeight="Bold" />
+                <Button Content="÷" Command="{Binding InputTokenCommand}" CommandParameter="÷" Style="{StaticResource CalcOperatorButtonStyle}" />
 
                 <!-- Hàng 2 -->
-                <Button Content="7" Style="{StaticResource CalcNumButtonStyle}" />
-                <Button Content="8" Style="{StaticResource CalcNumButtonStyle}" />
-                <Button Content="9" Style="{StaticResource CalcNumButtonStyle}" />
-                <Button Content="×" Style="{StaticResource CalcOperatorButtonStyle}" />
+                <Button Content="7" Command="{Binding InputTokenCommand}" CommandParameter="7" Style="{StaticResource CalcNumButtonStyle}" />
+                <Button Content="8" Command="{Binding InputTokenCommand}" CommandParameter="8" Style="{StaticResource CalcNumButtonStyle}" />
+                <Button Content="9" Command="{Binding InputTokenCommand}" CommandParameter="9" Style="{StaticResource CalcNumButtonStyle}" />
+                <Button Content="×" Command="{Binding InputTokenCommand}" CommandParameter="×" Style="{StaticResource CalcOperatorButtonStyle}" />
 
                 <!-- Hàng 3 -->
-                <Button Content="4" Style="{StaticResource CalcNumButtonStyle}" />
-                <Button Content="5" Style="{StaticResource CalcNumButtonStyle}" />
-                <Button Content="6" Style="{StaticResource CalcNumButtonStyle}" />
-                <Button Content="-" Style="{StaticResource CalcOperatorButtonStyle}" />
+                <Button Content="4" Command="{Binding InputTokenCommand}" CommandParameter="4" Style="{StaticResource CalcNumButtonStyle}" />
+                <Button Content="5" Command="{Binding InputTokenCommand}" CommandParameter="5" Style="{StaticResource CalcNumButtonStyle}" />
+                <Button Content="6" Command="{Binding InputTokenCommand}" CommandParameter="6" Style="{StaticResource CalcNumButtonStyle}" />
+                <Button Content="-" Command="{Binding InputTokenCommand}" CommandParameter="-" Style="{StaticResource CalcOperatorButtonStyle}" />
 
                 <!-- Hàng 4 -->
-                <Button Content="1" Style="{StaticResource CalcNumButtonStyle}" />
-                <Button Content="2" Style="{StaticResource CalcNumButtonStyle}" />
-                <Button Content="3" Style="{StaticResource CalcNumButtonStyle}" />
-                <Button Content="+" Style="{StaticResource CalcOperatorButtonStyle}" />
+                <Button Content="1" Command="{Binding InputTokenCommand}" CommandParameter="1" Style="{StaticResource CalcNumButtonStyle}" />
+                <Button Content="2" Command="{Binding InputTokenCommand}" CommandParameter="2" Style="{StaticResource CalcNumButtonStyle}" />
+                <Button Content="3" Command="{Binding InputTokenCommand}" CommandParameter="3" Style="{StaticResource CalcNumButtonStyle}" />
+                <Button Content="+" Command="{Binding InputTokenCommand}" CommandParameter="+" Style="{StaticResource CalcOperatorButtonStyle}" />
 
                 <!-- Hàng 5 -->
-                <Button Content="±" Style="{StaticResource CalcNumButtonStyle}" />
-                <Button Content="0" Style="{StaticResource CalcNumButtonStyle}" />
-                <Button Content="." Style="{StaticResource CalcNumButtonStyle}" />
-                <Button Content="=" Style="{StaticResource CalcEqualsButtonStyle}" />
+                <Button Content="±" Command="{Binding NegateCommand}" Style="{StaticResource CalcNumButtonStyle}" />
+                <Button Content="0" Command="{Binding InputTokenCommand}" CommandParameter="0" Style="{StaticResource CalcNumButtonStyle}" />
+                <Button Content="." Command="{Binding InputTokenCommand}" CommandParameter="." Style="{StaticResource CalcNumButtonStyle}" />
+                <Button Content="=" Command="{Binding EvaluateCommand}" Style="{StaticResource CalcEqualsButtonStyle}" />
             </UniformGrid>
         </Grid>
     </Grid>

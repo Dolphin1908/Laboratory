@@ -7,6 +7,7 @@ using Chemistry.Features.Shell;
 using Chemistry.Providers.PeriodicTable;
 using CommunityToolkit.Mvvm.Messaging;
 using Core.Interfaces;
+using Core.Messages;
 using Dapper;
 using Microsoft.Data.Sqlite;
 using Microsoft.Extensions.Configuration;
@@ -18,9 +19,11 @@ using MongoDB.Driver;
 using Physics.Features.Main;
 using Shared.Infrastructure.Data;
 using Shared.Services.Auth;
+using Shared.Wpf.Windowing;
 using System.IO;
 using System.Windows;
 using Teacher.Features.Dashboard;
+using Toolkits.Features.Calculator;
 using Toolkits.Features.Dashboard;
 using Wpf.App.Features.Auth;
 using Wpf.App.Features.ControlBar;
@@ -102,6 +105,10 @@ namespace Wpf.App
             // Physics View Models
             services.AddTransient<PhysicsMainViewModel>();
 
+            // Toolkits View Models
+            services.AddAppWindow<CalculatorWindow, CalculatorViewModel>(AppWindowKey.Calculator);
+
+            services.AddSingleton<WindowManager>();
             services.AddTransient<MainWindow>();
 
             return services.BuildServiceProvider();
@@ -110,7 +117,7 @@ namespace Wpf.App
         protected override void OnStartup(StartupEventArgs e)
         {
             base.OnStartup(e);
-
+            ServiceProvider.GetRequiredService<WindowManager>();
             var mainWindow = ServiceProvider.GetRequiredService<MainWindow>();
 
             mainWindow.DataContext = ServiceProvider.GetRequiredService<MainViewModel>();

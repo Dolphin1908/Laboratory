@@ -796,7 +796,7 @@
                                                Foreground="{DynamicResource TextSecondary}" />
                                 </Border>
 
-                                <Button Command="{Binding .}"
+                                <Button Command="{Binding OpenCalculatorCommand}"
                                         Style="{StaticResource GhostLinkButtonStyle}"
                                         HorizontalAlignment="Right">
                                     <StackPanel Orientation="Horizontal">
